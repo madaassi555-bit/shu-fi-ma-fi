@@ -1,0 +1,20 @@
+{
+  "name": "شو في ما في",
+  "short_name": "شو في ما في",
+  "description": "لعبة الكوزنز: عجلة، فلور، أسئلة وتمثيل",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b3d52",
+  "theme_color": "#0b3d52",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
