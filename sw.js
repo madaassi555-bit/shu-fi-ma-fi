@@ -1,5 +1,5 @@
 // شو في ما في — بيحفظ نسخة من اللعبة، وبيجيب الجديدة دايماً إذا في إنترنت
-const C='shu-fi-ma-fi-v1';
+const C='shu-fi-ma-fi-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest.json','/icon-192.png','/icon-512.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
