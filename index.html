@@ -200,6 +200,7 @@ img.pimg.w{height:90px}
 @media(prefers-reduced-motion:reduce){#wheel{transition-duration:.6s}.card{animation:none}}
 /* فريقان وحكم */
 .ffset .ffteams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ffjudge{margin:4px 0 6px}.ffjudge .chip{opacity:.55}.ffjudge .chip.sel{opacity:1;outline:3px solid var(--gold);outline-offset:2px}
 .ffteam{background:#00000030;border:3px solid var(--c);border-radius:20px;padding:10px}
 .ffteam input{width:100%;font:inherit;font-family:"Baloo Bhaijaan 2";font-size:20px;color:var(--c);background:transparent;border:0;border-bottom:2px dashed #ffffff33;text-align:center;padding:4px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -2217,7 +2218,8 @@ function ffFresh(){const tm=[[],[]];S.names.forEach((_,i)=>tm[i%2].push(i));
 let T=store.get('ffT');
 if(!T||!Array.isArray(T.teams)||T.teams.length!==2||!Array.isArray(T.sc))T=ffFresh();
 let FU=[];const ffSave=()=>store.set('ffT',T);
-function ffFixTeams(){const n=NP(),seen=new Set();T.teams.forEach(t=>{t.m=(t.m||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<n&&!seen.has(i)&&seen.add(i))});
+const ffOut=()=>{const n=NP();T.out=(Array.isArray(T.out)?T.out:[]).filter((i,j,a)=>Number.isInteger(i)&&i>=0&&i<n&&a.indexOf(i)===j);return T.out};
+function ffFixTeams(){const n=NP(),seen=new Set(ffOut());T.teams.forEach(t=>{t.m=(t.m||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<n&&!seen.has(i)&&seen.add(i))});
  for(let i=0;i<n;i++)if(!seen.has(i)){const k=T.teams[0].m.length<=T.teams[1].m.length?0:1;T.teams[k].m.push(i)}}
 const ffOn=()=>!$('#ffTab').classList.contains('hidden');
 const ffReady=()=>judges>0&&T.teams.every(t=>t.m.length);
@@ -2281,6 +2283,8 @@ function ffSetup(el){ffFixTeams();
  <p class="note">فريقين بيتنافسوا يحزروا شو بيقولوا أكتر الناس. <b>الحكم</b> بيشوف كل الأجوبة على تلفونو وبيكشفها، واللعيبة بيضربوا الجرس وبيكتبوا أجوبتن من تلفوناتن. اكبس على اسم لتنقلو للفريق التاني.</p>
  <div class="ffteams">${T.teams.map((t,k)=>`<div class="ffteam" style="--c:${t.c}"><input id="ffn${k}" maxlength="18" aria-label="اسم الفريق"><div class="chips">${t.m.map(i=>`<button class="chip" data-p="${i}" style="--pc:${COLORS[i]}">${N(i)}</button>`).join('')||'<span class="note">ما في حدا</span>'}</div></div>`).join('')}</div>
  <div class="row"><button class="ghost" id="ffmix">وزّعهن عشوائي</button></div>
+ <label class="l">⚖️ مين الحكم؟ <span class="note">اكبس على اسمو ليطلع من الفرق وما يلعب (اكبس كمان مرّة ليرجع)</span></label>
+ <div class="chips ffjudge">${S.names.map((_,i)=>`<button class="chip${T.out.includes(i)?' sel':''}" data-o="${i}" style="--pc:${COLORS[i]}">${T.out.includes(i)?'⚖️ ':''}${N(i)}</button>`).join('')}</div>
  <label class="l">شو نوع الأسئلة؟</label><div class="seg" id="ffkind">${FFKIND.map(([k,t])=>`<button data-k="${k}" class="${(T.mix||'all')===k?'sel':''}">${t}</button>`).join('')}</div>
  <label class="l">لكم نقطة منلعب؟</label><div class="seg" id="ffgoal">${[200,300,400,500].map(g=>`<button data-g="${g}" class="${T.goal===g?'sel':''}">${g}</button>`).join('')}</div>
  ${judgeBar()}
@@ -2288,8 +2292,11 @@ function ffSetup(el){ffFixTeams();
  <div class="row"><button id="ffgo" style="font-family:'Baloo Bhaijaan 2';font-size:22px">يلّا نبلّش!</button></div>
  <p class="note" style="text-align:center;margin-top:10px">${FF.length} سؤال لبناني و${FFG.length} سؤال عام · ما في سؤال بينعاد لحتّى يخلصوا كلّن</p></div>`;
  T.teams.forEach((t,k)=>{const i=$('#ffn'+k);i.value=t.n;i.oninput=()=>{T.teams[k].n=i.value.trim()||(k?'الفريق الأزرق':'الفريق الأحمر');ffSave();pushHost()}});
- el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;const k=T.teams[0].m.includes(p)?0:1;T.teams[k].m=T.teams[k].m.filter(x=>x!==p);T.teams[1-k].m.push(p);ffSave();ffRender();pushHost()});
- $('#ffmix').onclick=()=>{const all=shuffle(S.names.map((_,i)=>i));T.teams[0].m=all.filter((_,j)=>j%2===0);T.teams[1].m=all.filter((_,j)=>j%2);ffSave();ffRender();pushHost()};
+ el.querySelectorAll('.ffjudge .chip').forEach(b=>b.onclick=()=>{const p=+b.dataset.o;
+  if(T.out.includes(p))T.out=T.out.filter(x=>x!==p);else{T.out.push(p);T.teams.forEach(t=>t.m=t.m.filter(x=>x!==p))}
+  ffSave();ffRender();pushHost()});
+ el.querySelectorAll('.ffteam .chip').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;const k=T.teams[0].m.includes(p)?0:1;T.teams[k].m=T.teams[k].m.filter(x=>x!==p);T.teams[1-k].m.push(p);ffSave();ffRender();pushHost()});
+ $('#ffmix').onclick=()=>{const all=shuffle(S.names.map((_,i)=>i).filter(i=>!T.out.includes(i)));T.teams[0].m=all.filter((_,j)=>j%2===0);T.teams[1].m=all.filter((_,j)=>j%2);ffSave();ffRender();pushHost()};
  el.querySelectorAll('#ffkind button').forEach(b=>b.onclick=()=>{T.mix=b.dataset.k;ffSave();ffRender();pushHost()});
  el.querySelectorAll('#ffgoal button').forEach(b=>b.onclick=()=>{T.goal=+b.dataset.g;ffSave();ffRender();pushHost()});
  $('#ffgo').onclick=()=>ffDo('start');bindJudgeBar();ffReadyUI()}
