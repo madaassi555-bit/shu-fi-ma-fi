@@ -1,0 +1,42 @@
+{
+  "packageId": "app.vercel.shu_fi_ma_fi.twa",
+  "host": "shu-fi-ma-fi.vercel.app",
+  "name": "شو في ما في",
+  "launcherName": "شو في ما في",
+  "display": "standalone",
+  "themeColor": "#0B3D52",
+  "themeColorDark": "#0B3D52",
+  "navigationColor": "#0B3D52",
+  "navigationColorDark": "#0B3D52",
+  "navigationDividerColor": "#0B3D52",
+  "navigationDividerColorDark": "#0B3D52",
+  "backgroundColor": "#0B3D52",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://shu-fi-ma-fi.vercel.app/icon-512.png",
+  "maskableIconUrl": "https://shu-fi-ma-fi.vercel.app/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionCode": 2,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://shu-fi-ma-fi.vercel.app/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://shu-fi-ma-fi.vercel.app/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}

@@ -123,13 +123,83 @@ img.pimg.w{height:90px}
 .pname input::placeholder{color:#ffffff70}
 .bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.bank div{background:#00000030;border-radius:14px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;font-size:15px}.bank b{color:var(--mint);font-family:'Baloo Bhaijaan 2';font-size:18px}.bank small{opacity:.7}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+/* ترتيب العجلة عالتلفون: اللوح، الدور، العجلة، الزر */
+.hbtn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.hbtn button{min-height:42px;padding:4px 18px}
+#wheelTab{display:flex;flex-direction:column}.wl{display:contents}
+#board{order:1}#turn{order:2}.wheelbox{order:3}#spin{order:4}#wbtn{order:5}#legend{order:6}
+.tile{transform-origin:50% 100%}.tiles{margin-bottom:22px}
+.dside .timer{margin-top:6px}
+.pad.view{cursor:default}
+.dnote{text-align:center;font-weight:800;color:var(--mint);margin:6px 0 0}
 @media(min-width:1000px){.wrap{max-width:1100px}.pic{min-height:52vh}}
+/* ===== شاشة عريضة: لابتوب، آيباد بالعرض، تلفزيون ===== */
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){
+ body{font-size:clamp(17px,1.15vw,30px)}
+ .wrap{max-width:min(97vw,1800px);padding:1.4vh 2vw 3vh}
+ header{display:flex;align-items:center;justify-content:space-between;gap:2vw;margin-bottom:1.4vh;text-align:start}
+ header h1{font-size:clamp(34px,3.4vw,76px)}.sub{font-size:clamp(14px,1vw,24px)}
+ .hbtn{margin:0}.hbtn button{min-height:clamp(42px,5vh,72px);font-size:clamp(16px,1.1vw,26px)}
+ .tabs{max-width:min(70vw,1100px);margin:0 auto 1.6vh}
+ .tabs button{font-size:clamp(19px,1.5vw,34px);min-height:clamp(46px,5.5vh,80px)}
+ button{min-height:clamp(48px,5.5vh,90px)}
+ .panel{padding:3vh 2.5vw}.panel h2{font-size:clamp(30px,2.6vw,60px)}
+ .note{font-size:clamp(15px,1.05vw,25px)}
+ /* العجلة: اللوح والأزرار عاليمين، العجلة عالشمال */
+ #wheelTab:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3vw;align-items:center}
+ .wl{display:flex;flex-direction:column;gap:1.4vh}
+ .wheelbox{width:min(46vw,calc(100vh - 28vh - 40px));margin:0}
+ .pointer{border-left-width:clamp(20px,2vw,40px);border-right-width:clamp(20px,2vw,40px);border-top-width:clamp(38px,3.8vw,76px);top:-1vh}
+ .board{grid-template-columns:repeat(auto-fit,minmax(clamp(110px,11vw,260px),1fr));gap:1vw;margin:0}
+ .pl{padding:1.2vh .6vw;border-width:clamp(3px,.3vw,6px)}
+ .pl .n{font-size:clamp(16px,1.5vw,34px)}.pl .s{font-size:clamp(30px,3.6vw,84px)}.bar{height:clamp(6px,.8vh,12px)}
+ .turn{font-size:clamp(19px,1.7vw,40px);margin:0}
+ #spin{font-size:clamp(26px,2.6vw,60px);min-height:clamp(62px,10vh,130px)}
+ #wbtn{margin:0}#wbtn button{font-size:clamp(15px,1.1vw,26px)}
+ .legend{font-size:clamp(13px,.95vw,22px);margin:0}
+ /* بطاقة السؤال */
+ .card{width:min(76vw,1150px);padding:3.5vh 3vw;border-top-width:clamp(10px,1.2vh,18px)}
+ .tag{font-size:clamp(15px,1.25vw,30px);padding:.3vh 1.2vw}
+ .card h2{font-size:clamp(26px,2.7vw,64px);margin:2vh 0}
+ .opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vw}
+ .opts button{font-size:clamp(18px,1.7vw,40px);min-height:clamp(56px,10vh,140px)}
+ .timer{font-size:clamp(56px,6.5vw,150px)}.secret{font-size:clamp(40px,5vw,120px)}.kind{font-size:clamp(17px,1.4vw,32px)}
+ .emo{font-size:clamp(80px,16vh,220px)}.emo img.pimg{height:clamp(90px,22vh,280px)}
+ .row button{font-size:clamp(17px,1.25vw,30px)}
+ /* الرسم عالشاشة الكبيرة */
+ .card.drawing{width:min(97vw,1800px);max-height:97vh;padding:2vh 2vw}
+ .card.drawing #s2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2vw;align-items:center}
+ .card.drawing .pad{width:min(62vw,calc((97vh - 120px)*4/3))}
+ .card.drawing .dside .row{flex-direction:column}
+ .inks button{width:clamp(44px,3.6vw,70px);min-height:clamp(44px,3.6vw,70px)}
+ /* الفلور */
+ .stage{padding:2.4vh 2.2vw}.stage h2{font-size:clamp(36px,3.2vw,76px)}
+ .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:0 2vw}
+ .chip{font-size:clamp(14px,1vw,24px);min-height:clamp(40px,4.4vh,66px)}
+ .tiles{gap:1vw;margin:1.6vh 0 2.4vh}
+ .tile{aspect-ratio:auto;height:clamp(64px,calc((100vh - 430px) / var(--rows,2)),240px);border-radius:clamp(14px,1.2vw,26px);transform:rotateX(10deg)}
+ .tile b{font-size:clamp(17px,2vw,46px)}.tile span{font-size:clamp(13px,1.1vw,26px)}
+ .duelg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);grid-template-areas:"k0 pic k1" "fa fa fa" "hb hb hb";gap:1.6vh 1.6vw;align-items:center}
+ .duelg .clocks{display:contents}.duelg #k0{grid-area:k0}.duelg #k1{grid-area:k1}
+ .duelg .pic{grid-area:pic;margin:0;min-height:0;height:max(180px,calc(100vh - 21vh - 17vh - 190px))}.duelg .fa{grid-area:fa}.duelg #hb{grid-area:hb;margin:0}
+ .clk{font-size:clamp(17px,1.6vw,38px);padding:4vh .8vw;border-width:clamp(3px,.35vw,7px)}
+ .clk span{font-size:clamp(48px,6vw,150px)}
+ .pic .e{font-size:clamp(90px,26vh,330px)}img.pimg.e{height:clamp(110px,calc(100vh - 21vh - 17vh - 250px),460px)}
+ .pic .w{font-size:clamp(40px,5vw,120px)}.pic .cap .w{font-size:clamp(32px,3.6vw,90px)}
+ .fa{font-size:clamp(16px,1.4vw,34px);padding:1vh 1vw}
+ #hb button{min-height:clamp(56px,8.5vh,120px);font-size:clamp(22px,2vw,48px)!important}
+ .clk{padding:2.5vh .8vw}
+ /* بنك الأسئلة */
+ .bank{grid-template-columns:repeat(auto-fit,minmax(clamp(150px,13vw,300px),1fr))}
+ .bank div{font-size:clamp(15px,1vw,24px)}.bank b{font-size:clamp(18px,1.4vw,34px)}
+ .qr img,.qr canvas{width:clamp(220px,32vh,420px);height:clamp(220px,32vh,420px)}
+}
+@media (orientation:landscape) and (min-width:900px) and (max-height:640px){#legend{display:none}.sub{display:none}}
 @media(prefers-reduced-motion:reduce){#wheel{transition-duration:.6s}.card{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
-  <header><h1>شو في ما في</h1><p class="sub">لعبة الكوزنز · لفّ العجلة أو انزل عالفلور</p><button class="ghost" id="phb" style="margin-top:10px;min-height:42px;padding:4px 18px">وصّل التلفونات</button></header>
+  <header><div class="ttl"><h1>شو في ما في</h1><p class="sub">لعبة الكوزنز · لفّ العجلة أو انزل عالفلور</p></div><div class="hbtn"><button class="ghost" id="phb">وصّل التلفونات</button><button class="ghost hidden" id="fsb">شاشة كاملة</button></div></header>
   <nav class="tabs"><button data-tab="wheelTab" class="sel">العجلة</button><button data-tab="floorTab">ذا فلور</button><button data-tab="playersTab">اللاعبين</button></nav>
 
   <section id="playersTab" class="panel hidden">
@@ -144,17 +214,20 @@ img.pimg.w{height:90px}
     <p class="note" style="margin:0 0 6px">اللعبة ما بتعيد أيّ سؤال لحتّى يخلصوا كلّن. الرقم الأخضر = قدّيش بعد في جديد.</p>
     <div class="bank" id="bank"></div>
     <div class="row"><button class="ghost" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
+    <div class="row" id="apkrow" hidden><a class="ghost" style="text-decoration:none;text-align:center;padding:12px 16px;border-radius:14px;display:block;flex:1" href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk">📲 نزّل تطبيق الأندرويد</a></div>
   </section>
 
   <section id="wheelTab">
+    <div class="wl">
     <div class="board" id="board"></div>
     <p class="turn" id="turn"></p>
+    <button id="spin">لفّ العجلة!</button>
+    <div class="row" id="wbtn"><button class="ghost" id="undo">رجّع نقاط آخر دور</button><button class="ghost" id="reset">صفّر النقاط</button></div>
+    <div class="legend" id="legend"></div>
+    </div>
     <div class="wheelbox"><div class="pointer"></div>
       <svg viewBox="0 0 300 300" aria-label="العجلة"><circle cx="150" cy="150" r="149" fill="#ffe7b0"/><g id="wheel"></g><circle cx="150" cy="150" r="28" fill="#0b3d52" stroke="#ffe7b0" stroke-width="6"/><circle cx="150" cy="150" r="9" fill="#ffcf3f"/></svg>
     </div>
-    <button id="spin">لفّ العجلة!</button>
-    <div class="row"><button class="ghost" id="undo">رجّع نقاط آخر دور</button><button class="ghost" id="reset">صفّر النقاط</button></div>
-    <div class="legend" id="legend"></div>
   </section>
 
   <section id="floorTab" class="hidden"><div class="stage" id="fl"></div></section>
@@ -1208,6 +1281,7 @@ function bank(){const left=(k,arr)=>{const u=new Set(used[k]||[]);return arr.fil
  const rows=[['سؤال',left('q',QALL),QALL.length],['ذكاء',left('smart',SMARTALL),SMARTALL.length],['مثّل',left('act',ACT),ACT.length],['ارسم',left('draw',DRAW),DRAW.length],['دندن',left('hum',HUM),HUM.length],['إيموجي',left('mov',MOVIES)+left('song',SONGS),MOVIES.length+SONGS.length],['تحدّي',left('dare',ALLDARES),ALLDARES.length],['حظ',left('luck',LUCK),LUCK.length],['الفلور',flL,flT]];
  $('#bank').innerHTML=rows.map(([t,l,n])=>`<div><span>${t}</span><span><b>${l}</b> <small>/ ${n}</small></span></div>`).join('')}
 $('#resetUsed').onclick=()=>{used={};store.set('ttUsed',used);bank()};
+if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!document.referrer.startsWith('android-app://'))$('#apkrow').hidden=false;
 $('#minus').onclick=()=>{if(draftN>2){draftN--;renderPlayers()}};
 $('#plus').onclick=()=>{if(draftN<8){draftN++;renderPlayers()}};
 document.querySelectorAll('#goal button').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;renderPlayers()});
@@ -1232,7 +1306,7 @@ function render(){
 function next(){S.g=(S.g|0)+1;S.turn=(S.turn+1)%NP();render();const w=winner();if(w>=0)win(w)}
 const sheet=$('#sheet'),card=$('#card');let tm;
 function open(k,html){card.style.setProperty('--k',SL.find(s=>s.k===k)?.c||'#ffcf3f');card.innerHTML=html;sheet.classList.add('show');card.scrollTop=0}
-function close(){sheet.classList.remove('show');clearInterval(tm);cur=null;hostSec=null;hostEmo=null;pushHost();render()}
+function close(){sheet.classList.remove('show');card.classList.remove('drawing');clearInterval(tm);if(cur&&cur.painter)cur.painter.stop();cur=null;hostSec=null;hostEmo=null;pushHost();render()}
 function countdown(el,s,done){clearInterval(tm);el.textContent=s;tm=setInterval(()=>{if(!el.isConnected||!sheet.classList.contains('show')){clearInterval(tm);return}s--;el.textContent=s>0?s:'خلص الوقت!';if(s<=0){clearInterval(tm);done&&done()}},1000)}
 $('#spin').onclick=()=>{
  $('#spin').disabled=true;const i=Math.floor(Math.random()*SL.length),seg=360/SL.length;
@@ -1252,14 +1326,14 @@ function secret(k,p,o){
  <div id="loc"><h2>خلّي التانيين ما يشوفوا الشاشة!</h2><p class="note">${o.how}</p>
   <div class="row" id="s1"><button>فرجيني</button><button class="ghost" id="tophone">بدّي ياها عتلفوني</button></div>
   <div id="sb" class="hidden"><div class="kind" id="sk"></div><div class="secret" id="sw"></div><div class="row"><button id="chg" class="ghost"></button><button class="rgo">بلّش الوقت!</button></div></div></div>
- <div id="s2" class="hidden">${draw?`<div class="pad" id="pad"><canvas id="cv"></canvas></div><div class="inks">${['#1b1b1b','#e63946','#1d7cf2','#2bb673','#ff9f1c','#8e44ad'].map(c=>`<button data-c="${c}" style="--c:${c}" aria-label="لون"></button>`).join('')}<button class="ghost" id="clr" style="width:auto;border-radius:14px;padding:0 14px">امسح</button></div>`:''}
- <div class="timer" id="t"></div><p class="note" id="howgo">${o.how}</p><p class="note">مين حزر؟ (${nm} +١٠ واللي حزر +٥)</p>${whoBtns(guessers(p),'<button class="ghost" data-j="-1">ما حدا حزر</button>')}</div>`);
+ <div id="s2" class="hidden">${draw?`<div class="dpad"><div class="pad" id="pad"><canvas id="cv"></canvas></div><div class="inks" id="inks">${['#1b1b1b','#e63946','#1d7cf2','#2bb673','#ff9f1c','#8e44ad'].map(c=>`<button data-c="${c}" style="--c:${c}" aria-label="لون"></button>`).join('')}<button class="ghost" id="undoD" style="width:auto;border-radius:14px;padding:0 14px">رجوع</button><button class="ghost" id="clr" style="width:auto;border-radius:14px;padding:0 14px">امسح</button></div><p class="dnote hidden" id="dnote">${nm} عم يرسم على تلفونو… حزروا!</p></div>`:''}
+ <div class="dside"><div class="timer" id="t"></div><p class="note" id="howgo">${o.how}</p><p class="note">مين حزر؟ (${nm} +١٠ واللي حزر +٥)</p>${whoBtns(guessers(p),'<button class="ghost" data-j="-1">ما حدا حزر</button>')}</div></div>`);
  const upd=()=>{
   if($('#sw')){$('#sk').textContent=word[0]||'';$('#sw').textContent=word[1];$('#chg').textContent=`ما بعرفها، غيّرها (${changes})`;$('#chg').disabled=!changes}
-  hostSec=cur&&cur.remote?{id:sid,to:p,tag:o.tag,kind:String(word[0]||''),w:String(word[1]),ch:changes,ph:phase,how:o.how}:null;pushHost();
+  hostSec=cur&&cur.remote?{id:sid,to:p,tag:o.tag,kind:String(word[0]||''),w:String(word[1]),ch:changes,ph:phase,how:o.how,dr:draw?1:0}:null;pushHost();
  };
  const layout=()=>{if(phase!=='pick')return;$('#rem').classList.toggle('hidden',!cur.remote);$('#loc').classList.toggle('hidden',cur.remote);upd()};
- cur={p,remote:phones.has(p),change(){if(changes>0&&phase==='pick'){changes--;word=o.get();upd()}},goRemote(){cur.remote=true;layout()}};
+ cur={p,sid,draw,remote:phones.has(p),change(){if(changes>0&&phase==='pick'){changes--;word=o.get();upd()}},goRemote(){cur.remote=true;layout()}};
  $('#s1 button').onclick=()=>{$('#s1').classList.add('hidden');$('#sb').classList.remove('hidden');upd()};
  $('#tophone').onclick=()=>qrOpen();
  $('#chg').onclick=()=>cur.change();
@@ -1268,15 +1342,33 @@ function secret(k,p,o){
  card.querySelectorAll('#s2 [data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j>=0){add(p,10);add(j,5)}close();next()});
  layout();
 }
+// لوح الرسم: نفسو عالتلفون وعالشاشة الكبيرة. النقاط بين 0 و 1 لتطلع الرسمة متل ما هي على أيّ حجم
+function Painter(cv,box,opt){
+ const x=cv.getContext('2d');let st=[],W=0,H=0,col='#1b1b1b';const wid=.012;
+ const seg=(s,from)=>{const p=s.p;if(!p.length||!W)return;x.strokeStyle=s.c;x.lineWidth=Math.max(2,s.w*W);x.beginPath();const i0=Math.max(0,from-1);x.moveTo(p[i0][0]*W,p[i0][1]*H);
+  if(p.length===1)x.lineTo(p[0][0]*W+.1,p[0][1]*H+.1);else for(let i=i0+1;i<p.length;i++)x.lineTo(p[i][0]*W,p[i][1]*H);x.stroke()};
+ const redraw=()=>{x.clearRect(0,0,W,H);st.forEach(s=>seg(s,0))};
+ const fit=()=>{W=box.clientWidth;H=box.clientHeight;if(!W||!H)return;const d=devicePixelRatio||1;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);x.lineCap='round';x.lineJoin='round';redraw()};
+ const ro=window.ResizeObserver?new ResizeObserver(fit):null;ro?ro.observe(box):addEventListener('resize',fit);fit();
+ const out=m=>opt.send&&opt.send(m);
+ const api={apply(m){if(!m)return;if(m.op==='s'&&Array.isArray(m.p)){st.push({c:/^#[0-9a-f]{6}$/i.test(m.c)?m.c:'#1b1b1b',w:Math.min(.05,Math.max(.002,+m.w||wid)),p:m.p.slice(0,2000)});seg(st[st.length-1],0)}
+   else if(m.op==='m'&&st.length&&Array.isArray(m.p)){const s=st[st.length-1],n=s.p.length;s.p.push(...m.p.slice(0,2000));seg(s,n)}
+   else if(m.op==='c'){st=[];redraw()}else if(m.op==='u'){st.pop();redraw()}},
+  color(c){col=c},clear(){api.apply({op:'c'});out({op:'c'})},undo(){api.apply({op:'u'});out({op:'u'})},edit(v){opt.edit=v},stop(){ro&&ro.disconnect()}};
+ let dn=false,buf=[],tmr=null;const flush=()=>{if(buf.length)out({op:'m',p:buf});buf=[]};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*1e4)/1e4,Math.round((e.clientY-r.top)/r.height*1e4)/1e4]};
+ cv.onpointerdown=e=>{if(!opt.edit)return;e.preventDefault();dn=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}const m={op:'s',c:col,w:wid,p:[pt(e)]};api.apply(m);out(m);clearInterval(tmr);tmr=setInterval(flush,45)};
+ cv.onpointermove=e=>{if(!dn)return;const s=st[st.length-1],n=s.p.length;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(q=>{const p=pt(q);s.p.push(p);buf.push(p)});seg(s,n)};
+ cv.onpointerup=cv.onpointercancel=()=>{if(!dn)return;dn=false;flush();clearInterval(tmr)};
+ return api}
+function bindInks(root,P){root.querySelectorAll('.inks [data-c]').forEach(b=>b.onclick=()=>{P.color(b.dataset.c);root.querySelectorAll('.inks [data-c]').forEach(y=>y.style.boxShadow='');b.style.boxShadow='0 0 0 4px #fff'});
+ const u=root.querySelector('#undoD,#pundo'),c=root.querySelector('#clr,#pclr');if(u)u.onclick=()=>P.undo();if(c)c.onclick=()=>P.clear()}
 function pad(){
- const cv=$('#cv'),box=$('#pad'),x=cv.getContext('2d'),dpr=devicePixelRatio||1;
- cv.width=box.clientWidth*dpr;cv.height=box.clientHeight*dpr;x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';x.lineWidth=5;x.strokeStyle='#1b1b1b';
- let dn=false;const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()};
- cv.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
- cv.onpointerup=cv.onpointercancel=()=>dn=false;
- card.querySelectorAll('.inks [data-c]').forEach(b=>b.onclick=()=>{x.strokeStyle=b.dataset.c});
- $('#clr').onclick=()=>x.clearRect(0,0,cv.width,cv.height);
+ card.classList.add('drawing');
+ const P=Painter($('#cv'),$('#pad'),{edit:true});cur.painter=P;bindInks(card,P);
+ const how0=$('#howgo').textContent;
+ cur.setLocal=loc=>{P.edit(loc);$('#howgo').textContent=loc?how0:'عم يرسم على تلفونو والرسمة عم تطلع هون. الباقيين بيحزروا!';$('#inks').classList.toggle('hidden',!loc);$('#dnote').classList.toggle('hidden',loc);$('#pad').classList.toggle('view',!loc)};
+ cur.setLocal(!(cur.remote&&phones.has(cur.p)));
 }
 
 function play(k){
@@ -1336,13 +1428,13 @@ let F,D=null,ft=null;
 function resetFloor(){F={cat:S.names.map(()=>null),alive:S.names.map(()=>1),tile:S.names.map((_,i)=>i),time:F?.time||30,stage:'pick',ch:null,df:null};D=null;clearInterval(ft);pushHost()}
 const CN=i=>CATS[F.cat[i]].t;
 const cols=n=>n<=3?n:n===4?2:n<=6?3:4;
-function tilesHTML(){return `<div class="tiles" style="grid-template-columns:repeat(${cols(NP())},minmax(0,1fr))">${F.tile.map((o,t)=>`<div class="tile ${o!==t?'out':''}" style="--c:${COLORS[o]}"><b>${N(o)}</b><span>${CN(o)}</span></div>`).join('')}</div>`}
+function tilesHTML(){return `<div class="tiles" style="grid-template-columns:repeat(${cols(NP())},minmax(0,1fr));--rows:${Math.ceil(NP()/cols(NP()))}">${F.tile.map((o,t)=>`<div class="tile ${o!==t?'out':''}" style="--c:${COLORS[o]}"><b>${N(o)}</b><span>${CN(o)}</span></div>`).join('')}</div>`}
 function fl(){
  const el=$('#fl');if(F.stage!=='duel')clearInterval(ft);
  const alive=F.alive.map((a,i)=>a?i:-1).filter(i=>i>=0);
  if(F.stage==='pick'){
   el.innerHTML=`<h2>ذا فلور</h2><p class="note">متل البرنامج: كل واحد بيوقف على مربّع بموضوع بيفهم فيه. بالمبارزة بتطلع صور عالشاشة والأسئلة من موضوع اللي انتحدّى. جاوبت صح؟ بتوقف ساعتك وبتمشي ساعة التاني. اللي بتخلص ساعتو بيخسر أرضو. آخر واحد بيضلّ بيربح الفلور كلّو (+٣٠ عالعجلة).</p>`+
-  S.names.map((_,i)=>`<label class="l" style="color:${COLORS[i]}">${N(i)} منيح بـ:</label><div class="chips">${CATS.map((c,k)=>`<button class="chip ${F.cat[i]===k?'sel':''}" style="--c:${COLORS[i]}" data-p="${i}" data-k="${k}" ${F.cat.includes(k)&&F.cat[i]!==k?'disabled':''}>${c.t}</button>`).join('')}</div>`).join('')+
+  '<div class="picks">'+S.names.map((_,i)=>`<div><label class="l" style="color:${COLORS[i]}">${N(i)} منيح بـ:</label><div class="chips">${CATS.map((c,k)=>`<button class="chip ${F.cat[i]===k?'sel':''}" style="--c:${COLORS[i]}" data-p="${i}" data-k="${k}" ${F.cat.includes(k)&&F.cat[i]!==k?'disabled':''}>${c.t}</button>`).join('')}</div></div>`).join('')+'</div>'+
   `<label class="l">وقت كل لاعب بالمبارزة</label><div class="seg" id="ftime">${[30,45,60].map(t=>`<button data-t="${t}" class="${F.time===t?'sel':''}">${t} ثانية</button>`).join('')}</div>
   <div class="row"><button class="ghost" id="rndc">نقّيلنا عشوائي</button><button id="fgo" style="font-family:'Baloo Bhaijaan 2';font-size:22px" ${F.cat.includes(null)?'disabled':''}>عالفلور!</button></div>${judgeBar()}`;
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F.cat[+b.dataset.p]=+b.dataset.k;fl()});
@@ -1376,9 +1468,9 @@ function fl(){
 function duel(){
  const el=$('#fl'),who=[F.ch,F.df],cat=F.cat[F.df],C=CATS[cat];
  F.stage='duel';D={who,t:[F.time,F.time],act:0,lock:true,q:null,cat};
- el.innerHTML=`<div class="clocks">${who.map((p,i)=>`<div class="clk" id="k${i}" style="--c:${COLORS[p]}">${N(p)}<span>${F.time}</span></div>`).join('')}</div>
+ el.innerHTML=`<div class="duelg"><div class="clocks">${who.map((p,i)=>`<div class="clk" id="k${i}" style="--c:${COLORS[p]}">${N(p)}<span>${F.time}</span></div>`).join('')}</div>
  <div class="pic" id="pic"><span class="w">٣</span></div><div class="fa" id="fa"></div>
- <div class="row" id="hb"><button id="ok" style="background:var(--mint);font-size:22px">صح</button><button id="ps" class="ghost" style="font-size:22px">باص</button></div>`;
+ <div class="row" id="hb"><button id="ok" style="background:var(--mint);font-size:22px">صح</button><button id="ps" class="ghost" style="font-size:22px">باص</button></div></div>`;
  const show=()=>{for(let i=0;i<2;i++){$('#k'+i).classList.toggle('on',i===D.act);$('#k'+i+' span').textContent=Math.max(0,D.t[i]).toFixed(1)}};
  D.ui=()=>{const fa=$('#fa'),hb=$('#hb');if(!fa)return;fa.textContent=judges?`الموضوع: ${C.t} · الحكم عم يحكم من تلفونه`:(D.q?'الجواب (للحكم): '+D.q[1]:`الموضوع: ${C.t}`);hb.classList.toggle('hidden',!!judges)};
  const nq=()=>{D.q=fQ(cat);setPic($('#pic'),D.q,C.pic);D.lock=false;D.ui();pushHost()};
@@ -1437,10 +1529,12 @@ function hostRoom(){
     if(pr.r==='judge'&&F.stage==='duel'&&D){if(pr.cmd==='ok')D.ok();else if(pr.cmd==='pass')D.pass()}
     if(pr.r==='player'&&pr.cmd==='chg'&&cur&&cur.remote&&cur.p===pr.me)cur.change();}}
   if(cur&&!cur.remote&&phones.has(cur.p))cur.goRemote();
+  if(cur&&cur.setLocal)cur.setLocal(!phones.has(cur.p));
   if(F.stage==='duel'&&D&&D.ui)D.ui();
   document.querySelectorAll('.jstat').forEach(j=>{const i=j.querySelector('i'),s=j.querySelector('span');if(i){i.classList.toggle('on',!!judges);s.lastChild.textContent=' '+(judges?'تلفون الحكم موصول':'ما في تلفون حكم')}});
   phList();phCount();
  });
+ if(R.onDraw)R.onDraw((pr,d)=>{if(cur&&cur.painter&&pr.r==='player'&&pr.me===cur.p&&d.id===cur.sid)cur.painter.apply(d)});
  pushHost();
 }
 // ===== شاشة التلفون =====
@@ -1451,7 +1545,7 @@ function phoneView(room){
  if(!room){$('#js').textContent='ما قدرنا نوصل. تأكّد إنّو في إنترنت، وإنّو اللعبة مفتوحة عالشاشة الكبيرة، وجرّب تعمل سكان من جديد.';$('#who').classList.add('hidden');return}
  const ph=phoneHash();
  let me=store.get('ttMe');if(!me||(ph.kind==='judge'&&me.role!=='judge'))me=ph.kind==='judge'?{role:'judge'}:null;
- let H=null,sig='';
+ let H=null,sig='',pp=null;
  const send=(cmd)=>{jn++;room.presence(me.role==='judge'?{r:'judge',cmd,n:jn}:{r:'player',me:me.i,cmd,n:jn}).catch(()=>{})};
  const setMe=m=>{me=m;store.set('ttMe',m);room.presence(m.role==='judge'?{r:'judge',me:null,n:jn}:{r:'player',me:m.i,n:jn}).catch(()=>{});sig='';draw()};
  $('#who').onclick=()=>{me=null;store.set('ttMe',null);room.presence({r:null,me:null}).catch(()=>{});sig='';draw()};
@@ -1466,7 +1560,11 @@ function phoneView(room){
   const st=H.st||{},meName=me.role==='judge'?'الحكم':(names[me.i]||'');
   js.textContent=(me.role==='judge'?'إنت الحكم':'إنت '+meName)+' · موصول ✓';
   if(me.role==='player'){const sc=H.sec;
-   if(sc&&sc.to===me.i){const s='sec'+sc.id+sc.w+sc.ph+sc.ch;if(s===sig)return;sig=s;
+   if(sc&&sc.to===me.i){const s='sec'+sc.id+sc.w+sc.ph+sc.ch;if(s===sig)return;sig=s;if(pp){pp.stop();pp=null}
+    if(sc.ph!=='pick'&&+sc.dr){
+     jb.innerHTML=`<div class="phonecard" style="padding:12px"><div class="kind">ارسم:</div><div class="ans" style="font-size:28px;margin:2px 0 8px"></div><div class="pad" id="ppad"><canvas id="pcv"></canvas></div><div class="inks">${['#1b1b1b','#e63946','#1d7cf2','#2bb673','#ff9f1c','#8e44ad'].map(c=>`<button data-c="${c}" style="--c:${c}" aria-label="لون"></button>`).join('')}<button class="ghost" id="pundo" style="width:auto;border-radius:14px;padding:0 14px">رجوع</button><button class="ghost" id="pclr" style="width:auto;border-radius:14px;padding:0 14px">امسح</button></div><p class="note">ارسم هون بإصبعك، الرسمة عم تطلع عالشاشة الكبيرة. بلا أحرف ولا أرقام!</p></div>`;
+     jb.querySelector('.ans').textContent=String(sc.w||'');
+     const sid=sc.id;pp=Painter($('#pcv'),$('#ppad'),{edit:true,send:m=>room.send&&room.send(Object.assign({t:'d',id:sid},m))});bindInks(jb,pp);return}
     jb.innerHTML=`<div class="phonecard"><span class="tag" style="background:var(--gold)"></span><div class="kind"></div><div class="ans"></div><p class="note hw"></p>${sc.ph==='pick'?`<div class="row"><button id="pchg" class="ghost">ما بعرفها، غيّرها (${+sc.ch||0})</button></div><p class="note">لمّا تكون جاهز، كبوس "بلّش الوقت" عالشاشة الكبيرة.</p>`:'<p class="note">الوقت ماشي! يلّا!</p>'}</div>`;
     jb.querySelector('.tag').textContent=String(sc.tag||'');jb.querySelector('.kind').textContent=String(sc.kind||'');jb.querySelector('.ans').textContent=String(sc.w||'');jb.querySelector('.hw').textContent=String(sc.how||'');
     const c=$('#pchg');if(c){c.disabled=!(+sc.ch);c.onclick=()=>{c.disabled=true;send('chg')}}return}
@@ -1497,7 +1595,7 @@ function phoneView(room){
 // ===== وصل التلفونات بلا Claude (PeerJS) =====
 function withTimeout(p,ms){return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])}
 function makeHost(tries=0){return new Promise(res=>{
- const peer=new Peer('tetawheel-'+code);const conns=new Map();let handler=null,mine={},done=false;
+ const peer=new Peer('tetawheel-'+code);const conns=new Map();let handler=null,drawH=null,mine={},done=false;
  const snap=()=>[...conns.values()].map(e=>e.info);
  const fire=ch=>handler&&handler({peers:snap(),joined:ch.joined||[],updated:ch.updated||[],left:ch.left||[]});
  peer.on('open',()=>{done=true;res(api)});
@@ -1506,11 +1604,11 @@ function makeHost(tries=0){return new Promise(res=>{
  peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}});
  peer.on('connection',c=>{
   c.on('open',()=>{const info={peer:c.peer,sameTab:false,presence:{}};conns.set(c.peer,{c,info});c.send({t:'p',p:mine});fire({joined:[info]})});
-  c.on('data',d=>{if(!d||d.t!=='p')return;const e=conns.get(c.peer);if(!e)return;e.info={peer:c.peer,sameTab:false,presence:d.p||{}};fire({updated:[e.info]})});
+  c.on('data',d=>{if(d&&d.t==='d'){const e=conns.get(c.peer);if(e&&drawH)drawH(e.info.presence||{},d);return}if(!d||d.t!=='p')return;const e=conns.get(c.peer);if(!e)return;e.info={peer:c.peer,sameTab:false,presence:d.p||{}};fire({updated:[e.info]})});
   c.on('close',()=>{const e=conns.get(c.peer);conns.delete(c.peer);fire({left:e?[e.info]:[]})});
  });
  const api={presence(patch){Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];for(const {c} of conns.values())if(c.open)try{c.send({t:'p',p:mine})}catch(_){}return Promise.resolve()},
-  onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}}};
+  onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}},onDraw(fn){drawH=fn}};
 })}
 function makePhone(hc){return new Promise(res=>{
  const peer=new Peer();let handler=null,errH=null,mine={},host=null,conn=null,done=false;
@@ -1523,11 +1621,11 @@ function makePhone(hc){return new Promise(res=>{
  peer.on('error',e=>{if(e&&e.type==='peer-unavailable'){host=null;fire();setTimeout(connect,3000);return}if(!done){done=true;res(null)}});
  peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}});
  const api={presence(patch){Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];if(conn&&conn.open)try{conn.send({t:'p',p:mine})}catch(_){}return Promise.resolve()},
-  onPeers(fn,err){handler=fn;errH=err;setTimeout(fire,0);return()=>{handler=null}}};
+  onPeers(fn,err){handler=fn;errH=err;setTimeout(fire,0);return()=>{handler=null}},send(o){if(conn&&conn.open)try{conn.send(o)}catch(_){}}};
 })}
 
 // تابات
-function tab(id){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===id));
+function tab(id){scrollTo(0,0);document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===id));
  ['wheelTab','floorTab','playersTab'].forEach(t=>$('#'+t).classList.toggle('hidden',t!==id));
  if(id==='playersTab'){draftN=NP();draftC=(S.colors||COLORS).slice();$('#names').innerHTML='';renderPlayers()}
  if(id==='floorTab'&&F.stage!=='duel')fl();}
@@ -1536,6 +1634,9 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset
 resetFloor();render();
 if(!saved)tab('playersTab');
 $('#phb').onclick=qrOpen;
+{const d=document,fb=$('#fsb'),can=(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!matchMedia('(display-mode: standalone)').matches;
+ const lbl=()=>fb.textContent=(d.fullscreenElement||d.webkitFullscreenElement)?'طلاع من الشاشة الكاملة':'شاشة كاملة';
+ if(can){fb.classList.remove('hidden');fb.onclick=()=>{try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const e=d.documentElement;const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(r&&r.catch)r.catch(()=>{})}}catch(_){}};d.addEventListener('fullscreenchange',lbl);d.addEventListener('webkitfullscreenchange',lbl)}}
 if(phoneHash()){$('#app').classList.add('hidden');$('#judge').classList.remove('hidden');$('#jv').innerHTML='<p class="note" style="text-align:center">عم نوصل…</p>'}
 (async()=>{let room=null;const ph=phoneHash();try{if(window.Peer)room=await withTimeout(ph?makePhone(ph.code):makeHost(),15000)}catch(e){room=null}
  R=room;if(ph)phoneView(room);else if(R)hostRoom();})();
