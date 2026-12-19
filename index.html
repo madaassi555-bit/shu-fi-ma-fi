@@ -214,6 +214,7 @@ img.pimg.w{height:90px}
     <p class="note" style="margin:0 0 6px">اللعبة ما بتعيد أيّ سؤال لحتّى يخلصوا كلّن. الرقم الأخضر = قدّيش بعد في جديد.</p>
     <div class="bank" id="bank"></div>
     <div class="row"><button class="ghost" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
+    <div class="row" id="apkrow" hidden><a class="ghost" style="text-decoration:none;text-align:center;padding:12px 16px;border-radius:14px;display:block;flex:1" href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk">📲 نزّل تطبيق الأندرويد</a></div>
   </section>
 
   <section id="wheelTab">
@@ -1280,6 +1281,7 @@ function bank(){const left=(k,arr)=>{const u=new Set(used[k]||[]);return arr.fil
  const rows=[['سؤال',left('q',QALL),QALL.length],['ذكاء',left('smart',SMARTALL),SMARTALL.length],['مثّل',left('act',ACT),ACT.length],['ارسم',left('draw',DRAW),DRAW.length],['دندن',left('hum',HUM),HUM.length],['إيموجي',left('mov',MOVIES)+left('song',SONGS),MOVIES.length+SONGS.length],['تحدّي',left('dare',ALLDARES),ALLDARES.length],['حظ',left('luck',LUCK),LUCK.length],['الفلور',flL,flT]];
  $('#bank').innerHTML=rows.map(([t,l,n])=>`<div><span>${t}</span><span><b>${l}</b> <small>/ ${n}</small></span></div>`).join('')}
 $('#resetUsed').onclick=()=>{used={};store.set('ttUsed',used);bank()};
+if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!document.referrer.startsWith('android-app://'))$('#apkrow').hidden=false;
 $('#minus').onclick=()=>{if(draftN>2){draftN--;renderPlayers()}};
 $('#plus').onclick=()=>{if(draftN<8){draftN++;renderPlayers()}};
 document.querySelectorAll('#goal button').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;renderPlayers()});
