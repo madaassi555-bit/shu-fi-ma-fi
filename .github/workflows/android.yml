@@ -7,8 +7,8 @@
 #   ANDROID_KEYSTORE_PASSWORD
 #   ANDROID_KEY_ALIAS
 #   ANDROID_KEY_PASSWORD     – optional, defaults to the keystore password
-# Without them the APK is signed with a throwaway test key (it installs, but the
-# browser bar can show and updates need an uninstall first).
+# Builds on main stop if they are missing; on other branches a throwaway test key
+# is used (build check only, nothing is published).
 name: Android APK
 
 on:
@@ -58,6 +58,9 @@ jobs:
             echo "KEY_ALIAS=$KS_ALIAS" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=${KS_KEYPASS:-$KS_PASS}" >> "$GITHUB_ENV"
             echo "kind=release" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            echo "::error::Add the ANDROID_* signing secrets (see the top of this file) to publish the APK."
+            exit 1
           else
             echo "::warning::No signing secrets set – using a throwaway test key."
             keytool -genkeypair -v -keystore "$KS" -alias test -keyalg RSA -keysize 2048 \
