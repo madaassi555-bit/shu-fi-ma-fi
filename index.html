@@ -286,13 +286,65 @@ img.pimg.w{height:90px}
  #ffTab .ffctl{margin-top:0}
  #ffTab .ffctl button{min-height:0;height:4.4vh;font-size:clamp(12px,1.8vh,22px);padding:0 14px}
 }
-@media (max-width:520px){.tabs button{font-size:14px;padding:4px 2px;white-space:nowrap}}
+@media (max-width:520px){.tabs{gap:3px;padding:4px}.tabs button{flex:1 1 auto;min-width:0;font-size:14px;padding:4px 5px;white-space:nowrap}}
+@media (max-width:380px){.tabs button{font-size:12.5px;padding:4px 3px}}
+/* وحش الـ600 */
+.w6g{display:flex;flex-direction:column;gap:10px}
+.w6turn{font-size:clamp(18px,2.4vw,34px)!important;display:flex;align-items:center;gap:6px;justify-content:center;line-height:1.1}
+.w6turn i{width:.7em;height:.7em;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 2px #082530}
+.w6board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.w6cat{background:#00000038;border-radius:18px;border:3px solid var(--c);padding:8px;display:flex;flex-direction:column;gap:6px}
+.w6h{display:flex;align-items:center;gap:8px;justify-content:center;min-height:2.4em;text-align:center}
+.w6h .e{font-size:1.5em}.w6h b{font-family:"Baloo Bhaijaan 2";font-size:clamp(16px,2vw,30px);line-height:1.1}
+.w6tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.w6t{min-height:44px;padding:4px;font-family:"Baloo Bhaijaan 2";font-size:clamp(18px,2vw,34px);border-radius:12px}
+.w6t.lv0{background:linear-gradient(180deg,#fff4c2,#ffe07a)}.w6t.lv1{background:linear-gradient(180deg,#ffe58a,var(--gold))}.w6t.lv2{background:linear-gradient(180deg,#ffb36b,var(--org));color:#2b0d00}
+.w6t.used{background:#ffffff10;color:var(--w);box-shadow:none;border:2px solid var(--w);opacity:1}
+.w6foot{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.w6hl{display:flex;gap:6px;background:#00000030;border:2px solid var(--c);border-radius:14px;padding:4px 8px;font-size:clamp(18px,2vw,30px)}
+.w6hl .used{opacity:.25;filter:grayscale(1);text-decoration:line-through}
+.w6pick .w6who{text-align:center;font-size:clamp(18px,2.2vw,30px);margin:4px 0 10px}
+.w6cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.w6c{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;background:#ffffff14;color:var(--ink);box-shadow:0 4px 0 #0004;border:3px solid transparent;padding:8px}
+.w6c .e{font-size:30px;line-height:1}.w6c .t{font-weight:800}.w6c .by{font-size:13px;color:var(--c)}
+.w6c.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);opacity:1}
+.w6qt{font-family:"Baloo Bhaijaan 2";font-size:clamp(24px,3.6vw,64px);text-align:center;line-height:1.3;padding:2vh 2vw;background:#00000030;border-radius:22px;min-height:22vh;display:grid;place-items:center;text-wrap:balance}
+.w6mid{display:flex;align-items:center;justify-content:center;gap:16px;min-height:12vh;flex-wrap:wrap}
+.w6clock{--p:1;width:clamp(80px,12vh,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*360deg),#ffffff1a 0);position:relative;transition:background .2s}
+.w6clock::before{content:"";position:absolute;inset:10%;border-radius:50%;background:var(--bg2)}
+.w6clock b{position:relative;font-family:"Baloo Bhaijaan 2";font-size:clamp(30px,5.5vh,64px)}
+.w6clock.low b{color:var(--red);animation:pop .5s infinite}
+.w6ph{font-size:clamp(18px,3vh,38px);text-align:center}
+.w6tag{background:#ffffff1c;border-radius:10px;padding:0 8px;font-size:.8em}
+.w6ans{text-align:center;background:linear-gradient(180deg,#fff4c2,var(--gold));color:#082530;border-radius:20px;padding:1.2vh 3vw;animation:pop .4s}
+.w6ans small{display:block;font-weight:700}.w6ans b{font-family:"Baloo Bhaijaan 2";font-size:clamp(26px,5vh,64px);line-height:1.2}
+.w6lf{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.w6lf button{flex:0 1 auto;min-height:42px;font-size:clamp(14px,1.8vh,22px)}
+.w6act{align-items:center}.w6act button{flex:0 1 auto;min-width:180px;font-size:clamp(17px,2.4vh,28px)}
+.w6askw{width:100%;text-align:center;font-weight:800;font-size:clamp(17px,2.4vh,30px)}
+.w6jq{background:#00000030;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:18px}
+.w6ja{background:linear-gradient(180deg,#fff4c2,var(--gold));color:#082530;border-radius:14px;padding:10px;text-align:center;font-family:"Baloo Bhaijaan 2";font-size:28px;line-height:1.2}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){
+ .w6board{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vh}
+ #w6Tab .w6g{gap:1.2vh}
+ #w6Tab .fft,#w6Tab .ffmid{padding:.6vh 10px}
+ #w6Tab .fft .n{font-size:clamp(14px,2.2vh,28px)}
+ #w6Tab .fft b,#w6Tab .ffbank{font-size:clamp(24px,6vh,72px)}
+ #w6Tab .ffmid .ffr{font-size:clamp(11px,1.6vh,22px)}
+ .w6cat{padding:.8vh;gap:.6vh}
+ .w6h{min-height:0}.w6h b{font-size:clamp(14px,2.8vh,34px)}.w6h .e{font-size:clamp(18px,3.4vh,40px)}
+ .w6tiles{gap:.6vh}
+ .w6t{min-height:0;height:clamp(28px,calc((100vh - 46vh - 120px) / 6),90px);font-size:clamp(16px,3.4vh,42px);padding:0}
+ #w6Tab .ffctl button{min-height:0;height:4.4vh;font-size:clamp(12px,1.8vh,22px);padding:0 14px}
+ #w6Tab .ffctl{margin-top:0}
+ .w6hl{padding:.3vh 8px}
+}
+@media (max-width:520px){.tabs{overflow-x:auto}.w6foot{grid-template-columns:1fr 1fr}.w6foot .ffctl{grid-column:1/-1;order:3}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
   <header><div class="ttl"><h1>شو في ما في</h1><p class="sub">لعبة الكوزنز · لفّ العجلة أو انزل عالفلور</p></div><div class="hbtn"><button class="ghost" id="phb">وصّل التلفونات</button><button class="ghost hidden" id="fsb">شاشة كاملة</button></div></header>
-  <nav class="tabs"><button data-tab="wheelTab" class="sel">العجلة</button><button data-tab="floorTab">ذا فلور</button><button data-tab="ffTab">فريقان وحكم</button><button data-tab="playersTab">اللاعبين</button></nav>
+  <nav class="tabs"><button data-tab="wheelTab" class="sel">العجلة</button><button data-tab="floorTab">ذا فلور</button><button data-tab="ffTab">فريقان وحكم</button><button data-tab="w6Tab">وحش الـ600</button><button data-tab="playersTab">اللاعبين</button></nav>
 
   <section id="playersTab" class="panel hidden">
     <h2>مين عم يلعب؟</h2>
@@ -324,6 +376,7 @@ img.pimg.w{height:90px}
 
   <section id="floorTab" class="hidden"><div class="stage" id="fl"></div></section>
   <section id="ffTab" class="hidden"><div id="ffv"></div></section>
+  <section id="w6Tab" class="hidden"><div id="w6v"></div></section>
 </div>
 
 <div class="wrap hidden" id="judge"><div class="stage" id="jv"></div></div>
@@ -1369,7 +1422,7 @@ function renderPlayers(){
 }
 function bank(){const left=(k,arr)=>{const u=new Set(used[k]||[]);return arr.filter(x=>!u.has(keyOf(x))).length};
  const fl=CATS.filter(c=>c.l);const flT=fl.reduce((a,c)=>a+c.l.length,0),flL=fl.reduce((a,c)=>a+left('f:'+c.t,c.l),0);
- const rows=[['سؤال',left('q',QALL),QALL.length],['ذكاء',left('smart',SMARTALL),SMARTALL.length],['مثّل',left('act',ACT),ACT.length],['ارسم',left('draw',DRAW),DRAW.length],['دندن',left('hum',HUM),HUM.length],['إيموجي',left('mov',MOVIES)+left('song',SONGS),MOVIES.length+SONGS.length],['تحدّي',left('dare',ALLDARES),ALLDARES.length],['حظ',left('luck',LUCK),LUCK.length],['فريقان وحكم',left('ff',FF.concat(FFG)),FF.length+FFG.length],['الفلور',flL,flT]];
+ const rows=[['سؤال',left('q',QALL),QALL.length],['ذكاء',left('smart',SMARTALL),SMARTALL.length],['مثّل',left('act',ACT),ACT.length],['ارسم',left('draw',DRAW),DRAW.length],['دندن',left('hum',HUM),HUM.length],['إيموجي',left('mov',MOVIES)+left('song',SONGS),MOVIES.length+SONGS.length],['تحدّي',left('dare',ALLDARES),ALLDARES.length],['حظ',left('luck',LUCK),LUCK.length],['فريقان وحكم',left('ff',FF.concat(FFG)),FF.length+FFG.length],['وحش الـ600',W6.reduce((a,c)=>a+c.q.reduce((b,l,i)=>b+left('w6:'+c.t+':'+i,l),0),0),W6N],['الفلور',flL,flT]];
  $('#bank').innerHTML=rows.map(([t,l,n])=>`<div><span>${t}</span><span><b>${l}</b> <small>/ ${n}</small></span></div>`).join('')}
 $('#resetUsed').onclick=()=>{used={};store.set('ttUsed',used);bank()};
 if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!document.referrer.startsWith('android-app://'))$('#apkrow').hidden=false;
@@ -1592,7 +1645,7 @@ function hostState(){
  if(F&&F.stage==='duel'&&D&&D.q)return{m:'duel',pic:String(D.q[0]),fl:D.q[2]?String(D.q[2]):'',a:String(D.q[1]),big:CATS[D.cat].pic?1:0,cat:CATS[D.cat].t,who:D.who,act:D.act,t:D.t.map(x=>Math.max(0,Math.round(x*10)/10)),lock:D.lock?1:0};
  return{m:'idle'};
 }
-function pushHost(){if(R&&!phoneHash())R.presence({r:'host',names:S.names,colors:COLORS.slice(0,NP()),st:hostState(),sec:hostSec,emo:hostEmo,ff:ffPub()}).catch(()=>{})}
+function pushHost(){if(R&&!phoneHash())R.presence({r:'host',names:S.names,colors:COLORS.slice(0,NP()),st:hostState(),sec:hostSec,emo:hostEmo,ff:ffPub(),w6:w6Pub()}).catch(()=>{})}
 function judgeBar(){return `<div class="jstat"><span><i class="${judges?'on':''}"></i> ${judges?'تلفون الحكم موصول':'ما في تلفون حكم'}</span><button class="ghost qrb" style="min-height:40px;padding:4px 14px">وصّل التلفونات</button></div>`}
 function bindJudgeBar(){document.querySelectorAll('.qrb').forEach(b=>b.onclick=qrOpen)}
 const qrov=$('#qrov');
@@ -1628,6 +1681,7 @@ function hostRoom(){
   if(ffOn()){if(T.st==='setup')ffReadyUI();else ffRender()}
  });
  if(R.onFF)R.onFF(ffMsg);
+ if(R.onW6)R.onW6(w6Msg);
  if(R.onDraw)R.onDraw((pr,d)=>{if(cur&&cur.painter&&pr.r==='player'&&pr.me===cur.p&&d.id===cur.sid)cur.painter.apply(d)});
  pushHost();
 }
@@ -1722,6 +1776,31 @@ function phoneView(room){
   const fm=$('#ffin');if(fm){if(f.say&&f.say.p===me.i)$('#ffsent').textContent='انبعت: «'+String(f.say.t)+'»';
    fm.onsubmit=e=>{e.preventDefault();const v=$('#fft').value.trim();if(!v)return;fsend({c:'say',s:v});$('#fft').value='';$('#ffsent').textContent='انبعت: «'+v+'»'}}
  }
+ // ===== وحش الـ600 عالتلفون =====
+ const wsend=o=>room.send&&room.send(Object.assign({t:'w'},o));
+ function w6Phone(jb){
+  const f=H.w6,tm=(f.teams||[]).map(t=>({n:String(t.n||''),c:/^#[0-9a-f]{6}$/i.test(t.c)?t.c:'#ffffff'}));if(tm.length!==2)return;
+  const sc=f.sc||[0,0],c=f.cur;
+  const s='w6'+JSON.stringify([me.role,f.st,f.k,c&&c.ph]);if(s===sig)return;sig=s;
+  let h=`<div class="ffph"><div class="ffps">${tm.map((t,k)=>`<span style="--c:${t.c}" class="${(f.st==='board'&&f.turn===k)||(c&&c.team===k&&f.st==='q')?'on':''}"><i></i><b>${+sc[k]||0}</b></span>`).join('<em></em>')}</div>`;
+  if(f.st==='q'&&c){
+   h+=`<div class="ffjq"><small class="cc"></small> · <b>${+c.pts||0}${c.dbl?' ×2':''}</b></div><div class="w6jq"></div>`;
+   if(me.role==='judge'){
+    h+=`<div class="w6ja"></div><p class="note" style="text-align:center;margin:0">${{main:'الوقت ماشي',steal:'سرقة!',up:'خلص الوقت',shown:'الجواب عالشاشة'}[c.ph]||''}</p>`;
+    h+=`<div class="ffbig">${c.ph==='main'?'<button data-c="steal" class="ghost">❌ غلط ← سرقة</button>':''}${c.ph!=='shown'?'<button data-c="show">👁️ اعرض الجواب</button>':''}</div>`;
+    h+=`<p class="note" style="text-align:center;margin:4px 0">مين جاوب صح؟</p><div class="ffbig">${tm.map((t,k)=>`<button data-c="award" data-w="${k}" style="background:${t.c}"></button>`).join('')}</div><div class="ffbig"><button data-c="award" data-w="-1" class="ghost">ولا حدا ✗</button></div>`;
+   }else h+=`<div class="ans" style="font-size:22px">${c.ph==='steal'?'سرقة!':'جاوبوا!'}</div>`;
+  }else if(f.st==='board')h+=`<div class="ans" style="font-size:24px"></div><p class="note" style="text-align:center">نقّوا سؤال عالشاشة الكبيرة.</p>`;
+  else if(f.st==='over')h+=`<div class="ans" style="font-size:26px">خلصت اللعبة! 🏆</div>`;
+  else h+=`<div class="ans" style="font-size:24px">وحش الـ600</div><p class="note" style="text-align:center">عم ينقّوا الفئات عالشاشة الكبيرة…</p>`;
+  jb.innerHTML=h+'</div>';
+  jb.querySelectorAll('.ffps span').forEach((x,k)=>x.querySelector('i').textContent=tm[k].n);
+  const cc=jb.querySelector('.cc');if(cc)cc.textContent=String(c.cat||'');const q=jb.querySelector('.w6jq');if(q)q.textContent=String(c.q||'');
+  const a=jb.querySelector('.w6ja');if(a)a.textContent=String(c.a||'');
+  const bt=jb.querySelector('.ans');if(f.st==='board'&&bt)bt.textContent='دور '+(tm[f.turn]?tm[f.turn].n:'');
+  jb.querySelectorAll('button[data-c="award"]').forEach(b=>{const k=+b.dataset.w;if(k>=0)b.textContent='✅ '+tm[k].n});
+  jb.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{jb.querySelectorAll('button[data-c]').forEach(x=>x.disabled=true);wsend({c:b.dataset.c,w:b.dataset.w!==undefined?+b.dataset.w:undefined})});
+ }
  function draw(){
   const jb=$('#jb'),js=$('#js');
   if(!H){js.textContent='ناطرين الشاشة الكبيرة… افتحوا اللعبة على الآيباد أو التلفزيون.';jb.innerHTML='';sig='';return}
@@ -1732,6 +1811,7 @@ function phoneView(room){
   const st=H.st||{},meName=me.role==='judge'?'الحكم':(names[me.i]||'');
   js.textContent=(me.role==='judge'?'إنت الحكم':'إنت '+meName)+' · موصول ✓';
   if(H.ff&&typeof H.ff==='object'){ffPhone(jb,names,cs);return}
+  if(H.w6&&typeof H.w6==='object'){w6Phone(jb);return}
   if(me.role==='player'){const sc=H.sec;
    if(sc&&sc.to===me.i){const s='sec'+sc.id+sc.w+sc.ph+sc.ch;if(s===sig)return;sig=s;if(pp){pp.stop();pp=null}
     if(sc.ph!=='pick'&&+sc.dr){
@@ -1769,7 +1849,7 @@ function phoneView(room){
 const loadJS=(()=>{const m={};return src=>m[src]||(m[src]=new Promise(res=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>res(true);s.onerror=()=>{delete m[src];res(false)};document.head.appendChild(s)}))})();
 function withTimeout(p,ms){return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])}
 function makeHost(tries=0){return new Promise(res=>{
- const peer=new Peer('tetawheel-'+code);const conns=new Map();let handler=null,drawH=null,ffH=null,mine={},done=false;
+ const peer=new Peer('tetawheel-'+code);const conns=new Map();let handler=null,drawH=null,ffH=null,w6H=null,mine={},done=false;
  const snap=()=>[...conns.values()].map(e=>e.info);
  const fire=ch=>handler&&handler({peers:snap(),joined:ch.joined||[],updated:ch.updated||[],left:ch.left||[]});
  peer.on('open',()=>{done=true;res(api)});
@@ -1778,11 +1858,11 @@ function makeHost(tries=0){return new Promise(res=>{
  peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}});
  peer.on('connection',c=>{
   c.on('open',()=>{const info={peer:c.peer,sameTab:false,presence:{}};conns.set(c.peer,{c,info});c.send({t:'p',p:mine});fire({joined:[info]})});
-  c.on('data',d=>{if(d&&d.t==='f'){const e=conns.get(c.peer);if(e&&ffH)ffH(e.info.presence||{},d);return}if(d&&d.t==='d'){const e=conns.get(c.peer);if(e&&drawH)drawH(e.info.presence||{},d);return}if(!d||d.t!=='p')return;const e=conns.get(c.peer);if(!e)return;e.info={peer:c.peer,sameTab:false,presence:d.p||{}};fire({updated:[e.info]})});
+  c.on('data',d=>{if(d&&d.t==='w'){const e=conns.get(c.peer);if(e&&w6H)w6H(e.info.presence||{},d);return}if(d&&d.t==='f'){const e=conns.get(c.peer);if(e&&ffH)ffH(e.info.presence||{},d);return}if(d&&d.t==='d'){const e=conns.get(c.peer);if(e&&drawH)drawH(e.info.presence||{},d);return}if(!d||d.t!=='p')return;const e=conns.get(c.peer);if(!e)return;e.info={peer:c.peer,sameTab:false,presence:d.p||{}};fire({updated:[e.info]})});
   c.on('close',()=>{const e=conns.get(c.peer);conns.delete(c.peer);fire({left:e?[e.info]:[]})});
  });
  const api={presence(patch){Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];for(const {c} of conns.values())if(c.open)try{c.send({t:'p',p:mine})}catch(_){}return Promise.resolve()},
-  onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}},onDraw(fn){drawH=fn},onFF(fn){ffH=fn}};
+  onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}},onDraw(fn){drawH=fn},onFF(fn){ffH=fn},onW6(fn){w6H=fn}};
 })}
 function makePhone(hc){return new Promise(res=>{
  const peer=new Peer();let handler=null,errH=null,mine={},host=null,conn=null,done=false;
@@ -2253,12 +2333,274 @@ function ffRender(fx){const el=$('#ffv');if(!el||!ffOn())return;
  if(fx&&SFX[fx])SFX[fx]();if(fx==='round')setTimeout(()=>SFX.round(),350);
 }
 
+const W6=[
+{t:'لبنان',e:'🇱🇧',q:[[
+['شو عاصمة لبنان؟','بيروت'],['شو الشجرة اللي على علم لبنان؟','الأرزة'],['أي يوم عيد الاستقلال بلبنان؟','22 تشرين الثاني'],['شو اسم العملة اللبنانية؟','الليرة اللبنانية'],
+['شو اسم المغارة اللبنانية المشهورة اللي كانت مرشّحة لعجائب الدنيا الطبيعية؟','مغارة جعيتا'],['شو اسم الصخرة المشهورة ببحر بيروت؟','صخرة الروشة'],['بأي مدينة هياكل رومانية ضخمة متل معبد باخوس؟','بعلبك'],
+['شو اسم مطار بيروت الدولي؟','مطار رفيق الحريري الدولي'],['أي بحر بيطلّ عليه لبنان؟','البحر الأبيض المتوسط'],['مين المطربة اللي بيسمّوها "جارة القمر"؟','فيروز'],
+['أي سلطة لبنانية أساسها البقدونس والبرغل؟','التبولة'],['شو ألوان علم لبنان؟','أحمر وأبيض وأرزة خضرا'],['شو اسم المدينة اللبنانية اللي بالشمال ومشهورة بالحلويات وقلعتها؟','طرابلس']
+],[
+['شو أعلى قمة بلبنان؟','القرنة السوداء'],['شو أطول نهر بلبنان؟','نهر الليطاني'],['بأي سنة استقلّ لبنان؟','1943'],['مين أول رئيس جمهورية للبنان بعد الاستقلال؟','بشارة الخوري'],
+['شو الاسم الحقيقي لفيروز؟','نهاد حداد'],['شو أوّل كلمتين بالنشيد الوطني اللبناني؟','كلّنا للوطن'],['أي مدينة لبنانية من أقدم المدن المأهولة بالعالم؟','جبيل'],
+['شو اسم القصر التاريخي بالشوف اللي بناه الأمير بشير؟','قصر بيت الدين'],['شو اسم الوادي المقدّس بالشمال المسجّل عند اليونسكو؟','وادي قاديشا'],
+['بأي مدينة لبنانية "قلعة البحر" ومتحف الصابون؟','صيدا'],['مين الكاتب اللبناني صاحب كتاب "النبي"؟','جبران خليل جبران'],['شو اسمَي الأخوين الرحباني؟','عاصي ومنصور']
+],[
+['قدّيش مساحة لبنان تقريباً؟','حوالي 10452 كلم²'],['مين كتب كلمات النشيد الوطني اللبناني؟','رشيد نخلة'],['مين لحّن النشيد الوطني اللبناني؟','وديع صبرا'],
+['قدّيش ارتفاع القرنة السوداء تقريباً؟','حوالي 3088 متر'],['بأي بلدة وُلد جبران خليل جبران؟','بشرّي'],['شو اسم أكبر بحيرة اصطناعية بلبنان؟','بحيرة القرعون'],
+['بأي سنة انوقّع اتفاق الطائف؟','1989'],['بأي سنة بلّشت الحرب الأهلية اللبنانية؟','1975'],['مين أول رئيس حكومة بلبنان بعد الاستقلال؟','رياض الصلح'],
+['شو اسم أكبر محمية طبيعية بلبنان؟','محمية أرز الشوف'],['أي نهر لبناني اسمو القديم "نهر أدونيس"؟','نهر إبراهيم'],['مين الأمير اللي بنى قصر بيت الدين؟','الأمير بشير الشهابي الثاني'],
+['شو كان الاسم الروماني القديم لبيروت؟','بيريتوس']
+]]},
+{t:'معلومات عامة',e:'🧠',q:[[
+['كم يوم بالسنة الكبيسة؟','366'],['شو أكبر كوكب بالمجموعة الشمسية؟','المشتري'],['كم قارة بالعالم؟','7'],['شو أكبر محيط بالعالم؟','المحيط الهادئ'],
+['شو عاصمة فرنسا؟','باريس'],['شو أسرع حيوان عالأرض؟','الفهد'],['بأي بلد الأهرامات المشهورة؟','مصر'],['كم لاعب لكل فريق كرة قدم بالملعب؟','11'],
+['شو الكوكب اللي بيسمّوه "الكوكب الأحمر"؟','المريخ'],['شو أكبر حيوان بالعالم؟','الحوت الأزرق'],['شو العضو اللي بيضخّ الدم بالجسم؟','القلب'],['كم رجل للعنكبوت؟','8']
+],[
+['شو أصغر كوكب بالمجموعة الشمسية؟','عطارد'],['مين رسم لوحة الموناليزا؟','ليوناردو دافنشي'],['شو العنصر الكيميائي اللي رمزو O؟','الأكسجين'],['كم عظمة بجسم الإنسان البالغ؟','206'],
+['شو أعلى جبل بالعالم؟','إيفرست'],['شو أكبر صحراء حارّة بالعالم؟','الصحراء الكبرى'],['بأي سنة بلّشت الحرب العالمية التانية؟','1939'],['شو أكبر دولة بالعالم بالمساحة؟','روسيا'],
+['شو عملة اليابان؟','الين'],['مين كتب "روميو وجولييت"؟','وليام شكسبير'],['مين صاحب نظرية النسبية؟','ألبرت أينشتاين'],['شو الغاز اللي بتاخدو النباتات وبتطلّع أكسجين؟','ثاني أكسيد الكربون']
+],[
+['شو الغاز الأكتر وجوداً بهوا الأرض؟','النيتروجين'],['مين أول إنسان مشي عالقمر؟','نيل أرمسترونغ'],['شو أصغر دولة بالعالم؟','الفاتيكان'],['شو اسم أعمق نقطة بالمحيطات؟','خندق ماريانا'],
+['شو الرمز الكيميائي للدهب؟','Au'],['بأي سنة وقع جدار برلين؟','1989'],['كم قلب للأخطبوط؟','3'],['شو أكبر عضو بجسم الإنسان؟','الجلد'],
+['شو أطول عظمة بجسم الإنسان؟','عظمة الفخذ'],['قدّيش سرعة الضوء تقريباً؟','حوالي 300 ألف كلم بالثانية'],['بأي سنة نزل الإنسان عالقمر أوّل مرّة؟','1969'],['شو العنصر الكيميائي اللي رمزو Fe؟','الحديد'],
+['كم كوكب بالمجموعة الشمسية؟','8']
+]]},
+{t:'إسلاميات',e:'🕌',q:[[
+['كم سورة بالقرآن الكريم؟','114'],['شو أوّل سورة بالمصحف؟','الفاتحة'],['كم صلاة مفروضة باليوم؟','5'],['كم ركن للإسلام؟','5'],
+['بأي شهر بيصوموا المسلمين؟','رمضان'],['شو اسم أمّ النبي محمد ﷺ؟','آمنة بنت وهب'],['بأي مدينة وُلد النبي محمد ﷺ؟','مكّة المكرّمة'],['شو اسم الملَك اللي نزل بالوحي على النبي ﷺ؟','جبريل'],
+['لوين بيتوجّه المسلم بصلاتو؟','الكعبة بمكّة'],['كم جزء بالقرآن الكريم؟','30'],['شو أوّل كلمة نزلت من القرآن؟','اقرأ']
+],[
+['شو أطول سورة بالقرآن؟','البقرة'],['شو أقصر سورة بالقرآن؟','الكوثر'],['مين أوّل مؤذّن بالإسلام؟','بلال بن رباح'],['مين أوّل خليفة بعد النبي ﷺ؟','أبو بكر الصدّيق'],
+['شو اسم أوّل زوجة للنبي ﷺ؟','خديجة بنت خويلد'],['أي سورة ما بتبلّش بالبسملة؟','سورة التوبة'],['مين النبي اللي ابتلعو الحوت؟','يونس عليه السلام'],['شو السورة اللي اسمها على اسم امرأة؟','سورة مريم'],
+['أي نبي حكى وهو طفل بالمهد؟','عيسى عليه السلام'],['بأي ليلة نزل القرآن؟','ليلة القدر'],['مين بنى الكعبة مع ابنو إسماعيل؟','النبي إبراهيم عليه السلام'],['شو اسم الغزوة اللي حفروا فيها خندق حول المدينة؟','غزوة الخندق (الأحزاب)']
+],[
+['بأي سنة هجرية صارت غزوة بدر؟','السنة التانية للهجرة'],['كم مرّة انذكر اسم "محمد" بالقرآن؟','4 مرّات'],['أي سورة فيها البسملة مرّتين؟','سورة النمل'],['آية الكرسي بأي سورة؟','سورة البقرة'],
+['شو كانت القبلة الأولى للمسلمين؟','المسجد الأقصى'],['مين الصحابي اللي لقبو "سيف الله المسلول"؟','خالد بن الوليد'],['قصّة ذي القرنين بأي سورة؟','سورة الكهف'],['قدّيش نسبة زكاة المال؟','2.5% (ربع العُشر)'],
+['مين الخليفة اللي جمع القرآن بمصحف واحد ووزّعو عالأمصار؟','عثمان بن عفّان'],['مين كفل النبي ﷺ بعد وفاة جدّو عبد المطّلب؟','عمّو أبو طالب'],['بأي سنة ميلادية صارت الهجرة النبوية؟','622'],
+['قدّيش استمرّ نزول القرآن تقريباً؟','حوالي 23 سنة'],['مين أوّل من أسلم من الصبيان؟','علي بن أبي طالب']
+]]},
+{t:'جغرافيا وعواصم',e:'🌍',q:[[
+['شو عاصمة إيطاليا؟','روما'],['شو عاصمة مصر؟','القاهرة'],['شو عاصمة سوريا؟','دمشق'],['شو عاصمة إسبانيا؟','مدريد'],['شو عاصمة بريطانيا؟','لندن'],
+['شو أكبر قارة بالعالم؟','آسيا'],['أي بلد شكلو عالخريطة متل الجزمة؟','إيطاليا'],['شو عاصمة ألمانيا؟','برلين'],['شو عاصمة الأردن؟','عمّان']
+],[
+['شو عاصمة تركيا؟','أنقرة'],['شو عاصمة البرازيل؟','برازيليا'],['شو عاصمة المغرب؟','الرباط'],['شو عاصمة كوريا الجنوبية؟','سيول'],['شو عاصمة الأرجنتين؟','بوينس آيرس'],
+['شو أصغر قارة بالعالم؟','أستراليا'],['شو أطول سلسلة جبال بالعالم؟','جبال الأنديز'],['أي نهر بيمرق بمدينة باريس؟','نهر السين'],['شو عاصمة الهند؟','نيودلهي']
+],[
+['شو عاصمة نيوزيلندا؟','ويلينغتون'],['شو عاصمة نيجيريا؟','أبوجا'],['شو عاصمة باكستان؟','إسلام آباد'],['شو أكبر جزيرة بالعالم؟','غرينلاند'],['شو عاصمة سويسرا؟','برن'],
+['شو عاصمة كازاخستان؟','أستانا'],['أي بلد بيمرق فيه أكبر جزء من نهر الأمازون؟','البرازيل'],['شو عاصمة أستراليا؟','كانبرا'],['شو عاصمة كندا؟','أوتاوا']
+]]},
+{t:'للبنات',e:'💅',q:[[
+['شو اسم الأميرة اللي ضيّعت فردة صبّاطها بالحفلة؟','سندريلا'],['شو اسم الملكة بفيلم Frozen اللي عندها قوّة التلج؟','إلسا'],['شو اسم أخت إلسا بفيلم Frozen؟','آنا'],
+['شو اسم الدمية الشقرا الأشهر بالعالم؟','باربي'],['شو بيحطّوا عالرموش ليطوّلوها ويسوّدوها؟','الماسكارا'],['شو اسم الأميرة اللي أكلت التفاحة المسمومة؟','سنو وايت (بياض التلج)'],
+['شو اسم حوريّة البحر بفيلم ديزني؟','آرييل'],['شو اللون اللي بيطلع من خلط الأحمر والأبيض؟','الزهري'],['شو اسم الأميرة اللي شعرها طويل كتير ومحبوسة بالبرج؟','رابونزل'],['شو اسم الجنّية الصغيرة رفيقة بيتر بان؟','تينكر بيل']
+],[
+['شو اسم الأميرة بفيلم "علاء الدين"؟','ياسمين'],['بقصّة "الجميلة والوحش"، شو اسم الجميلة؟','بيل'],['أي ماركة أزياء فرنسية شعارها حرفين C متعاكسين؟','شانيل'],
+['شو اسم الأميرة المحاربة الصينية بفيلم ديزني؟','مولان'],['مين المغنّية الأمريكية صاحبة أغنية "Shake It Off"؟','تايلور سويفت'],['أي فيتامين بيعطيه نور الشمس للجسم؟','فيتامين D'],
+['شو اسم الأميرة بفيلم "الأميرة النائمة"؟','أورورا'],['أي حجر كريم لونو أحمر؟','الياقوت'],['شو اسم الأداة اللي بتعمل تموّجات (كيرلي) بالشعر؟','الكيرلر (مكواة التمويج)'],['مين المغنّية صاحبة أغنية "Halo"؟','بيونسيه']
+],[
+['شو اسم مؤسّسة ماركة شانيل؟','كوكو شانيل'],['أي مصمّم أزياء لبناني لبست هالي بيري من تصميمو بالأوسكار سنة 2002؟','إيلي صعب'],['أي ماركة أحذية فخمة معروفة بالنعل الأحمر؟','كريستيان لوبوتان'],
+['شو الحجر الكريم الأقسى بالطبيعة؟','الألماس'],['كم قيراط الدهب الخالص؟','24 قيراط'],['أي ماركة فرنسية شعارها عربيّة بحصان؟','هيرميس'],
+['شو اسم الأميرة الأمريكية الأصلية بفيلم ديزني اللي بتحب جون سميث؟','بوكاهونتاس'],['شو اسم أوّل أميرة سمرا عند ديزني، بفيلم "الأميرة والضفدع"؟','تيانا'],['شو اسم مدينة الموضة الإيطالية الأشهر؟','ميلانو']
+]]},
+{t:'للشباب',e:'🏎️',q:[[
+['شو الحيوان اللي على شعار سيارة فيراري؟','حصان'],['شو الحيوان اللي على شعار سيارة لامبورغيني؟','ثور'],['أي شركة بتصنع البلايستيشن؟','سوني'],['أي شركة بتصنع الآيفون؟','آبل'],
+['شو اسم السبّاك صاحب القبعة الحمرا بألعاب نينتندو؟','ماريو'],['من أي بلد سيارات BMW؟','ألمانيا'],['شو اسم القنفذ الأزرق السريع بألعاب سيغا؟','سونيك'],['شو اسم لعبة المكعبات اللي بتبني فيها عالم كامل؟','ماينكرافت'],
+['شو اسم اللعبة اللي فيها 100 لاعب بينزلوا من باص طاير؟','فورتنايت'],['أي شركة بتصنع جهاز Xbox؟','مايكروسوفت']
+],[
+['أي شركة بتصنع سيارة موستانغ؟','فورد'],['من أي بلد سيارات تويوتا؟','اليابان'],['مين مؤسّس شركة مايكروسوفت الأشهر؟','بيل غيتس'],['مين مدير شركة تسلا الأشهر؟','إيلون ماسك'],
+['شو اسم أخو ماريو؟','لويجي'],['بأي لعبة بتلاقي مدينة "لوس سانتوس"؟','GTA V'],['شو يعني CPU بالكمبيوتر؟','المعالج (وحدة المعالجة المركزية)'],['البطل "كريتوس" من أي لعبة؟','God of War'],
+['من أي بلد سيارات فولفو؟','السويد'],['أي شركة اشترت إنستغرام سنة 2012؟','فيسبوك (ميتا)']
+],[
+['من أي بلد سيارات كوينيغسيغ الخارقة؟','السويد'],['بأي سنة نزل أوّل آيفون؟','2007'],['شو اسم البطل بسلسلة ألعاب "The Legend of Zelda"؟','لينك'],['بأي سنة نزل أوّل بلايستيشن باليابان؟','1994'],
+['شو اسم الشركة اللي عملت لعبة ماينكرافت بالأساس؟','موجانغ'],['شو يعني GPU؟','معالج الرسوميات (كرت الشاشة)'],['كم ميغابايت بالغيغابايت (بحساب الكمبيوتر)؟','1024'],
+['أي شركة سيارات ألمانية شعارها 4 حلقات؟','أودي'],['من أي بلد سيارات بوغاتي بالأصل؟','فرنسا'],['شو اسم مؤسّس شركة آبل مع ستيف وزنياك؟','ستيف جوبز']
+]]},
+{t:'كرة القدم',e:'⚽',q:[[
+['مين ربح كأس العالم 2022؟','الأرجنتين'],['وين انلعب كأس العالم 2022؟','قطر'],['ميسي من أي بلد؟','الأرجنتين'],['كريستيانو رونالدو من أي بلد؟','البرتغال'],
+['قدّيش مدّة مباراة كرة القدم الأساسية؟','90 دقيقة'],['شو لون الكرت اللي بيطرد اللاعب؟','الأحمر'],['أي نادي ملعبو "سانتياغو برنابيو"؟','ريال مدريد'],['شو اسم ملعب برشلونة؟','كامب نو'],
+['محمد صلاح من أي بلد؟','مصر'],['كل قدّيش بينعمل كأس العالم؟','كل 4 سنين']
+],[
+['مين البلد اللي ربح كأس العالم أكتر شي؟','البرازيل (5 مرّات)'],['مين ربح كأس العالم 2018؟','فرنسا'],['أي نادي ربح دوري أبطال أوروبا أكتر مرّة؟','ريال مدريد'],['بأي نادي إنكليزي بيلعب محمد صلاح؟','ليفربول'],
+['كم مرّة ربح ميسي الكرة الدهبية؟','8 مرّات'],['مين هدّاف كأس العالم 2022؟','كيليان مبابي'],['شو اسم المدرّب الأسطوري اللي درّب مانشستر يونايتد 26 سنة؟','السير أليكس فيرغسون'],
+['وين بينعمل كأس العالم 2026؟','أمريكا وكندا والمكسيك'],['مين ربح كأس العالم 2014؟','ألمانيا'],['شو اسم البطولة بين منتخبات أمريكا الجنوبية؟','كوبا أمريكا']
+],[
+['أي بلد استضاف أوّل كأس عالم سنة 1930؟','الأوروغواي'],['مين أكتر لاعب سجّل أهداف بتاريخ كأس العالم؟','ميروسلاف كلوزه (16 هدف)'],['بأي سنة ربحت إيطاليا آخر كأس عالم إلها؟','2006'],
+['مين ربح يورو 2016؟','البرتغال'],['مين ربح كأس العالم 2010؟','إسبانيا'],['مين سجّل هدف "يد الله" سنة 1986؟','دييغو مارادونا'],['أي نادي لقبو "السيدة العجوز"؟','يوفنتوس'],
+['كم مرّة ربحت ألمانيا كأس العالم؟','4 مرّات'],['أي نادي ربح أوّل نسخة من البريميرليغ (1992-93)؟','مانشستر يونايتد'],['مين ربح كأس آسيا 2023 (انلعبت بأوّل 2024)؟','قطر']
+]]},
+{t:'أفلام عالمية',e:'🎬',q:[[
+['شو اسم الأسد الصغير بفيلم "الأسد الملك"؟','سيمبا'],['شو اسم الغول الأخضر اللي ساكن بالمستنقع؟','شريك'],['شو اسم الكاوبوي الدمية بفيلم Toy Story؟','وودي'],
+['شو اسم السمكة الصغيرة اللي ضاعت وبيّها عم يدوّر عليها؟','نيمو'],['أي بطل خارق عندو حرف S على صدرو؟','سوبرمان'],['أي بطل خارق بيرمي شبك عنكبوت؟','سبايدرمان'],
+['شو اسم الولد اللي نسيوه أهلو بالبيت بفيلم Home Alone؟','كيفن'],['شو اسم الباندا اللي صار بطل كونغ فو؟','بو'],['بفيلم "تايتانيك"، شو صار بالسفينة؟','غرقت بعد ما ضربت جبل جليد'],['شو اسم الروبوت الصغير اللي عم ينضّف الأرض لحالو؟','وول-إي (WALL-E)']
+],[
+['مين بطل فيلم "تايتانيك"؟','ليوناردو دي كابريو'],['مين مخرج "تايتانيك" و"أفاتار"؟','جيمس كاميرون'],['شو اسم الشرّير بفيلم الأسد الملك؟','سكار'],['شو اسم أب سيمبا؟','موفاسا'],
+['بأي مدينة بيعيش باتمان؟','غوثام'],['شو اسم الشرّير الكبير بأفلام Avengers اللي جمع الأحجار؟','ثانوس'],['شو اسم القبطان بأفلام "قراصنة الكاريبي"؟','جاك سبارو'],
+['شو اسم العالم/القمر اللي بتصير فيه قصّة فيلم Avatar؟','باندورا'],['شو اسم العيلة بفيلم "The Godfather"؟','كورليوني'],['مين أخرج فيلم "Inception"؟','كريستوفر نولان']
+],[
+['كم جايزة أوسكار ربح فيلم تايتانيك؟','11'],['مين الممثّلة اللي لعبت دور "روز" بتايتانيك؟','كيت وينسلت'],['أي فيلم كوري ربح أوسكار أفضل فيلم سنة 2020؟','Parasite (طفيلي)'],
+['مين لعب دور الجوكر بفيلم The Dark Knight سنة 2008؟','هيث ليدجر'],['مين أخرج ثلاثية "سيّد الخواتم"؟','بيتر جاكسون'],['بأي سنة نزل فيلم تايتانيك؟','1997'],
+['بأي فيلم البطل بيختار بين حبّة حمرا وحبّة زرقا؟','The Matrix'],['شو اسم الممثّل اللي قال "I\'ll be back" بفيلم Terminator؟','أرنولد شوارزنيغر'],['شو اسم الأرنبة الشرطية بطلة فيلم Zootopia؟','جودي هوبس'],['مين لعب دور "فورست غامب"؟','توم هانكس']
+]]},
+{t:'مسلسلات عربية',e:'📺',q:[[
+['مسلسل سوري مشهور عن حارة شامية أيّام الانتداب الفرنسي','باب الحارة'],['مين بطل مسلسل "الهيبة"؟','تيم حسن'],['مين الممثّل اللي لعب "غوّار الطوشة"؟','دريد لحّام'],
+['مين بطل مسلسل "الكبير أوي"؟','أحمد مكّي'],['مسلسل مصري عن جاسوس مصري بإسرائيل من بطولة محمود عبد العزيز','رأفت الهجّان'],['مين بطل مسلسل "مرايا" السوري؟','ياسر العظمة'],['شو اسم المسلسل السوري القديم اللي فيه غوّار وحسني البورظان وأبو عنتر؟','صحّ النوم'],['مين الممثّل المصري الملقّب بـ"الزعيم"؟','عادل إمام']
+],[
+['شو اسم شخصية تيم حسن بالهيبة؟','جبل شيخ الجبل'],['مين الممثّلة اللي لعبت دور أمّ جبل بالهيبة؟','منى واصف'],['شو اسم الصاحبين بمسلسل "ضيعة ضايعة"؟','أسعد وجودة'],
+['مين بطل مسلسل "الزير سالم"؟','سلّوم حدّاد'],['مين بطل مسلسل "عائلة الحاج متولّي"؟','نور الشريف'],['مين كاتب مسلسل "ليالي الحلمية"؟','أسامة أنور عكاشة'],['مين الممثّل اللي لعب دور "جودة" بضيعة ضايعة؟','باسم ياخور'],['مين الممثّل اللي لعب دور "حسني البورظان"؟','نهاد قلعي']
+],[
+['شو اسم الضيعة بمسلسل "ضيعة ضايعة"؟','أم الطنافس'],['مين أخرج مسلسل "التغريبة الفلسطينية"؟','حاتم علي'],['مين بطلة مسلسل "خمسة ونص" مع قصي خولي؟','نادين نسيب نجيم'],
+['مين كاتب مسلسل "الزير سالم"؟','ممدوح عدوان'],['مين مخرج مسلسل "الزير سالم"؟','حاتم علي'],['مين كاتب مسلسل "رأفت الهجّان"؟','صالح مرسي'],['مين لعب دور "أبو عنتر" بمسلسل صحّ النوم؟','ناجي جبر'],['مين الممثّل اللي لعب دور "أسعد" بضيعة ضايعة؟','نضال سيفو']
+]]},
+{t:'باب الحارة',e:'🏘️',q:[[
+['شو اسم الحارة بمسلسل باب الحارة؟','حارة الضبع'],['بأي مدينة بتصير قصّة باب الحارة؟','دمشق (الشام)'],['شو مهنة أبو عصام بالحارة؟','حلّاق (وحكيم الحارة)'],['مين الممثّل اللي لعب دور أبو عصام؟','عبّاس النوري'],['شو لقب أبو شهاب بالحارة؟','العكيد'],['شو اسم الرجل اللي بيحكي قصص عنترة بالقهوة؟','الحكواتي'],['شو بيسكّروا كل ليلة ليحموا الحارة؟','باب الحارة'],['ضدّ مين كانوا يقاوموا أهل الحارة؟','الفرنساوية (الانتداب الفرنسي)'],['وين بيجتمعوا رجال الحارة بالمسا؟','بالقهوة (قهوة أبو حاتم)']
+],[
+['مين لعب دور أبو شهاب؟','سامر المصري'],['مين لعب دور معتز؟','وائل شرف'],['شو اسم زعيم الحارة بالأجزاء الأولى؟','أبو صالح'],['شو اسم صاحب القهوة بالحارة؟','أبو حاتم'],
+['شو اسم ابن أبو عصام؟','عصام'],['مين كان عكيد الحارة بالأجزاء الأولى؟','أبو شهاب']
+],[
+['مين أخرج باب الحارة؟','بسّام الملا'],['بأي سنة انعرض أوّل جزء من باب الحارة؟','2006'],['مين لعبت دور أم عصام؟','صباح الجزائري'],['مين لعب دور أبو بدر؟','محمد خير الجرّاح'],
+['مين لعب دور الزعيم أبو صالح؟','عبد الرحمن آل رشي'],['مين لعب دور عصام؟','ميلاد يوسف'],['مين لعبت دور فوزية مرت أبو بدر؟','شكران مرتجى'],['مين لعب دور أبو حاتم صاحب القهوة؟','وفيق الزعيم']
+]]},
+{t:'هاري بوتر',e:'⚡',q:[[
+['شو اسم مدرسة السحر بهاري بوتر؟','هوغوورتس'],['شو اسم بومة هاري؟','هيدويغ'],['شو اسم الساحر الشرّير؟','فولدمورت'],['شو اسم صاحب هاري أبو شعر أحمر؟','رون ويزلي'],
+['شو اسم البنت الشاطرة صاحبة هاري؟','هيرميون غرينجر'],['شو شكل الندبة على جبين هاري؟','برق'],['شو اسم الرياضة اللي بيلعبوها عالمكانس؟','كويدتش']
+],[
+['لأي بيت انفرز هاري؟','غريفندور'],['شو اسم مدير هوغوورتس؟','ألبوس دمبلدور'],['شو اسم العملاق حارس المفاتيح؟','هاغريد'],['أي بيت شعارو الأفعى؟','سليذرين'],
+['شو اسم عدو هاري بالمدرسة أبو شعر أشقر؟','دراكو مالفوي'],['من أي رصيف بيطلع قطار هوغوورتس؟','9 ¾'],['شو اسم الطابة الدهبية الصغيرة بالكويدتش؟','السنيتش الدهبي'],['مين كاتبة هاري بوتر؟','ج. ك. رولينغ']
+],[
+['شو اسم أستاذ الجرعات اللي طلع بالآخر إنو كان عم يحمي هاري؟','سيفيروس سناب'],['شو اسم عيلة خالة هاري اللي ربّوه؟','عيلة دورسلي'],['شو اسم ابن خالة هاري؟','دودلي'],['شو اسم سجن السحرة؟','أزكابان'],
+['شو اسم الجنّي المنزلي اللي حرّرو هاري؟','دوبي'],['مين عرّاب هاري؟','سيريوس بلاك'],['شو الاسم الحقيقي لفولدمورت؟','توم مارفولو ريدل'],['كم كتاب بسلسلة هاري بوتر الأساسية؟','7'],['شو اسم بنك السحرة؟','غرينغوتس']
+]]},
+{t:'فريندز (Friends)',e:'🛋️',q:[[
+['كم صديق أساسي بمسلسل Friends؟','6'],['شو اسم القهوة اللي دايماً قاعدين فيها؟','سنترال بيرك'],['بأي مدينة بتصير قصّة Friends؟','نيويورك'],['شو جملة جوي المشهورة؟','How you doin\'?'],
+['مين أخو مونيكا؟','روس'],['شو مهنة مونيكا؟','طبّاخة (شيف)'],['مين بتغنّي وبتعزف غيتار بالقهوة؟','فيبي'],['مين اشتغلت نادلة (جرسونة) بسنترال بيرك بالأوّل؟','رايتشل']
+],[
+['شو كان الحيوان الأليف عند روس بالمواسم الأولى؟','قرد اسمو مارسيل'],['شو اسم أغنية فيبي المشهورة؟','Smelly Cat'],['شو مهنة روس؟','عالم مستحاثات وديناصورات'],['كم موسم لمسلسل Friends؟','10'],
+['مين تجوّزت مونيكا؟','تشاندلر'],['شو جملة روس المشهورة عن علاقتو برايتشل؟','We were on a break!']
+],[
+['شو اسم البطريق اللعبة تبع جوي؟','هَغزي (Hugsy)'],['كم مرّة تجوّز روس؟','3 مرّات'],['شو اسم بنت روس ورايتشل؟','إيما'],['شو الاسم الأوسط لتشاندلر؟','موريل'],
+['شو اسم الدكتور اللي بيلعب دورو جوي بمسلسل "Days of Our Lives"؟','دريك راموراي'],['بأي شركة أزياء اشتغلت رايتشل؟','رالف لورين'],['شو اسم أخت فيبي التوأم؟','أورسولا']
+]]},
+{t:'كرتون زمان',e:'📼',q:[[
+['شو اسم القط والفار الأشهر؟','توم وجيري'],['شو اسم الكابتن اللي بيلعب فوتبول بالكرتون الياباني؟','كابتن ماجد'],['شو اسم القناة اللي شعارها "قناة شباب المستقبل"؟','سبيستون'],
+['شو اسم الإسفنجة الصفرا اللي ساكنة تحت البحر؟','سبونج بوب'],['كم سلحفاة بسلاحف النينجا؟','4'],['شو اسم الفار الأشهر عند ديزني؟','ميكي ماوس'],['شو اسم البوكيمون الأصفر الأشهر؟','بيكاتشو'],['شو اسم الدبدوب الأصفر اللي بيحبّ العسل؟','ويني الدبدوب']
+],[
+['شو أسماء سلاحف النينجا؟','ليوناردو، رافاييل، دوناتيلو، مايكل أنجلو'],['شو اسم البطل بكرتون "دراغون بول"؟','غوكو'],['شو اسم صاحب سبونج بوب النجمة البحرية؟','بسيط (باتريك)'],
+['شو اسم الكرتون عن ولد فقير بيدوّر على أمّو وبيمشي مع فرقة موسيقية؟','ريمي'],['شو اسم الكلب اللي بيحلّ ألغاز مع أصحابو؟','سكوبي دو'],['شو الاسم الحقيقي للمحقّق كونان؟','شينيتشي كودو'],['شو اسم صديق ميكي ماوس البطّ؟','دونالد داك']
+],[
+['مين ابتكر توم وجيري؟','ويليام هانا وجوزيف باربيرا'],['شو اسم البنت صاحبة شينيتشي بالمحقّق كونان؟','ران موري'],['شو الاسم الياباني لكابتن ماجد؟','تسوباسا'],['كم كرة تنّين لازم تنجمع بدراغون بول؟','7'],
+['بأي مطعم بيشتغل سبونج بوب؟','Krusty Krab (مطعم السيّد سلطع)'],['شو اسم صاحب المطعم عند سبونج بوب؟','السيّد سلطع (Mr. Krabs)'],['شو اسم أستاذ الحبّار جار سبونج بوب؟','شفيق (سكويدوارد)']
+]]},
+];
+// ===== وحش الـ600 =====
+// كل فئة: {t:اسم, e:إيموجي, q:[[أسئلة 200],[أسئلة 400],[أسئلة 600]]} وكل سؤال [السؤال, الجواب]
+const W6LV=[200,400,600];
+const w6CatBy=t=>W6.find(c=>c.t===t);
+const W6N=W6.reduce((a,c)=>a+c.q[0].length+c.q[1].length+c.q[2].length,0);
+function w6Fresh(old){const tn=old?old.teams:(T&&T.teams?T.teams.map((t,k)=>({n:t.n,c:TCOL[k]})):null);
+ return{st:'setup',teams:tn||[{n:'الفريق الأحمر',c:TCOL[0]},{n:'الفريق الأزرق',c:TCOL[1]}],cats:[],sc:[0,0],turn:0,used:{},cur:null,
+  help:[{call:1,two:1,dbl:1},{call:1,two:1,dbl:1}],time:old?old.time:60,steal:20,k:0,log:[]}}
+let V=store.get('w6');
+if(!V||!Array.isArray(V.teams)||!Array.isArray(V.cats)||V.cats.some(c=>!w6CatBy(c.t)))V=w6Fresh();
+if(V.st==='q'&&V.cur&&V.cur.ph!=='shown')V.cur.ph='up';
+const w6Save=()=>store.set('w6',V);
+const w6On=()=>!$('#w6Tab').classList.contains('hidden');
+const w6Key=(s,lv,j)=>s+'-'+lv+'-'+j;
+let w6Tm=null,w6Beep=-1;
+function w6Left(){const c=V.cur;if(!c||!c.end)return 0;return Math.max(0,(c.end-Date.now())/1000)}
+function w6Clock(){clearInterval(w6Tm);w6Tm=null;const c=V.cur;if(V.st!=='q'||!c||(c.ph!=='main'&&c.ph!=='steal'))return;
+ w6Tm=setInterval(()=>{const l=w6Left();const el=$('#w6left');if(el){el.textContent=Math.ceil(l);el.parentElement.style.setProperty('--p',(l/(c.ph==='main'?c.dur:V.steal)).toFixed(3));el.parentElement.classList.toggle('low',l<=5)}
+  const s=Math.ceil(l);if(s<=5&&s>0&&s!==w6Beep){w6Beep=s;tone(880,.08,'square',.08)}
+  if(l<=0){clearInterval(w6Tm);w6Tm=null;if(c.ph==='main')w6Do('steal');else w6Do('up')}},200)}
+function w6Do(c,d={}){
+ V.k=(V.k|0)+1;let fx=null;const cur=V.cur;
+ switch(c){
+  case 'pickcats':if(V.st==='setup'){V.st='pick';V.cats=[];fx='new'}break;
+  case 'cat':{if(V.st!=='pick'||V.cats.length>=6)break;const t=String(d.t||'');if(!w6CatBy(t)||V.cats.some(x=>x.t===t))break;V.cats.push({t,by:V.cats.length%2});fx='ctl';break}
+  case 'uncat':if(V.st==='pick'&&V.cats.length){V.cats.pop();fx='ctl'}break;
+  case 'randcats':if(V.st==='pick'){const left=shuffle(W6.filter(c=>!V.cats.some(x=>x.t===c.t)));while(V.cats.length<6&&left.length)V.cats.push({t:left.pop().t,by:V.cats.length%2});fx='ctl'}break;
+  case 'go':if(V.st==='pick'&&V.cats.length===6){V.st='board';V.sc=[0,0];V.turn=0;V.used={};V.log=[];V.help=[{call:1,two:1,dbl:1},{call:1,two:1,dbl:1}];fx='new'}break;
+  case 'open':{if(V.st!=='board')break;const s=+d.s,lv=+d.lv,j=+d.j;const k=w6Key(s,lv,j);if(!(s>=0&&s<6&&lv>=0&&lv<3&&(j===0||j===1))||V.used[k])break;
+   const cat=w6CatBy(V.cats[s].t),it=pick('w6:'+cat.t+':'+lv,cat.q[lv]);
+   V.cur={s,lv,j,k,q:String(it[0]),a:String(it[1]),ph:'main',team:V.turn,dbl:0,two:0,dur:V.time,end:Date.now()+V.time*1000};V.st='q';w6Beep=-1;fx='new';break}
+  case 'steal':if(V.st==='q'&&cur&&cur.ph==='main'){cur.ph='steal';cur.team=1-V.turn;cur.end=Date.now()+V.steal*1000;w6Beep=-1;fx='x1'}break;
+  case 'up':if(V.st==='q'&&cur&&(cur.ph==='main'||cur.ph==='steal')){cur.ph='up';cur.end=0;fx='x1'}break;
+  case 'show':if(V.st==='q'&&cur&&cur.ph!=='shown'){cur.ph='shown';cur.end=0;fx='ctl'}break;
+  case 'help':{if(V.st!=='q'||!cur||cur.ph!=='main')break;const h=V.help[V.turn],w=String(d.w);if(!h||!h[w])break;h[w]=0;
+   if(w==='call'){cur.end+=30000;cur.dur+=30}else if(w==='two')cur.two=1;else if(w==='dbl')cur.dbl=1;fx='ctl';break}
+  case 'award':{if(V.st!=='q'||!cur)break;const w=+d.w;if(!(w===-1||w===0||w===1))break;
+   const pts=w<0?0:W6LV[cur.lv]*(cur.dbl&&w===V.turn?2:1);if(w>=0)V.sc[w]+=pts;V.used[cur.k]={w};V.log.push({k:cur.k,w,pts,turn:V.turn});
+   V.turn=1-V.turn;V.cur=null;V.st=Object.keys(V.used).length>=36?'over':'board';fx=V.st==='over'?'win':(w>=0?'round':'x1');break}
+  case 'undo':if(V.st==='board'&&V.log.length){const l=V.log.pop();if(l.w>=0)V.sc[l.w]-=l.pts;delete V.used[l.k];V.turn=l.turn;fx='ctl'}break;
+  case 'back':if(V.st==='q'){V.st='board';V.cur=null;fx='ctl'}break;
+  case 'end':if(V.st==='board'||V.st==='q'){V.st='over';V.cur=null;fx='win'}break;
+  case 'new':V=w6Fresh(V);fx='new';break;
+ }
+ w6Save();if(w6On())w6Render(fx);pushHost();
+}
+function w6Msg(pr,d){if(!d||typeof d.c!=='string'||!w6On()||pr.r!=='judge')return;
+ if(['show','award','steal','up'].includes(d.c))w6Do(d.c,{w:d.w})}
+function w6Pub(){if(!w6On())return null;const c=V.cur,cat=c&&V.cats[c.s]?w6CatBy(V.cats[c.s].t):null;
+ return{st:V.st,teams:V.teams.map(t=>({n:t.n,c:t.c})),sc:V.sc,turn:V.turn,k:V.k|0,
+  cur:c?{q:c.q,a:c.a,ph:c.ph,team:c.team,pts:W6LV[c.lv],dbl:c.dbl,two:c.two,cat:cat?cat.e+' '+cat.t:''}:null}}
+// ===== شاشة وحش الـ600 =====
+function w6Teams(el){return V.teams.map((t,k)=>`<div class="fft k${k} ${V.st==='board'&&V.turn===k||V.st==='q'&&V.cur&&V.cur.team===k?'on':''}" style="--c:${t.c}"><span class="n">${esc(t.n)}</span><b>${V.sc[k]}</b></div>`)}
+function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
+ document.body.classList.toggle('ffplay',V.st==='board'||V.st==='q');
+ clearInterval(w6Tm);w6Tm=null;
+ if(fx&&SFX[fx])SFX[fx]();if(fx==='win'){confetti();setTimeout(()=>SFX.win(),300)}
+ if(V.st==='setup'){
+  el.innerHTML=`<div class="panel ffset"><h2>وحش الـ600</h2>
+  <p class="note">فريقين، كل فريق بينقّي 3 فئات، وكل فئة فيها أسئلة بـ <b>200</b> و<b>400</b> و<b>600</b> نقطة (الـ600 أصعب شي). كل دور بينقّي فريق سؤال من اللوح، وإذا ما عرفوا بيقدر الفريق التاني يسرقو. كل فريق عندو 3 وسائل مساعدة.</p>
+  <div class="ffteams">${V.teams.map((t,k)=>`<div class="ffteam" style="--c:${t.c}"><input id="w6n${k}" maxlength="18" aria-label="اسم الفريق"></div>`).join('')}</div>
+  <label class="l">وقت كل سؤال</label><div class="seg" id="w6time">${[30,45,60,90].map(s=>`<button data-s="${s}" class="${V.time===s?'sel':''}">${s} ثانية</button>`).join('')}</div>
+  <label class="l">الحكم (اختياري)</label><p class="note" style="margin:0 0 6px">إذا الحكم وصّل تلفونو، بيشوف الجواب عليه وبيعطي النقاط منّو. بلاه، كل شي بيمشي من هون.</p>${judgeBar()}
+  <div class="row"><button id="w6go" style="font-family:'Baloo Bhaijaan 2';font-size:22px">نقّوا الفئات ←</button></div>
+  <p class="note" style="text-align:center;margin-top:10px">${W6.length} فئة · ${W6N} سؤال · ما في سؤال بينعاد بنفس الفئة لحتّى يخلصوا</p></div>`;
+  V.teams.forEach((t,k)=>{const i=$('#w6n'+k);i.value=t.n;i.oninput=()=>{V.teams[k].n=i.value.trim()||(k?'الفريق الأزرق':'الفريق الأحمر');w6Save()}});
+  el.querySelectorAll('#w6time button').forEach(b=>b.onclick=()=>{V.time=+b.dataset.s;w6Save();w6Render()});
+  $('#w6go').onclick=()=>w6Do('pickcats');bindJudgeBar();return}
+ if(V.st==='pick'){const n=V.cats.length,who=n%2,full=n>=6;
+  el.innerHTML=`<div class="panel w6pick"><h2>نقّوا الفئات</h2>
+  <p class="w6who">${full?'جاهزين! 🎉':`دور <b style="color:${V.teams[who].c}">${esc(V.teams[who].n)}</b> ينقّوا فئة (${Math.floor(n/2)+1} من 3)`}</p>
+  <div class="w6cats">${W6.map(c=>{const p=V.cats.find(x=>x.t===c.t);return`<button class="w6c ${p?'on':''}" data-t="${esc(c.t)}" style="${p?'--c:'+V.teams[p.by].c:''}" ${p||full?'disabled':''}><span class="e">${c.e}</span><span class="t">${esc(c.t)}</span>${p?`<span class="by">${esc(V.teams[p.by].n)}</span>`:''}</button>`}).join('')}</div>
+  <div class="row"><button class="ghost" id="w6un" ${n?'':'disabled'}>↩ رجوع</button><button class="ghost" id="w6rnd" ${full?'disabled':''}>كمّل عشوائي 🎲</button><button id="w6start" ${full?'':'disabled'} style="font-family:'Baloo Bhaijaan 2';font-size:20px">يلّا نلعب!</button></div></div>`;
+  el.querySelectorAll('.w6c').forEach(b=>b.onclick=()=>w6Do('cat',{t:b.dataset.t}));
+  $('#w6un').onclick=()=>w6Do('uncat');$('#w6rnd').onclick=()=>w6Do('randcats');$('#w6start').onclick=()=>w6Do('go');return}
+ if(V.st==='over'){const w=V.sc[0]===V.sc[1]?-1:(V.sc[0]>V.sc[1]?0:1);
+  el.innerHTML=`<div class="ffover"><div class="cup">🏆</div><h2>${w<0?'تعادل!':`<span style="color:${V.teams[w].c}">${esc(V.teams[w].n)}</span> ربحوا!`}</h2>
+  <div class="ffscores">${w6Teams().join('')}</div><div class="row"><button id="w6new" style="font-family:'Baloo Bhaijaan 2';font-size:22px">لعبة جديدة</button></div></div>`;
+  $('#w6new').onclick=()=>w6Do('new');return}
+ const tb=w6Teams();
+ const helps=k=>`<div class="w6hl" style="--c:${V.teams[k].c}">${[['call','📞','+30 ثانية'],['two','✌️','جوابين'],['dbl','🎯','دبل ×2']].map(([w,e,t])=>`<span class="${V.help[k][w]?'':'used'}" title="${t}">${e}</span>`).join('')}</div>`;
+ if(V.st==='board'){
+  el.innerHTML=`<div class="w6g"><div class="fftop">${tb[0]}<div class="ffmid"><span class="ffr">دور</span><b class="w6turn"><i style="background:${V.teams[V.turn].c}"></i>${esc(V.teams[V.turn].n)}</b><span class="ffr">نقّوا سؤال</span></div>${tb[1]}</div>
+  <div class="w6board">${V.cats.map((x,s)=>{const c=w6CatBy(x.t);return`<div class="w6cat" style="--c:${V.teams[x.by].c}"><div class="w6h"><span class="e">${c.e}</span><b>${esc(c.t)}</b></div><div class="w6tiles">${[0,1,2].map(lv=>[0,1].map(j=>{const u=V.used[w6Key(s,lv,j)];return`<button class="w6t lv${lv} ${u?'used':''}" data-s="${s}" data-lv="${lv}" data-j="${j}" ${u?`disabled style="--w:${u.w>=0?V.teams[u.w].c:'#ffffff55'}"`:''}>${u?(u.w>=0?'✓':'✗'):W6LV[lv]}</button>`}).join('')).join('')}</div></div>`}).join('')}</div>
+  <div class="w6foot">${helps(0)}<div class="row ffctl"><button class="ghost qrb">وصّل التلفونات</button><button class="ghost" id="w6und" ${V.log.length?'':'disabled'}>↩ رجّع آخر سؤال</button><button class="ghost" id="ffsnd">${T.snd?'🔊 صوت':'🔇 بلا صوت'}</button><button class="ghost" id="w6end">خلّص اللعبة</button></div>${helps(1)}</div></div>`;
+  el.querySelectorAll('.w6t:not(.used)').forEach(b=>b.onclick=()=>w6Do('open',{s:+b.dataset.s,lv:+b.dataset.lv,j:+b.dataset.j}));
+  $('#w6und').onclick=()=>w6Do('undo');$('#ffsnd').onclick=()=>{T.snd=T.snd?0:1;ffSave();w6Render()};
+  $('#w6end').onclick=()=>{if(confirm('أكيد بدّك تخلّص اللعبة هلّق؟'))w6Do('end')};bindJudgeBar();return}
+ // سؤال
+ const c=V.cur,cat=w6CatBy(V.cats[c.s].t),tm=V.teams[c.team],run=c.ph==='main'||c.ph==='steal';
+ el.innerHTML=`<div class="w6g w6qs"><div class="fftop">${tb[0]}<div class="ffmid"><span class="ffr">${cat.e} ${esc(cat.t)}</span><b class="ffbank">${W6LV[c.lv]}${c.dbl?' ×2':''}</b><span class="ffr">نقطة</span></div>${tb[1]}</div>
+ <div class="w6qt"></div>
+ <div class="w6mid">${run?`<div class="w6clock" style="--c:${tm.c}"><b id="w6left">${Math.ceil(w6Left())}</b></div><div class="w6ph">${c.ph==='main'?`دور <b style="color:${tm.c}">${esc(tm.n)}</b>`:`سرقة! <b style="color:${tm.c}">${esc(tm.n)}</b> عندن ${V.steal} ثانية`}${c.two?' · <span class="w6tag">✌️ جوابين</span>':''}${c.dbl?' · <span class="w6tag">🎯 دبل</span>':''}</div>`:c.ph==='up'?`<div class="w6ph">⏰ خلص الوقت!</div>`:`<div class="w6ans"><small>الجواب</small><b></b></div>`}</div>
+ ${c.ph==='main'?`<div class="w6lf">${[['call','📞 اتصل بصديق (+30 ثانية)'],['two','✌️ جوابين'],['dbl','🎯 دبل (×2)']].map(([w,t])=>`<button class="ghost" data-h="${w}" ${V.help[V.turn][w]?'':'disabled'}>${t}</button>`).join('')}</div>`:''}
+ <div class="row w6act">${c.ph==='shown'?`<span class="w6askw">مين جاوب صح؟</span>${V.teams.map((t,k)=>`<button data-w="${k}" style="background:${t.c};color:#082530">✅ ${esc(t.n)}</button>`).join('')}<button data-w="-1" class="ghost">ولا حدا ✗</button>`:`${c.ph==='main'?'<button class="ghost" id="w6st">❌ غلط ← سرقة</button>':''}<button id="w6sh">👁️ اعرض الجواب</button>`}</div>
+ <div class="row ffctl"><button class="ghost" id="w6bk">رجوع عاللوح (بلا نقاط)</button></div></div>`;
+ el.querySelector('.w6qt').textContent=c.q;const an=el.querySelector('.w6ans b');if(an)an.textContent=c.a;
+ el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>w6Do('help',{w:b.dataset.h}));
+ el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>w6Do('award',{w:+b.dataset.w}));
+ const st=$('#w6st');if(st)st.onclick=()=>w6Do('steal');const sh=$('#w6sh');if(sh)sh.onclick=()=>w6Do('show');
+ $('#w6bk').onclick=()=>{if(confirm('ترجع عاللوح بلا ما حدا ياخد نقاط؟ السؤال بيرجع يتفتح.'))w6Do('back')};
+ if(run){const l=w6Left();const ring=$('#w6left').parentElement;ring.style.setProperty('--p',(l/(c.ph==='main'?c.dur:V.steal)).toFixed(3));w6Clock()}
+}
+
 // تابات
 function tab(id){scrollTo(0,0);document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===id));
- ['wheelTab','floorTab','ffTab','playersTab'].forEach(t=>$('#'+t).classList.toggle('hidden',t!==id));
+ ['wheelTab','floorTab','ffTab','w6Tab','playersTab'].forEach(t=>$('#'+t).classList.toggle('hidden',t!==id));
  if(id==='playersTab'){draftN=NP();draftC=(S.colors||COLORS).slice();$('#names').innerHTML='';renderPlayers()}
  if(id==='floorTab'&&F.stage!=='duel')fl();
- if(id==='ffTab')ffRender();else document.body.classList.remove('ffplay');
+ if(id==='ffTab')ffRender();else if(id==='w6Tab')w6Render();else document.body.classList.remove('ffplay');
  pushHost();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
