@@ -422,6 +422,10 @@ button.edsc.on{background:var(--gold);color:#082530}
 .mgstop{display:block;width:100%;aspect-ratio:1;max-width:320px;margin:14px auto;border-radius:50%;font-size:56px;font-family:"Baloo Bhaijaan 2";background:#ff5a5f;color:#fff;box-shadow:0 10px 0 #9e2a2e}
 .mgstop:active{transform:translateY(6px);box-shadow:0 4px 0 #9e2a2e}
 .mgin{width:100%;font:inherit;font-size:30px;text-align:center;padding:10px;border-radius:14px;border:0;margin:8px 0;direction:ltr}
+/* ===== ريموت التلفزيون ===== */
+body.tvnav :focus{outline:5px solid #fff!important;outline-offset:3px;box-shadow:0 0 0 10px var(--gold),0 0 34px var(--gold)!important;transition:outline-offset .12s,box-shadow .12s}
+body.tvnav button:focus{transform:scale(1.06)}
+body.tvnav .tabs button:focus,body.tvnav .w6t:focus{transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -2989,6 +2993,44 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
  $('#w6bk').onclick=()=>{if(confirm('ترجع عاللوح بلا ما حدا ياخد نقاط؟ السؤال بيرجع يتفتح.'))w6Do('back')};
  if(run){const l=w6Left();const ring=$('#w6left').parentElement;ring.style.setProperty('--p',(l/(c.ph==='main'?c.dur:V.steal)).toFixed(3));w6Clock()}
 }
+
+// ===== ريموت التلفزيون: الأسهم بتحرّك إطار ذهبي، وOK بتكبس =====
+(()=>{if(phoneHash())return;
+ const DIRS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+ const SEL='button,input,select,textarea,a[href]';
+ const body=document.body;let on=false,lastKey='';
+ const layer=()=>$('#qrov').classList.contains('show')?$('#qrcard'):$('#sheet').classList.contains('show')?$('#card'):$('#app');
+ const vis=e=>{if(!e||e.disabled||e.closest('.hidden,[hidden]'))return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;
+  const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05};
+ const cands=()=>[...layer().querySelectorAll(SEL)].filter(vis);
+ const keyOfEl=e=>e.tagName+'|'+(e.id||'')+'|'+JSON.stringify(Object.assign({},e.dataset))+'|'+(e.id||Object.keys(e.dataset).length?'':e.textContent.trim().slice(0,30));
+ // أقرب زرّ بهالاتجاه
+ function best(from,[dx,dy]){const a=from.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let b=null,bs=Infinity;
+  for(const e of cands()){if(e===from)continue;const r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let main,cross;
+   if(dx){if(dx>0?cx<=ax+2:cx>=ax-2)continue;main=Math.max(0,dx>0?r.left-a.right:a.left-r.right);const ov=Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top);cross=ov>0?0:Math.abs(cy-ay)}
+   else{if(dy>0?cy<=ay+2:cy>=ay-2)continue;main=Math.max(0,dy>0?r.top-a.bottom:a.top-r.bottom);const ov=Math.min(a.right,r.right)-Math.max(a.left,r.left);cross=ov>0?Math.abs(cx-ax)*.1:Math.abs(cx-ax)}
+   const sc=main+cross*2.5;if(sc<bs){bs=sc;b=e}}
+  return b}
+ // وين نحطّ الإطار إذا ما في شي محدّد: الزرّ الرئيسي بالشاشة
+ function def(){const L=layer(),c=cands();if(!c.length)return null;
+  if(L===$('#app')){const sp=$('#spin');if(vis(sp))return sp;
+   const sec=['#ffTab','#w6Tab','#floorTab','#playersTab'].map(s=>$(s)).find(s=>s&&!s.classList.contains('hidden'));
+   const inSec=sec?c.filter(e=>sec.contains(e)):[];return inSec.find(e=>e.tagName==='BUTTON'&&!e.classList.contains('ghost'))||inSec[0]||document.querySelector('.tabs button.sel')||c[0]}
+  return c.find(e=>e.tagName==='BUTTON'&&!e.classList.contains('ghost'))||c[0]}
+ const go=e=>{if(!e)return;e.focus({preventScroll:true});lastKey=keyOfEl(e);e.scrollIntoView({block:'nearest',inline:'nearest'})};
+ const ok=()=>{const ae=document.activeElement;return ae&&ae!==body&&layer().contains(ae)&&vis(ae)};
+ // بعد ما الشاشة تتغيّر، رجّع الإطار عنفس الزرّ أو عالزرّ الرئيسي
+ let pend=false;new MutationObserver(()=>{if(!on||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;if(ok())return;
+  const same=cands().find(e=>keyOfEl(e)===lastKey);go(same||def())})}).observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','disabled']});
+ addEventListener('keydown',e=>{const d=DIRS[e.key],ae=document.activeElement;
+  if(d){if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
+   e.preventDefault();if(!on){on=true;body.classList.add('tvnav')}
+   if(!ok()){go(def());return}const n=best(ae,d);if(n)go(n);return}
+  if(e.keyCode===23&&ok()){e.preventDefault();ae.click();return}
+  if((e.key==='Escape'||e.key==='GoBack'||e.key==='BrowserBack')&&$('#qrov').classList.contains('show')){e.preventDefault();$('#qrx').click()}},true);
+ addEventListener('focusin',e=>{if(on&&e.target!==body)lastKey=keyOfEl(e.target)});
+ addEventListener('pointerdown',e=>{if(on&&e.pointerType!==''){on=false;body.classList.remove('tvnav')}},true);
+})();
 
 // تابات
 function tab(id){scrollTo(0,0);document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===id));
