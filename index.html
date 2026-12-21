@@ -27,7 +27,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 50% -1
 h1,h2,.disp{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-weight:800;line-height:1.1;margin:0}
 .wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
 header{text-align:center;margin-bottom:12px}
-h1{font-size:clamp(46px,12vw,72px);background:linear-gradient(180deg,#fff2a8,var(--gold) 55%,#ff9f2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0005)}
+h1{font-size:clamp(38px,10vw,58px);background:linear-gradient(180deg,#fff2a8,var(--gold) 55%,#ff9f2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0005)}
 .sub{opacity:.85;margin:2px 0 0;font-size:15px}
 button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px;font-weight:800;color:#082530;background:var(--gold);box-shadow:0 5px 0 #0006;transition:transform .1s,box-shadow .1s}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #0006}
@@ -140,7 +140,7 @@ img.pimg.w{height:90px}
  body{font-size:clamp(17px,1.15vw,30px)}
  .wrap{max-width:min(97vw,1800px);padding:1.4vh 2vw 3vh}
  header{display:flex;align-items:center;justify-content:space-between;gap:2vw;margin-bottom:1.4vh;text-align:start}
- header h1{font-size:clamp(52px,5vw,116px)}.sub{font-size:clamp(14px,1vw,24px)}
+ header h1{font-size:clamp(44px,3.6vw,84px);padding:0 .3em}.sub{font-size:clamp(14px,1vw,24px)}
  .hbtn{margin:0}.hbtn button{min-height:clamp(42px,5vh,72px);font-size:clamp(16px,1.1vw,26px)}
  .tabs{max-width:min(70vw,1100px);margin:0 auto 1.6vh}
  .tabs button{font-size:clamp(19px,1.5vw,34px);min-height:clamp(46px,5.5vh,80px)}
@@ -387,6 +387,16 @@ button.edsc.on{background:var(--gold);color:#082530}
 @media(prefers-reduced-motion:reduce){.boom,.bm,.bm span,.splash,.spi,.bigav .av{animation:none}}
 /* ===== فريقان وحكم: جهّزوا + الوقت ===== */
 .ffwait{opacity:.85;font-size:clamp(18px,3vh,40px)}
+.w6qt.w6haspic{display:flex;flex-direction:column;gap:1vh}.w6pic{line-height:1}.w6pic .e,.w6pic .w{font-size:clamp(56px,12vh,150px)}.w6pic .pimg{height:clamp(70px,14vh,170px);width:auto}.w6qt.w6haspic{padding:1vh 2vw}
+.w6qt.w6hid{display:flex;flex-direction:column;gap:2vh}.w6hid span{font-size:.6em;opacity:.9}.w6hid button{font-size:clamp(16px,2.2vh,30px)}
+.w6peek{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#04141df5;animation:bmIn .2s;text-align:center;padding:4vw}
+.w6peek b{font-family:"Baloo Bhaijaan 2";font-size:clamp(40px,9vh,120px);color:var(--gold)}.w6peek small{font-size:clamp(18px,3vh,36px);opacity:.8}.w6peek button{font-size:clamp(18px,3vh,36px)}
+.av.sm{width:1.5em;height:1.5em;font-size:.8em;border-width:2px}
+.ffnow{font-size:1.15em;color:var(--gold)}
+.ffpp{display:flex;align-items:center;justify-content:center;gap:3vw;margin:1vh 0}.ffpp .row{margin:0}.ffpp button{font-size:clamp(18px,2.6vh,34px);min-height:clamp(50px,7vh,90px);padding:0 2.2vw}
+.fftoast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:94vw;top:16vh;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 26px;border-radius:999px;background:#082530ee;border:4px solid var(--c);box-shadow:0 0 26px var(--c);font-size:clamp(20px,3.4vh,44px);animation:pop .35s;white-space:nowrap;pointer-events:none}
+.fftoast.no{border-color:#ff5a5f;box-shadow:0 0 26px #ff5a5f}.fftoast b{color:var(--c)}.fftoast i{font-style:normal;color:var(--gold);direction:ltr;display:inline-block}
+.fftoast.out{opacity:0;transition:opacity .45s}
 .ffvs{display:flex;align-items:center;justify-content:center;gap:4vw;padding:2vh 0}
 .ffvp{display:flex;flex-direction:column;align-items:center;gap:6px;animation:bmPop .6s cubic-bezier(.2,1.6,.4,1)}
 .ffvp b{font-family:"Baloo Bhaijaan 2";font-size:clamp(26px,5vh,64px);color:var(--c)}.ffvp small{color:var(--c);opacity:.8}
@@ -1488,6 +1498,7 @@ const save=()=>store.set('tetaWheel2',S);
 function keyOf(x){return Array.isArray(x)?String(x[0])+'|'+String(x[1]):(typeof x==='object'&&x?String(x.t)+'|'+String(x.d):String(x))}
 function pick(k,arr){let u=new Set(used[k]||[]);let av=arr.filter(x=>!u.has(keyOf(x)));if(!av.length){u=new Set();av=arr}const it=av[Math.floor(Math.random()*av.length)];u.add(keyOf(it));used[k]=[...u];store.set('ttUsed',used);return it}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const lil=n=>(n=String(n),/^ال/.test(n)?'لل'+n.slice(2):'لـ'+n); // للفريق الأحمر / لـسامي
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function add(i,n){const b=S.sc[i];S.sc[i]=Math.max(0,b+n);const d=S.sc[i]-b;if(d>0)gain(i,d);if(d){S.hist.push([i,d,S.g|0]);if(S.hist.length>300)S.hist.splice(0,S.hist.length-300)}}
 function winner(){let w=-1;S.sc.forEach((s,i)=>{if(s>=S.goal&&(w<0||s>S.sc[w]))w=i});return w}
@@ -1510,7 +1521,7 @@ function renderPlayers(){
 }
 function bank(){const left=(k,arr)=>{const u=new Set(used[k]||[]);return arr.filter(x=>!u.has(keyOf(x))).length};
  const fl=CATS.filter(c=>c.l);const flT=fl.reduce((a,c)=>a+c.l.length,0),flL=fl.reduce((a,c)=>a+left('f:'+c.t,c.l),0);
- const rows=[['سؤال',left('q',QALL),QALL.length],['ذكاء',left('smart',SMARTALL),SMARTALL.length],['مثّل',left('act',ACT),ACT.length],['ارسم',left('draw',DRAW),DRAW.length],['دندن',left('hum',HUM),HUM.length],['ميني جيم',left('mgn',MGN)+left('mgw',MGW),MGN.length+MGW.length],['حظ',left('luck',LUCK),LUCK.length],['فريقان وحكم',left('ff',FF.concat(FFG)),FF.length+FFG.length],['وحش الـ600',W6.reduce((a,c)=>a+c.q.reduce((b,l,i)=>b+left('w6:'+c.t+':'+i,l),0),0),W6N],['الفلور',flL,flT]];
+ const rows=[['سؤال',left('q',QALL),QALL.length],['ذكاء',left('smart',SMARTALL),SMARTALL.length],['مثّل',left('act',ACT),ACT.length],['ارسم',left('draw',DRAW),DRAW.length],['دندن',left('hum',HUM),HUM.length],['ميني جيم',left('mgn',MGN)+left('mgw',MGW),MGN.length+MGW.length],['حظ',left('luck',LUCK),LUCK.length],['فريقان وحكم',left('ff',FF)+left('ffg',FFG),FF.length+FFG.length],['وحش الـ600',W6.reduce((a,c)=>a+c.q.reduce((b,l,i)=>b+left('w6:'+c.t+':'+i,l),0),0),W6N],['الفلور',flL,flT]];
  $('#bank').innerHTML=rows.map(([t,l,n])=>`<div><span>${t}</span><span><b>${l}</b> <small>/ ${n}</small></span></div>`).join('')}
 $('#resetUsed').onclick=()=>{used={};store.set('ttUsed',used);bank()};
 if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!document.referrer.startsWith('android-app://'))$('#apkrow').hidden=false;
@@ -1705,6 +1716,9 @@ function splash(html,ms){if(GAIN.length){clearTimeout(gainT);fxFlush()}
 function turnSplash(i){if(i<0||i>=NP())return;splash(`${av(i,'huge')}<b style="color:${COLORS[i]}">دور ${N(i)}</b>`)}
 function teamSplash(k,txt,c){const im=TPIC(k);splash(`${im?`<img class="tav huge" src="${im}" alt="">`:''}<b style="color:${c}">${esc(txt)}</b>`)}
 function ffSplash(fx){if(fx==='go')splash('<b style="color:var(--gold)">🔔 يلّا! اضربوا الجرس</b>',900);
+ else if(fx==='choose'&&T.ch>=0){const t=T.teams[T.ch],p=T.face[T.ch],l=T.last;if(l)ffToastN=l.n;
+  splash(`${p>=0?av(p,'huge'):''}<b style="color:${t.c}">🏆 ${esc(p>=0?N(p):t.n)} ربح المواجهة!</b>${l&&l.ok&&l.p===p?`<small style="display:block;font-size:.6em">جاب صح <span dir="ltr">+${l.pts}</span></small>`:''}`,1700)}
+ else if(fx==='ctl'&&T.pass&&T.ctl>=0){const t=T.teams[T.ctl];teamSplash(T.ctl,'🔁 عطيوها '+lil(t.n),t.c)}
  else if(fx==='ctl'&&T.ctl>=0){const t=T.teams[T.ctl];teamSplash(T.ctl,'دور '+t.n,t.c)}
  else if(fx==='x'&&T.st==='steal'){const t=T.teams[1-T.ctl];teamSplash(1-T.ctl,'سرقة! '+t.n,t.c)}}
 // كبسات +/− على النقاط (الدولاب ±٥، فريقان وحكم ±٥، وحش الـ600 ±١٠٠)
@@ -2014,25 +2028,27 @@ function phoneView(room){
   const q=f.q,A=q&&Array.isArray(q.a)?q.a:[],rev=f.rev||[],sc=f.sc||[0,0];
   const head=`<div class="ffph"><div class="ffps">${tm.map((t,k)=>`<span style="--c:${t.c}" class="${f.ctl===k&&f.st==='play'?'on':''}"><i></i><b>${+sc[k]||0}</b></span>`).join('<em></em>')}</div>`;
   if(me.role==='judge'){
-   ffClkSet(f);const s='ffj'+JSON.stringify([f.st,f.r,f.k,rev,f.x,f.ctl,f.buzz,f.say,f.ready,f.undo,q&&q.q,f.dlk]);if(s===sig)return;sig=s;
+   ffClkSet(f);const s='ffj'+JSON.stringify([f.ch,f.st,f.r,f.k,rev,f.x,f.ctl,f.buzz,f.say,f.ready,f.undo,q&&q.q,f.dlk]);if(s===sig)return;sig=s;
    let h=head;
    if(f.st==='setup'){
     h+=`<div class="ans" style="font-size:26px">إنت الحكم 👨‍⚖️</div><p class="note">الفرق بتنقّوها عالشاشة الكبيرة. لمّا الكل يكون جاهز، كبوس "ابدأ".</p><div class="ffbig"><button data-c="start" ${f.ready?'':'disabled'}>ابدأ اللعبة</button></div></div>`;
    }else if(f.st==='over'){
     h+=`<div class="ans" style="font-size:26px">خلصت اللعبة! 🏆</div><div class="ffbig"><button data-c="new">لعبة جديدة</button></div></div>`;
    }else{
-    const ph={ready:'جهّزوا',face:'مواجهة',play:'دور '+(tm[f.ctl]?tm[f.ctl].n:''),steal:'سرقة: '+(tm[1-f.ctl]?tm[1-f.ctl].n:''),done:'خلصت الجولة'}[f.st]||'';
+    const ph={ready:'جهّزوا',face:'مواجهة',choose:'لعب ولا عطي؟',play:'دور '+(tm[f.ctl]?tm[f.ctl].n:''),steal:'سرقة: '+(tm[1-f.ctl]?tm[1-f.ctl].n:''),done:'خلصت الجولة'}[f.st]||'';
     h+=`<div class="ffjq"><small>جولة ${+f.r||0} · ${ph} · بالصندوق <b>${+f.bank||0}</b>${(+f.mult||1)>1?' · ×'+(+f.mult):''}</small><div class="qq"></div></div>`;
     if(f.say&&f.st!=='done')h+=`<div class="ffjsay"><span class="who"></span> <span class="tx"></span>${f.say.m>=0?`<small> ← بيشبه جواب ${f.say.m+1}</small>`:'<small> ← مش موجود؟</small>'}</div>`;
     if(f.st==='ready')h+=`<div class="ffrdy">🔔 عالمواجهة: <b style="color:${tm[0].c}"></b> ضد <b style="color:${tm[1].c}"></b></div><p class="note" style="text-align:center;margin:4px 0">اقرا السؤال بصوت عالي وشوف الأجوبة، وبس تخلص كبوس ابدأ.</p><div class="ffbig"><button data-c="go" class="ffgo">▶️ ابدأ</button></div>`;
     else if(f.left>0)h+=`<div class="ffclk"><b id="ffclk"></b><i><s id="ffclkb"></s></i></div>`;
-    h+=`<div class="ffjl">${A.map((a,i)=>`<button data-c="rev" data-i="${i}" class="${rev[i]?'done':''} ${f.say&&f.say.m===i&&!rev[i]?'hint':''}" ${rev[i]||f.st==='ready'?'disabled':''}><span class="nn">${i+1}</span><span class="t"></span><span class="p">${+a.p||0}</span></button>`).join('')}</div>`;
+    h+=`<div class="ffjl">${A.map((a,i)=>`<button data-c="rev" data-i="${i}" class="${rev[i]?'done':''} ${f.say&&f.say.m===i&&!rev[i]?'hint':''}" ${rev[i]||f.st==='ready'||f.st==='choose'?'disabled':''}><span class="nn">${i+1}</span><span class="t"></span><span class="p">${+a.p||0}</span></button>`).join('')}</div>`;
     if(f.st==='face'){
      if(f.buzz<0)h+=`<p class="note" style="text-align:center;margin:6px 0">مين ضرب الجرس أوّل؟ (إذا ما في تلفونات)</p><div class="ffbig">${tm.map((t,k)=>`<button data-c="buzz" data-k="${k}" class="ghost" style="border:3px solid ${t.c}"></button>`).join('')}</div>`;
      else h+=`<p class="note ffbz" style="text-align:center;margin:6px 0">🔔 <b></b> ضرب أوّل</p>`;
-     h+=`<div class="ffbig"><button data-c="x" class="bx">✕ غلط</button></div><p class="note" style="text-align:center;margin:4px 0">بعد المواجهة، مين بيكمّل؟</p><div class="ffbig">${tm.map((t,k)=>`<button data-c="ctl" data-k="${k}" style="background:${t.c}"></button>`).join('')}</div>`;
+     h+=`<div class="ffbig"><button data-c="x" class="bx">✕ غلط</button></div><p class="note" style="text-align:center;margin:4px 0">الجواب الأعلى بيربح لحالو. إذا ما انحسبت، مين ربح المواجهة؟</p><div class="ffbig">${tm.map((t,k)=>`<button data-c="ctl" data-k="${k}" style="background:${t.c}"></button>`).join('')}</div>`;
      if(!rev.some(Boolean))h+=`<div class="row"><button data-c="skip" class="ghost">غيّر السؤال</button></div>`;
     }else if(f.st==='ready'){h+=`<div class="row"><button data-c="skip" class="ghost">غيّر السؤال</button></div>`;
+    }else if(f.st==='choose'){const w=tm[f.ch]||tm[0];
+     h+=`<div class="ans" style="font-size:22px">🏆 <b style="color:${w.c}">${esc(w.n)}</b> ربحوا المواجهة</div><p class="note" style="text-align:center;margin:4px 0">عم ينقّوا من تلفونن: يلعبوا ولا يعطوها. إذا ما عندن تلفون، نقّي عنن:</p><div class="ffbig"><button data-c="pp" data-v="play">▶️ بيلعبوا</button><button data-c="pp" data-v="pass" class="ghost">🔁 بيعطوها</button></div>`;
     }else if(f.st==='play'){
      h+=`<div class="ffbig"><button data-c="x" class="bx">✕ غلط (${+f.x||0}/3)</button></div><p class="note" style="text-align:center">إذا الجواب صح، اكبس عليه فوق.</p>`;
     }else if(f.st==='steal'){
@@ -2048,19 +2064,19 @@ function phoneView(room){
    const qq=jb.querySelector('.qq');if(qq)qq.textContent=q?String(q.q):'';
    jb.querySelectorAll('.ffjl button').forEach(b=>b.querySelector('.t').textContent=String((A[+b.dataset.i]||{}).t||''));
    jb.querySelectorAll('button[data-c="buzz"]').forEach(b=>b.textContent=tm[+b.dataset.k].n);
-   jb.querySelectorAll('button[data-c="ctl"]').forEach(b=>b.textContent=tm[+b.dataset.k].n+' بيلعبوا');
+   jb.querySelectorAll('button[data-c="ctl"]').forEach(b=>b.textContent='🏆 '+tm[+b.dataset.k].n);
    jb.querySelectorAll('.ffrdy b').forEach((b,k)=>b.textContent=PN((f.face||[])[k],k));ffClkTick();
    const bz=jb.querySelector('.ffbz b');if(bz){bz.textContent=PN(f.bz,f.buzz);bz.style.color=tm[f.buzz]?tm[f.buzz].c:'#fff'}
    const sy=jb.querySelector('.ffjsay');if(sy){sy.querySelector('.who').textContent=PN(f.say.p)+':';sy.querySelector('.tx').textContent='«'+String(f.say.t)+'»'}
    jb.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;
     if(c==='new'&&!confirm('لعبة جديدة؟'))return;
     jb.querySelectorAll('button[data-c]').forEach(x=>x.disabled=true);
-    fsend({c,i:b.dataset.i!==undefined?+b.dataset.i:undefined,k:b.dataset.k!==undefined?+b.dataset.k:undefined})});
+    fsend({c,i:b.dataset.i!==undefined?+b.dataset.i:undefined,k:b.dataset.k!==undefined?+b.dataset.k:undefined,v:b.dataset.v})});
    return}
   // لاعب
   const k=tm.findIndex(t=>t.m.includes(me.i)),my=tm[k];
   const canSay=(f.st==='face'&&(f.face||[]).includes(me.i))||(f.st==='play'&&k===f.ctl)||(f.st==='steal'&&k===1-f.ctl);
-  ffClkSet(f);const s='ffp'+JSON.stringify([f.st,f.r,f.buzz,f.turn,f.ctl,f.face,f.x,f.rw,k,canSay,f.say&&f.say.p===me.i?f.say.t:'',f.dlk]);if(s===sig)return;sig=s;
+  ffClkSet(f);const s='ffp'+JSON.stringify([f.ch,f.st,f.r,f.buzz,f.turn,f.ctl,f.face,f.x,f.rw,k,canSay,f.say&&f.say.p===me.i?f.say.t:'',f.dlk]);if(s===sig)return;sig=s;
   let h=head;
   if(k<0)h+=`<div class="ans" style="font-size:24px">إنت مش بولا فريق</div><p class="note">قول للي عالشاشة الكبيرة يزيدك على فريق.</p></div>`;
   else{
@@ -2075,6 +2091,8 @@ function phoneView(room){
     if(f.st==='face'&&(f.face||[]).includes(me.i)){
      h+=f.buzz<0?`<button class="ffbell" id="ffbell">🔔<br>اضرب الجرس!</button>`:`<div class="ans" style="font-size:24px">${f.bz===me.i?'إنت ضربت أوّل! قول جوابك 🗣️':'سبقك! 😅'}</div>`;
     }else if(f.st==='face')h+=`<p class="note" style="text-align:center">مواجهة بين ${esc(PN(f.face[0],0))} و ${esc(PN(f.face[1],1))}</p>`;
+    else if(f.st==='choose')h+=k===f.ch?`<div class="ans ffme" style="font-size:24px">ربحتوا المواجهة! 🏆</div><p class="note" style="text-align:center">بدّكن تلعبوا هالسؤال ولا تعطوه <b style="color:${tm[1-k].c}">${esc(lil(tm[1-k].n))}</b>؟</p><div class="ffbig"><button data-pp="play">▶️ منلعب</button><button data-pp="pass" class="ghost">🔁 منعطيها</button></div>`
+     :`<div class="ans" style="font-size:22px">${esc((tm[f.ch]||{}).n||'')} ربحوا المواجهة… عم يقرّروا يلعبوا أو يعطوكن 🤞</div>`;
     else if(f.st==='play')h+=k===f.ctl?`<div class="ans" style="font-size:24px">${f.turn===me.i?'دورك! قول جوابك 🗣️':'دور فريقك · '+esc(PN(f.turn))}</div><div class="ffxs sm">${[0,1,2].map(i=>`<b class="${i<f.x?'on':''}">✕</b>`).join('')}</div>`:`<div class="ans" style="font-size:22px">دور الفريق التاني… جهّزوا جواب للسرقة 🤫</div>`;
     else if(f.st==='steal')h+=k!==f.ctl?`<div class="ans" style="font-size:24px">سرقة! تشاوروا وقولوا جواب واحد</div>`:`<div class="ans" style="font-size:22px">التانيين عم يحاولوا يسرقوا… 🤞</div>`;
     else if(f.st==='done')h+=`<div class="ans" style="font-size:24px">${f.rw===k?'أخدتوا '+(+f.gain||0)+' نقطة! 🎉':'راحت عالتانيين'}</div>`;
@@ -2087,6 +2105,7 @@ function phoneView(room){
   const my2=jb.querySelector('.ffmy');if(my2)my2.textContent='فريقك: '+my.n;
   jb.querySelectorAll('.ffrdy b').forEach((b,i)=>b.textContent=PN((f.face||[])[i],i));ffClkTick();
   const qq=jb.querySelector('.qq');if(qq)qq.textContent=q?String(q.q):'';
+  jb.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{jb.querySelectorAll('[data-pp]').forEach(x=>x.disabled=true);fsend({c:'pp',v:b.dataset.pp})});
   const bell=$('#ffbell');if(bell)bell.onclick=()=>{bell.disabled=true;bell.textContent='🔔';try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}fsend({c:'bz'})};
   const fm=$('#ffin');if(fm){if(f.say&&f.say.p===me.i)$('#ffsent').textContent='انبعت: «'+String(f.say.t)+'»';
    fm.onsubmit=e=>{e.preventDefault();const v=$('#fft').value.trim();if(!v)return;fsend({c:'say',s:v});$('#fft').value='';$('#ffsent').textContent='انبعت: «'+v+'»'}}
@@ -2110,7 +2129,7 @@ function phoneView(room){
   else h+=`<div class="ans" style="font-size:24px">وحش الـ600</div><p class="note" style="text-align:center">عم ينقّوا الفئات عالشاشة الكبيرة…</p>`;
   jb.innerHTML=h+'</div>';
   jb.querySelectorAll('.ffps span').forEach((x,k)=>x.querySelector('i').textContent=tm[k].n);
-  const cc=jb.querySelector('.cc');if(cc)cc.textContent=String(c.cat||'');const q=jb.querySelector('.w6jq');if(q)q.textContent=String(c.q||'');
+  const cc=jb.querySelector('.cc');if(cc)cc.textContent=String(c.cat||'');const q=jb.querySelector('.w6jq');if(q)q.textContent=c.hide&&me.role!=='judge'&&c.ph!=='shown'?'🤫 بدون كلام! حدا عم يمثّل، حزروا':(c.pic?String(c.pic)+'  ':'')+String(c.q||'');
   const a=jb.querySelector('.w6ja');if(a)a.textContent=String(c.a||'');
   const bt=jb.querySelector('.ans');if(f.st==='board'&&bt)bt.textContent='دور '+(tm[f.turn]?tm[f.turn].n:'');
   jb.querySelectorAll('button[data-c="award"]').forEach(b=>{const k=+b.dataset.w;if(k>=0)b.textContent='✅ '+tm[k].n});
@@ -2550,6 +2569,93 @@ const FFG=[
 ['شي بتعملو إذا لقيت مصاري عالأرض','باخدها:44','بدور عصاحبها:26','بتركها:12','بعطيها لحدا محتاج:10','بسلّمها:8'],
 ['شي ممكن ينسى الواحد ياه','مفاتيح:34','تلفون:24','أسامي:14','مواعيد:12','جزدان:10','الغاز مشعول:6'],
 ['شي بيكون بالرحلة المدرسية','باص:30','أكل/سندويشات:24','أستاذ:14','ألعاب:12','صور:10','غنا:10'],
+['شي بتعملو أوّل ما تفوت عالبيت','بشلح صبّاطي/بشلح الحذا:34','بغسّل إيديّ:20','بفتح البرّاد:16','بقعد/برتاح:14','بشحن التلفون:10','بسلّم عالعيلة:6'],
+['شي بيعملو الناس بالسيارة وهنّي ناطرين بالزحمة','بيسمعوا راديو/أغاني:34','بيتطلّعوا بالتلفون:26','بيزمّروا:16','بيغنّوا:10','بياكلوا:8','بيحكوا تلفون:6'],
+['شي بتلاقيه بالبرّاد دايماً','مي:30','حليب:22','بيض:18','جبنة:14','لبنة/لبن:10','خضرة:6'],
+['حيوان كبير كتير','فيل:46','زرافة:18','حوت:16','ديناصور:10','وحيد القرن:6','دبّ:4'],
+['شي بيكون فيه أسنان','فم/إنسان:36','مشط:24','منشار:16','سحّاب:12','تمساح:8','مفتاح:4'],
+['شي بتعملو بالويك إند','بنام منيح:30','بطلع مع رفقاتي:24','بزور العيلة:18','بنظّف البيت:12','بتفرّج أفلام:10','بروح عالبحر:6'],
+['شي بيكون إلو ريحة طيبة','عطر:36','ورد:26','قهوة:14','خبز سخن:10','أكل:8','صابون:6'],
+['شي بيكون إلو ريحة بشعة','زبالة:38','جرابات:22','بيض خربان:14','حمّام:12','سمك:8','بصل/توم:6'],
+['أشهر لعبة فيديو','فيفا:30','ماينكرافت:20','فورتنايت:18','ببجي:14','كول أوف ديوتي:10','ماريو:8'],
+['شي بيعملو الناس عالإنترنت','بيتفرّجوا فيديوهات:34','بيتصفّحوا سوشال ميديا:28','بيدوّروا معلومات:14','بيتسوّقوا:12','بيلعبوا:8','بيحكوا مع بعض:4'],
+['شي بتعملو إذا ما عندك نوم','بتطلّع بالتلفون:40','بتعدّ غنم:16','بتتقلّب بالتخت:14','بتشرب مي/حليب:12','بتقرا:10','بتسمع موسيقى:8'],
+['شي بتعملو إذا عرفت إنك ربحت مصاري كتير','بشتري بيت:32','بسافر:26','بشتري سيارة:20','بساعد أهلي:12','بوفّرن:6','بعمل حفلة:4'],
+['شي بتخبّيه عن أهلك وإنت صغير','العلامات/الشهادة:36','إنك كسرت شي:22','إنك أكلت حلو:14','حبيب/حبيبة:12','إنك ضربت حدا:8','مصاري:8'],
+['شي بيعملو الناس بالعطلة الصيفية','بيسافروا:34','بيروحوا عالبحر:28','بيناموا:14','بيطلعوا مع رفقاتن:12','بيشتغلوا:8','بيلعبوا:4'],
+['شي بيكون عندو رجلين أربعة','كلب:28','بسّينة/قطة:24','طاولة:20','كرسي:14','حصان:8','بقرة:6'],
+['شي بتقولو لما تعطس حدا','صحة/يرحمكم الله:58','نشالله:14','بعيد الشرّ:12','سلامتك:10','ولا شي:6'],
+['شي بيعملو الإنسان بالحفلة','بيرقص:42','بياكل:20','بيغنّي:14','بيتصوّر:12','بيحكي مع الناس:8','بيشرب:4'],
+['شي بيتأخّر الناس عليه','الشغل:32','المدرسة/الجامعة:26','موعد/عزيمة:18','الطيارة:12','العرس:8','الصلاة:4'],
+['شي بيكون فيه زرّ/كبسة','ريموت:30','تلفون:24','قميص:16','مصعد:14','كيبورد:10','غسّالة:6'],
+['شي بيعملو الولاد بالمدرسة بالفرصة','بياكلوا:34','بيلعبوا:30','بيركضوا:14','بيحكوا مع بعض:12','بيلعبوا فوتبول:10'],
+['أشهر كرتون','توم وجيري:36','سبونج بوب:24','ميكي ماوس:14','كابتن ماجد:12','بيكاتشو/بوكيمون:8','سكوبي دو:6'],
+['شي بيتعب الواحد','الشغل:34','الدرس:22','الرياضة:16','الولاد:12','قلّة النوم:10','السفر:6'],
+['شي بيصير بالشتي','بتشتّي:36','برد:24','برق ورعد:16','عجقة سير:12','بتنقطع الكهربا:8','تلج:4'],
+['شي بتعملو قبل السفر','بضبّ الشنطة:46','بحجز تذكرة:16','بودّع العيلة:14','بجيب باسبور:12','بشتري أغراض:8','بنام بكير:4'],
+['شي بيعملو الواحد لما يتوتّر','بيعرق:26','بياكل ضوافرو:22','بيمشي رايح جايي:16','بياكل:14','بيحكي كتير:12','بيشرب مي:10'],
+['شي بيكون بالبحر','سمك:36','مي/موج:24','رمل:16','مراكب:10','دلافين:8','قروش:6'],
+['شي بتعملو إذا شفت عنكبوت','بقتلو:38','بصرّخ:24','بهرب:18','بنادي حدا:12','بتركو:8'],
+['أكلة بيحبّها الولاد','بيتزا:34','بطاطا مقلية:24','برغر:16','نوغا/شوكولا:12','معكرونة:8','ناغتس:6'],
+['شي بتحطّو بالسندويش','جبنة:30','لحمة/دجاج:24','بندورة:16','خس:12','مايونيز:10','لبنة:8'],
+['شي بيكون عندو ذنب','كلب:34','بسّينة/قطة:26','سمكة:14','فار:12','حصان:8','طيارة ورق:6'],
+['شي بيكون فيه مي','بحر:30','قنينة:24','بحيرة/نهر:16','بيسين:14','كبّاية:10','غيمة:6'],
+['رياضة بتنلعب بطابة','فوتبول:44','باسكت:22','تنس:12','فولي:10','بينغ بونغ:8','غولف:4'],
+['شي بيعملو الواحد الصبح قبل الشغل','بيشرب قهوة:38','بيتحمّم:18','بيلبس:16','بيفطر:14','بيغسّل سنانو:8','بيتطلّع بالتلفون:6'],
+['شي بتلاقيه بالشنطة الرجّالية/الجيبة','جزدان:36','مفاتيح:28','تلفون:20','علكة:8','ولّاعة:4','منديل:4'],
+['شي بيكون دايماً معك','تلفون:50','مفاتيح:20','جزدان:16','ساعة:8','نضارات:6'],
+['شي بيخلّي الواحد يضحك','نكتة:40','فيديو مضحك:20','ولد صغير:14','صاحب مهضوم:12','كرتون:8','زغزغة:6'],
+['شي بيعملو البيبي أوّل ما يصحى','بيبكي:52','بيضحك:16','بيجوع:14','بيتمطّى:10','بيلعب:8'],
+['فاكهة صيفية','بطيخ:42','دراق:16','مشمش:14','كرز:12','عنب:10','تين:6'],
+['فاكهة شتوية','ليمون/برتقان:46','يوسفي/مندلينا:20','تفاح:14','كاكا:8','رمان:8','كيوي:4'],
+['شي بتعملو إذا ضعت بمدينة غريبة','بسأل حدا:38','بفتح الخريطة/GPS:34','بتّصل بحدا:12','باخد تاكسي:10','بضلّني ماشي:6'],
+['شي بيعملو الناس عالشط','بيسبحوا:40','بيتشمّسوا:24','بيلعبوا بالرمل:14','بياكلوا:10','بيلعبوا كرة:6','بيتصوّروا:6'],
+['شي ما بيحبّو الولاد','الدرس:34','النوم بكير:22','الخضرة:16','الحمّام:12','الإبرة/الحكيم:10','الوقوف بالصف:6'],
+['شي بيكون بالحديقة','ورد:34','شجر:26','عشب:16','مراجيح:12','عصافير:8','مقاعد:4'],
+['شي بيكون إلو عجال/دواليب أكتر من أربعة','شاحنة/كميون:46','باص:24','قطار:14','طيارة:8','تراكتور:8'],
+['مهنة بتشتغل بالليل','حارس/ناطور:30','حكيم/ممرّض:26','شرطي:14','شوفير تاكسي:12','خبّاز:10','دي جي:8'],
+['شي بتعملو إذا وقع تلفونك بالمي','بطلّعو بسرعة:34','بحطّو بالرز:30','بنشّفو:16','بطفيه:12','بصرّخ:8'],
+['شي بيعملو الواحد عالبلكون','بيشرب قهوة:36','بيقعد/بيرتاح:22','بينشر غسيل:18','بيدخّن:12','بيسقي الزرع:8','بيحكي تلفون:4'],
+['شي بيكون بالمستشفى غير الحكيم','ممرّضات:30','تخت:22','مريض:18','إبر:14','كرسي بدواليب:10','دوا:6'],
+['شي بيخوّف الولاد','العتمة:40','الغول/الوحوش:22','الكلاب:14','الحكيم/الإبرة:12','الرعد:8','البيّ معصّب:4'],
+['شي بيعملو الناس بعيد ميلادن','بيطفّوا الشمع:36','بياكلوا كاتو:24','بياخدوا هدايا:18','بيعملوا حفلة:12','بيتمنّوا أمنية:10'],
+['شي بيكون لونو أبيض','تلج:32','حليب:24','غيم:16','ورق:12','سنان:10','ملح/سكر:6'],
+['شي بيكون لونو أسود','ليل:28','غراب:22','فحم:16','قهوة:14','شعر:12','دولاب:8'],
+['شي بيكون لونو أحمر','دم:30','بندورة:22','فريز:16','ورد:14','نار:10','فليفلة:8'],
+['شي بيكون لونو بنّي','شوكولا:36','قهوة:22','خشب:18','تراب:14','دبّ:10'],
+['شي بيعملو الواحد بالمطبخ','بيطبخ:40','بياكل:20','بيجلي:16','بيعمل قهوة:12','بيفتح البرّاد:12'],
+['شي بيكون بالسما','غيم:30','شمس:26','نجوم:16','قمر:14','عصافير:8','طيارات:6'],
+['شي بتعملو إذا الكهربا رجعت فجأة','بشحن التلفون:40','بفرح/بصرّخ:24','بشعل المكيّف:14','بكمّل اللي كنت عم بعملو:12','بشغّل التلفزيون:10'],
+['شي بيعملو الكلب','بينبح:46','بيهزّ دنبو:20','بيعضّ:12','بيلعب:10','بيركض:8','بيحرس:4'],
+['شي بيعملو البسّين/القطط','بتموّء:34','بتنام:24','بتخرمش:16','بتلعب:12','بتاكل سمك:8','بتلحس حالها:6'],
+['شي بيكون بالسوق القديم/السوق الشعبي','بهارات:28','تيابات:22','زحمة:18','بيّاعين بيصرّخوا:14','ذهب:10','خضرة:8'],
+['شي بيعملو المعلّم بالصف','بيشرح:42','بيكتب عاللوح:20','بيصحّح:14','بيصرّخ:12','بيعطي فرض:12'],
+['شي بيعملو الحكم بماتش الفوتبول','بيصفّر:44','بيعطي كرت أصفر/أحمر:30','بيركض:12','بيحسب الوقت:8','بيوقّف اللعب:6'],
+['شي بتعملو أوّل ما تصحى نهار العطلة','بضلّني بالتخت:36','بتطلّع بالتلفون:24','بفطر منيح:16','بشرب قهوة:14','برجع بنام:10'],
+['أكتر شي بيتخانقوا عليه الإخوة','الريموت:34','التلفون/الشاحن:20','الحمّام:16','الأكل:12','المقعد قدّام بالسيارة:10','الغرفة:8'],
+['شي بيخلّيك تعرف إنو الصيف إجا','الشوب:44','البحر:20','المدارس بتسكّر:14','البطيخ:10','المكيّفات:8','الناموس:4'],
+['شي بيخلّيك تعرف إنو الشتي إجا','البرد:36','الشتي:28','الصوبيا/التدفئة:14','المدارس بتفتح:10','الكستنا:8','الجاكيت:4'],
+['شي بيعملو الإنسان بالعرس','بيرقص:40','بيسلّم عالعرسان:18','بياكل:16','بيتصوّر:12','بيزغرد:8','بيعطي مغلّف:6'],
+['شي بتحطّو بالشاي','سكّر:48','نعنع:20','ليمون:12','حليب:10','قرفة:6','عسل:4'],
+['شي بيعملو الناس لما يربح فريقن','بيصرّخوا:32','بيزمّروا بالسيارات:24','بيرقصوا:16','بيحتفلوا بالشارع:12','بيتمسخروا عالتانيين:10','بيبكوا:6'],
+['شي بيصير بالسيارة إذا تعطّلت','بتطلع ريحة/دخنة:22','بتطفي:22','بيضرب الدولاب:18','بتخلص البنزين:16','بتتصّل بالميكانيكي:14','بتدفشها:8'],
+['شي بيتعلّمو الولد قبل ما يفوت عالمدرسة','يحكي:28','يمشي:24','الحروف:18','الأرقام:14','الألوان:10','يفوت عالحمّام لحالو:6'],
+['شي بيعملو الناس بليلة رأس السنة','بيسهروا:34','بيعدّوا للصفر:22','بيتفرّجوا عالمفرقعات:18','بيرقصوا:12','بيتمنّوا:8','بيتّصلوا ببعض:6'],
+['شي بتعملو إذا جاك ضيف فجأة','بضبّ البيت بسرعة:38','بعمل قهوة:26','بغيّر تيابي:14','بقدّم فواكه/حلو:12','بفتح الباب ببسمة:10'],
+['شي بيكون بكل صف مدرسة','لوح:40','مقاعد:24','معلّم:16','طباشير/قلم لوح:10','ساعة:6','خزانة:4'],
+['شي بتلاقيه بجيبة بنطلونك بعد الغسيل','ورقة:34','مصاري:30','منديل:16','علكة:10','مفتاح:6','إيصال:4'],
+['شي بيكون فيه عيون بس ما بيشوف','بطاطا:30','لعبة/دمية:28','إبرة:18','عاصفة:12','صورة:12'],
+['شي بيعملو الواحد لما يشوف ولد صغير','بيبوسو:32','بيضحكلو:24','بيلعب معو:16','بيحملو:14','بيقرصو من خدّو:10','بيعطيه حلو:4'],
+['شي بيكون بالبيت وإلو شريط','شاحن:34','مكوى:20','تلفزيون:18','سشوار:14','لمبة:8','براد:6'],
+['شي بيعملو الناس بزحمة المطار','بيوقفوا بالصف:32','بيوزنوا الشناتي:22','بيشتروا من الديوتي فري:16','بيتصوّروا:12','بيودّعوا:10','بياكلوا:8'],
+['شي بيعملو الواحد بالسينما غير الفيلم','بياكل بوشار:52','بيشرب:18','بيتطلّع بالتلفون:12','بيحكي:10','بينام:8'],
+['أكتر شي بينضاع بالبيت','الريموت:42','المفاتيح:24','التلفون:14','الشاحن:10','جرابة وحدة:10'],
+['شي بيكون إلو ألوان كتير','قوس قزح:46','ورد:16','فراشة:14','ببغاء:10','علبة تلوين:8','بالون:6'],
+['شي بيكون بالبيتزا','جبنة:44','صلصة بندورة:20','فطر:12','زيتون:10','بيبروني:8','فليفلة:6'],
+['شي بيكون إلو قشرة','موز:32','بيض:24','برتقان:18','بطيخ:10','جوز:10','بطاطا:6'],
+['شي بيعملو الواحد إذا ربح بالمسابقة','بيصرّخ:34','بينطّ:22','بيضحك:16','بيبكي من الفرحة:12','بيشكر:10','بيرقص:6'],
+['شي ممكن يكون إلو رجلين وما بيمشي','طاولة:30','كرسي:28','بنطلون:18','تخت:12','نضارات:8','فرجار:4'],
+['شي بيكون عندو بطّارية','تلفون:38','ريموت:24','ساعة:14','سيارة:12','لعبة:8','لابتوب:4']
 ];
 // ===== فريقان وحكم =====
 // كل سؤال: [السؤال, 'جواب/طريقة تانية:نقاط', ...] — النقاط تقدير لشو بيجاوبو أكتر الناس
@@ -2560,8 +2666,9 @@ function ffLev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=Array.from
 function ffMatch(q,txt){const t=ffNorm(txt);if(!q||!t)return -1;let best=-1,bs=0;
  q.a.forEach((a,i)=>a.al.forEach(x=>{const n=ffNorm(x);if(!n)return;let s=0;if(n===t)s=4;else if(t.length>=3&&n.length>=3&&(` ${t} `.includes(` ${n} `)||` ${n} `.includes(` ${t} `)))s=3;else if(t.length>=3&&n.length>=3&&(n.includes(t)||t.includes(n)))s=2;else if(t.length>=4&&ffLev(n,t)<=1)s=1;if(s>bs){bs=s;best=i}}));return best}
 const FFQN=FF.length+FFG.length;
-const FFKIND=[['all','مخلوط'],['lb','لبناني بس'],['gen','عام بس']];
-const ffPool=()=>T.mix==='lb'?FF:T.mix==='gen'?FFG:FF.concat(FFG);
+const FFKIND=[['all','مخلوط (أغلبو عام)'],['gen','عام بس'],['lb','لبناني بس']];
+// مخلوط: ٣ من ٤ أسئلة عامة، وواحد لبناني
+const ffPool=()=>T.mix==='lb'?FF:T.mix==='gen'?FFG:(Math.random()<.25?FF:FFG);
 const TCOL=['#ff5a5f','#55c2ff'];
 const ffMult=r=>r>=5?3:r===4?2:1;
 function ffFresh(){const tm=[[],[]];S.names.forEach((_,i)=>tm[i%2].push(i));
@@ -2575,8 +2682,8 @@ function ffFixTeams(){const n=NP(),seen=new Set(ffOut());T.teams.forEach(t=>{t.m
 const ffOn=()=>!$('#ffTab').classList.contains('hidden');
 const ffReady=()=>judges>0&&T.teams.every(t=>t.m.length);
 const ffPN=(i,k)=>i>=0&&i<NP()?S.names[i]:(k>=0?T.teams[k].n:'');
-function ffRound(){T.r++;T.q=ffParse(pick('ff',ffPool()));T.rev=T.q.a.map(()=>0);T.rs=T.q.a.map(()=>0);
- Object.assign(T,{x:0,fx:0,ctl:-1,bank:0,buzz:-1,bz:-1,say:null,rw:-1,gain:0,turn:-1,st:'ready',dl:0});
+function ffRound(){T.r++;{const pl=ffPool();T.q=ffParse(pick(pl===FF?'ff':'ffg',pl))}T.rev=T.q.a.map(()=>0);T.rs=T.q.a.map(()=>0);
+ Object.assign(T,{x:0,fx:0,ctl:-1,bank:0,buzz:-1,bz:-1,say:null,rw:-1,gain:0,turn:-1,st:'ready',dl:0,ch:-1,fa:[null,null],last:null});
  T.face=[0,1].map(k=>{const m=T.teams[k].m;return m.length?m[(T.r-1)%m.length]:-1})}
 function ffAdv(){const m=T.teams[T.ctl]?.m||[];if(m.length){T.ti[T.ctl]++;T.turn=m[T.ti[T.ctl]%m.length]}}
 function ffEnd(w){const g=T.bank*ffMult(T.r);T.sc[w]+=g;T.rw=w;T.gain=g;T.st='done';T.turn=-1;T.dl=0;
@@ -2585,7 +2692,7 @@ function ffEnd(w){const g=T.bank*ffMult(T.r);T.sc[w]+=g;T.rw=w;T.gain=g;T.st='do
 const ffL=()=>(T.ans||20)*1000;
 function ffDl(c){const now=Date.now();
  if(T.st==='face'){if(c==='buzz')T.dl=now+ffL();else if(c==='x')T.dl=T.buzz>=0&&T.fx===1?now+ffL():0;else if(c!=='say')T.dl=0}
- else if(T.st==='play'){if(c==='ctl'||c==='rev'||c==='x')T.dl=now+ffL()}
+ else if(T.st==='play'){if(c==='ctl'||c==='pp'||c==='rev'||c==='x')T.dl=now+ffL()}
  else if(T.st==='steal'){if(c==='x')T.dl=now+ffL()}
  else T.dl=0}
 let ffBeep=-1;
@@ -2593,6 +2700,17 @@ setInterval(()=>{if(!T||!T.dl||!ffOn()||!['face','play','steal'].includes(T.st))
  const e=$('#fftm');if(e){e.querySelector('b').textContent=Math.max(0,sec);e.style.setProperty('--p',Math.max(0,left/ffL()));e.classList.toggle('low',sec<=5)}
  if(sec<=5&&sec>0&&sec!==ffBeep){ffBeep=sec;tone(sec<=3?880:660,.12,'square',.1)}
  if(left<=0){T.dl=0;ffBeep=-1;ffDo('x',{auto:1})}},200);
+// مين عم يجاوب هلّق (لنكتب عالتلفزيون "فلان جاب صح")
+function ffWho(){if(T.st==='play')return{p:T.turn,k:T.ctl};if(T.st==='steal')return{p:-1,k:1-T.ctl};
+ if(T.st==='face'){if(T.buzz>=0){const k=T.fa[T.buzz]==null?T.buzz:1-T.buzz;return{p:T.face[k],k}}
+  if(T.say&&T.face.includes(T.say.p)){const k=T.face.indexOf(T.say.p);return{p:T.say.p,k}}}
+ return{p:-1,k:-1}}
+function ffLast(w,ok,pts){T.last={p:w.p,k:w.k,ok:ok?1:0,pts:pts|0,n:(T.last?T.last.n:0)+1}}
+// المواجهة: الجواب الأعلى بيربح، والفريق الرابح بيقرّر يلعب أو يعطيها
+function ffFace(){if(!Array.isArray(T.fa))T.fa=[null,null];if(T.buzz<0)return;const b=T.buzz,o=1-b,fb=T.fa[b],fo=T.fa[o];
+ if(fo==null){if(fb!=null&&fb>0&&fb>=T.q.a[0].p)ffChoose(b);return}
+ if(fo>(fb||0))ffChoose(o);else if(fb>0)ffChoose(b)}
+function ffChoose(k){if(T.rev.every(Boolean)){ffEnd(k);return}T.st='choose';T.ch=k;T.say=null;T.dl=0}
 // كل أوامر الحكم بتمرق من هون
 function ffDo(c,d={}){
  T.k=(T.k|0)+1;
@@ -2601,19 +2719,24 @@ function ffDo(c,d={}){
  switch(c){
   case 'start':if(T.st==='setup'&&ffReady()){T.sc=[0,0];T.r=0;T.ti=[0,0];ffRound();fx='new'}break;
   case 'go':if(T.st==='ready'){T.st='face';fx='go'}break;
-  case 'rev':{const i=+d.i;if(!q||!(i>=0&&i<q.a.length)||T.rev[i]||T.st==='setup'||T.st==='ready')break;T.rev[i]=1;fx='ding';
+  case 'rev':{const i=+d.i;if(!q||!(i>=0&&i<q.a.length)||T.rev[i]||T.st==='setup'||T.st==='ready'||T.st==='choose')break;T.rev[i]=1;fx='ding';
    if(T.st==='done'||T.st==='over'){T.rs[i]=1;break}
+   const w=ffWho();if(T.st==='face'||T.st==='play'||T.st==='steal')ffLast(w,1,q.a[i].p);
+   if(T.st==='face'&&w.k>=0&&T.buzz>=0&&Array.isArray(T.fa)&&T.fa[w.k]==null)T.fa[w.k]=q.a[i].p;
    T.bank+=q.a[i].p;T.say=null;
    if(T.st==='steal')ffEnd(1-T.ctl);
    else if(T.st==='play'){ffAdv();if(T.rev.every(Boolean))ffEnd(T.ctl)}
-   else if(T.st==='face'&&T.rev.every(Boolean))ffEnd(T.buzz>=0?T.buzz:0);
-   if(T.st==='done')fx='round';break}
-  case 'x':if(T.st==='face'){T.fx++;fx='x1'}
+   else if(T.st==='face'){if(T.rev.every(Boolean))ffEnd(T.buzz>=0?T.buzz:0);else ffFace()}
+   if(T.st==='done')fx='round';else if(T.st==='choose')fx='choose';break}
+  case 'x':if(['face','play','steal'].includes(T.st))ffLast(ffWho(),0,0);
+   if(T.st==='face'){const w=ffWho();if(T.buzz>=0&&w.k>=0&&Array.isArray(T.fa)&&T.fa[w.k]==null)T.fa[w.k]=0;T.fx++;fx='x1';ffFace();if(T.st==='choose')fx='choose'}
    else if(T.st==='play'){T.x++;fx='x';if(T.x>=3){T.st='steal';T.turn=-1}else ffAdv()}
    else if(T.st==='steal'){fx='x1';ffEnd(T.ctl)}
    if(fx)T.say=null;break;
   case 'buzz':if(T.st==='face'&&T.buzz<0&&(d.k===0||d.k===1)){T.buzz=d.k;T.bz=T.face[d.k];fx='buzz'}break;
-  case 'ctl':if(T.st==='face'&&(d.k===0||d.k===1)){T.ctl=d.k;T.st='play';T.x=0;T.say=null;const m=T.teams[d.k].m;T.turn=m.length?m[T.ti[d.k]%m.length]:-1;fx='ctl';if(T.rev.every(Boolean))ffEnd(d.k)}break;
+  case 'ctl':if(T.st==='face'&&(d.k===0||d.k===1)){ffChoose(d.k);fx=T.st==='done'?'round':'choose'}break;
+  case 'pp':if(T.st==='choose'&&(d.v==='play'||d.v==='pass')){const k=d.v==='pass'?1-T.ch:T.ch;
+   T.ctl=k;T.st='play';T.x=0;T.say=null;T.pass=d.v==='pass'?1:0;const m=T.teams[k].m;T.turn=m.length?m[T.ti[k]%m.length]:-1;fx='ctl'}break;
   case 'skip':if((T.st==='face'||T.st==='ready')&&!T.rev.some(Boolean)){T.r--;ffRound();fx='new'}break;
   case 'rest':if(T.st==='done'&&T.rev.some(v=>!v)){T.q.a.forEach((_,i)=>{if(!T.rev[i]){T.rev[i]=1;T.rs[i]=1}});fx='ding'}break;
   case 'next':if(T.st==='done'){if(Math.max(...T.sc)>=T.goal){T.st='over';fx='win'}else{ffRound();fx='new'}}break;
@@ -2624,24 +2747,32 @@ function ffDo(c,d={}){
 }
 function ffAfter(fx){ffSave();if(ffOn())ffRender(fx);pushHost()}
 function ffMsg(pr,d){if(!d||typeof d.c!=='string'||!ffOn())return;
- if(pr.r==='judge'){ffDo(d.c,{i:d.i,k:d.k});return}
+ if(pr.r==='judge'){ffDo(d.c,{i:d.i,k:d.k,v:d.v});return}
  if(pr.r!=='player'||!Number.isInteger(pr.me))return;const p=pr.me;
  if(d.c==='bz'){if(T.st==='face'&&T.buzz<0){const k=T.face.indexOf(p);if(k>=0)ffDo('buzz',{k})}return}
+ if(d.c==='pp'){if(T.st==='choose'&&T.teams[T.ch]&&T.teams[T.ch].m.includes(p))ffDo('pp',{v:d.v});return}
  if(d.c==='say'){const t=String(d.s||'').replace(/\s+/g,' ').trim().slice(0,40);if(!t||!T.q)return;
   const inT=k=>k>=0&&T.teams[k].m.includes(p);
   const ok=(T.st==='face'&&T.face.includes(p))||(T.st==='play'&&inT(T.ctl))||(T.st==='steal'&&inT(1-T.ctl));
   if(!ok)return;T.say={p,t,m:ffMatch(T.q,t)};T.k=(T.k|0)+1;ffAfter('say')}}
 function ffPub(){if(!ffOn())return null;ffFixTeams();
- return{st:T.st,r:T.r,mult:ffMult(T.r),q:T.q?{q:T.q.q,a:T.q.a.map(a=>({t:a.t,p:a.p}))}:null,rev:T.rev,rs:T.rs,x:T.x,ctl:T.ctl,bank:T.bank,buzz:T.buzz,bz:T.bz,face:T.face,turn:T.turn,say:T.say,rw:T.rw,gain:T.gain,sc:T.sc,goal:T.goal,
+ return{st:T.st,r:T.r,mult:ffMult(T.r),q:T.q?{q:T.q.q,a:T.q.a.map(a=>({t:a.t,p:a.p}))}:null,rev:T.rev,rs:T.rs,x:T.x,ctl:T.ctl,bank:T.bank,buzz:T.buzz,bz:T.bz,face:T.face,turn:T.turn,say:T.say,rw:T.rw,gain:T.gain,sc:T.sc,goal:T.goal,ch:T.ch,last:T.last||null,
   teams:T.teams.map(t=>({n:t.n,c:t.c,m:t.m})),k:T.k|0,ready:ffReady()?1:0,undo:FU.length?1:0,dlk:T.dl||0,left:T.dl?Math.max(0,T.dl-Date.now()):0,ans:T.ans||20}}
 // أصوات صغيرة
 let AC=null;
 function tone(f,d,type='sine',v=.2,when=0){if(!T.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-const SFX={ding:()=>{tone(880,.25,'triangle');tone(1320,.45,'triangle',.18,.12)},round:()=>[660,880,1320].forEach((f,i)=>tone(f,.3,'triangle',.18,i*.12)),
+const SFX={choose:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.1)),ding:()=>{tone(880,.25,'triangle');tone(1320,.45,'triangle',.18,.12)},round:()=>[660,880,1320].forEach((f,i)=>tone(f,.3,'triangle',.18,i*.12)),
  x:()=>{tone(150,.7,'sawtooth',.22);tone(100,.7,'square',.1)},x1:()=>{tone(150,.7,'sawtooth',.22);tone(100,.7,'square',.1)},buzz:()=>{tone(620,.18,'square',.14);tone(620,.18,'square',.14,.2)},
  win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.32,'triangle',.2,i*.14)),ctl:()=>tone(740,.2,'triangle',.15),go:()=>[523,784].forEach((f,i)=>tone(f,.22,'triangle',.18,i*.12)),new:()=>tone(440,.25,'triangle',.12)};
 // ===== شاشة التلفزيون =====
 let ffShown=[],ffQk='';
+// "فلان جاب صح ✅" عالتلفزيون
+let ffToastN=-1;
+function ffToast(){const l=T.last;if(!l||l.n===ffToastN)return;ffToastN=l.n;if(l.p<0&&l.k<0)return;
+ const t=T.teams[l.k],who=l.p>=0?N(l.p):(t?esc(t.n):'');
+ const o=document.createElement('div');o.className='fftoast '+(l.ok?'ok':'no');o.style.setProperty('--c',l.p>=0?COLORS[l.p]:(t?t.c:'#fff'));
+ o.innerHTML=`${l.p>=0?av(l.p,'sm'):''}<b>${who}</b><span>${l.ok?`جاب صح! ✅ <i>+${l.pts}</i>`:'غلط ❌'}</span>`;
+ document.querySelectorAll('.fftoast').forEach(x=>x.remove());document.body.append(o);setTimeout(()=>o.classList.add('out'),2300);setTimeout(()=>o.remove(),2800)}
 function ffStrike(n){const o=$('#ffx');o.innerHTML=Array.from({length:Math.max(1,Math.min(3,n))},()=>'<b>✕</b>').join('');o.classList.remove('show');void o.offsetWidth;o.classList.add('show')}
 function ffSetup(el){ffFixTeams();
  el.innerHTML=`<div class="panel ffset"><h2>فريقان وحكم</h2>
@@ -2679,9 +2810,10 @@ function ffRender(fx){const el=$('#ffv');if(!el||!ffOn())return;
  const qk=T.r+'|'+(q?q.q:'');if(qk!==ffQk){ffQk=qk;ffShown=[]}
  const n=q?q.a.length:0,rows=Math.ceil(n/2);
  let st='';
- if(T.st==='ready')st=`جهّزوا حالكن للجرس! 🔔`;
+ if(T.st==='ready')st=`🔔 جهّز حالك <b style="color:${tm[0].c}">${esc(ffPN(T.face[0],0))}</b> و<b style="color:${tm[1].c}">${esc(ffPN(T.face[1],1))}</b>، إنتو عالمواجهة!`;
+ else if(T.st==='choose')st=`🏆 <b style="color:${tm[T.ch].c}">${esc(tm[T.ch].n)}</b> ربحوا المواجهة! بدّكن تلعبوا ولا تعطوها <b style="color:${tm[1-T.ch].c}">${esc(lil(tm[1-T.ch].n))}</b>؟ نقّوا من التلفون`;
  else if(T.st==='face')st=T.buzz>=0?`🔔 <b style="color:${tm[T.buzz].c}">${esc(ffPN(T.bz,T.buzz))}</b> ضرب الجرس أوّل!`:`مواجهة: <b style="color:${tm[0].c}">${esc(ffPN(T.face[0],0))}</b> ضد <b style="color:${tm[1].c}">${esc(ffPN(T.face[1],1))}</b> · مين بيضرب الجرس أوّل؟`;
- else if(T.st==='play')st=`دور <b style="color:${tm[T.ctl].c}">${esc(tm[T.ctl].n)}</b>${T.turn>=0?` · عم يجاوب: <b>${N(T.turn)}</b>`:''}`;
+ else if(T.st==='play')st=`دور <b style="color:${tm[T.ctl].c}">${esc(tm[T.ctl].n)}</b>${T.turn>=0?` · 🗣️ ${av(T.turn,'sm')} <b class="ffnow">${N(T.turn)}</b> عم يجاوب`:''}`;
  else if(T.st==='steal')st=`سرقة! <b style="color:${tm[1-T.ctl].c}">${esc(tm[1-T.ctl].n)}</b> عندن فرصة وحدة ليسرقوا ${T.bank*ffMult(T.r)} نقطة. تشاوروا!`;
  else if(T.st==='done')st=`<b style="color:${tm[T.rw].c}">${esc(tm[T.rw].n)}</b> أخدوا ${T.gain} نقطة!${T.sc[T.rw]>=T.goal?` ووصلوا لـ ${T.goal}! 🎉`:''}`;
  if(!judges&&T.st!=='over')st+=` <span class="ffwarn">⚠️ تلفون الحكم مش موصول</span>`;
@@ -2695,7 +2827,7 @@ function ffRender(fx){const el=$('#ffv');if(!el||!ffOn())return;
   $('#ffnew').onclick=()=>ffDo('new');if(fx==='win'){SFX.win();confetti()}return}
  ffSplash(fx);
  el.innerHTML=`<div class="ffg">
-  <div class="fftop">${[0,1].map(k=>ffCard(k,(T.ctl===k&&T.st==='play')||(T.st==='steal'&&T.ctl===1-k)||(T.st==='face'&&T.buzz===k)?'on':'')).join(`<div class="ffmid"><span class="ffr">جولة ${T.r}${ffMult(T.r)>1?` · <b>النقاط ×${ffMult(T.r)}</b>`:''}</span><b class="ffbank">${T.bank}</b><span class="ffr">بالصندوق</span></div>`)}</div>
+  <div class="fftop">${[0,1].map(k=>ffCard(k,(T.ctl===k&&T.st==='play')||(T.st==='steal'&&T.ctl===1-k)||(T.st==='face'&&T.buzz===k)||(T.st==='choose'&&T.ch===k)?'on':'')).join(`<div class="ffmid"><span class="ffr">جولة ${T.r}${ffMult(T.r)>1?` · <b>النقاط ×${ffMult(T.r)}</b>`:''}</span><b class="ffbank">${T.bank}</b><span class="ffr">بالصندوق</span></div>`)}</div>
   ${T.st==='ready'?`<div class="ffq ffwait">🎤 الحكم عم يقرا السؤال… بس يكبس <b>ابدأ</b> بتضربوا الجرس</div>
   <div class="ffvs">${[0,1].map(k=>{const i=T.face[k];return `<div class="ffvp" style="--c:${tm[k].c}">${i>=0?av(i,'big'):''}<b>${esc(ffPN(i,k))}</b><small>${esc(tm[k].n)}</small></div>`}).join('<span class="vs">ضد</span>')}</div>
   <div class="row"><button id="ffgo2" class="ghost">▶️ ابدأ (إذا الحكم مش عم يكبس)</button><button id="ffskip2" class="ghost">غيّر السؤال</button></div>`
@@ -2703,6 +2835,7 @@ function ffRender(fx){const el=$('#ffv');if(!el||!ffOn())return;
   <div class="ffb" style="--rows:${rows}">${order.map(([a,i])=>slot(a,i)).join('')}</div>`}
   <div class="ffxs">${[0,1,2].map(i=>`<b class="${i<T.x?'on':''}">✕</b>`).join('')}</div>
   <div class="ffst">${T.dl&&['face','play','steal'].includes(T.st)?`<span class="fftm" id="fftm" style="--c:${(T.st==='steal'?tm[1-T.ctl]:T.st==='play'?tm[T.ctl]:tm[Math.max(0,T.buzz)]).c};--p:${Math.max(0,(T.dl-Date.now())/ffL())}"><b>${Math.max(0,Math.ceil((T.dl-Date.now())/1000))}</b></span>`:''}${st}</div>
+  ${T.st==='choose'?`<div class="ffpp" style="--c:${tm[T.ch].c}">${T.face[T.ch]>=0?av(T.face[T.ch],'big'):''}<div class="row"><button id="ffplay" style="background:${tm[T.ch].c};color:#082530">▶️ منلعب</button><button id="ffpass" class="ghost">🔁 منعطيها ${esc(lil(tm[1-T.ch].n))}</button></div></div>`:''}
   <div class="ffsay" id="ffsay"></div>
   <div class="row ffctl"><button class="ghost qrb">وصّل التلفونات</button><button class="ghost" id="ffsnd">${T.snd?'🔊 صوت':'🔇 بلا صوت'}</button><button class="ghost" id="ffstop">وقّف اللعبة</button>${edBtn()}${$('#fsb').classList.contains('hidden')?'':'<button class="ghost" id="fffs">شاشة كاملة</button>'}</div></div>`;
  if(T.say&&T.say.t&&T.st!=='done'){const s=$('#ffsay');s.innerHTML=`<span class="who"></span><span class="tx"></span>`;s.querySelector('.who').textContent=ffPN(T.say.p)+':';s.querySelector('.tx').textContent='«'+T.say.t+'»';s.classList.add('show')}
@@ -2710,9 +2843,11 @@ function ffRender(fx){const el=$('#ffv');if(!el||!ffOn())return;
  $('#ffsnd').onclick=()=>{T.snd=T.snd?0:1;ffSave();ffRender()};
  $('#ffstop').onclick=()=>{if(confirm('أكيد بدّك توقّف هاللعبة وترجع للفرق؟'))ffDo('new')};bindEd(el);
  const g2=$('#ffgo2');if(g2){g2.onclick=()=>ffDo('go');$('#ffskip2').onclick=()=>ffDo('skip')}
+ const pl=$('#ffplay');if(pl){pl.onclick=()=>ffDo('pp',{v:'play'});$('#ffpass').onclick=()=>ffDo('pp',{v:'pass'})}
+ ffToast();
  // قلب الأجوبة الجديدة
  requestAnimationFrame(()=>requestAnimationFrame(()=>{let any=false;T.rev.forEach((v,i)=>{if(v&&!ffShown[i]){const s=el.querySelector(`.slot[data-i="${i}"]`);if(s)s.classList.add('on');ffShown[i]=1;any=true}else if(!v)ffShown[i]=0})}));
- if(fx==='x')ffStrike(T.x);else if(fx==='x1')ffStrike(1);
+ if(fx==='x')ffStrike(T.x);else if(fx==='x1'||(fx==='choose'&&T.last&&!T.last.ok))ffStrike(1);
  if(fx&&SFX[fx])SFX[fx]();if(fx==='round')setTimeout(()=>SFX.round(),350);
 }
 
@@ -2856,25 +2991,143 @@ const W6=[
 ['مين أخرج باب الحارة؟','بسّام الملا'],['بأي سنة انعرض أوّل جزء من باب الحارة؟','2006'],['مين لعبت دور أم عصام؟','صباح الجزائري'],['مين لعب دور أبو بدر؟','محمد خير الجرّاح'],
 ['مين لعب دور الزعيم أبو صالح؟','عبد الرحمن آل رشي'],['مين لعب دور عصام؟','ميلاد يوسف'],['مين لعبت دور فوزية مرت أبو بدر؟','شكران مرتجى'],['مين لعب دور أبو حاتم صاحب القهوة؟','وفيق الزعيم']
 ]]},
-{t:'هاري بوتر',e:'⚡',q:[[
-['شو اسم مدرسة السحر بهاري بوتر؟','هوغوورتس'],['شو اسم بومة هاري؟','هيدويغ'],['شو اسم الساحر الشرّير؟','فولدمورت'],['شو اسم صاحب هاري أبو شعر أحمر؟','رون ويزلي'],
-['شو اسم البنت الشاطرة صاحبة هاري؟','هيرميون غرينجر'],['شو شكل الندبة على جبين هاري؟','برق'],['شو اسم الرياضة اللي بيلعبوها عالمكانس؟','كويدتش']
+{t:'أكل وحلويات',e:'🍰',q:[[
+['شو اسم هالأكلة؟','بيتزا','🍕'],['شو اسم هالحلو؟','دونات','🍩'],['شو اسم هالأكلة اليابانية؟','سوشي','🍣'],['شو اسم هالأكلة المكسيكية؟','تاكو','🌮'],
+['شو اسم السلطة اللبنانية اللي فيها خبز محمّص ودبس رمّان؟','فتّوش'],['شو اسم الحلو اللبناني اللي بيتاكل بكعكة مع جبنة وقطر؟','كنافة'],['شو اسم هالأكلة؟','برغر','🍔']
 ],[
-['لأي بيت انفرز هاري؟','غريفندور'],['شو اسم مدير هوغوورتس؟','ألبوس دمبلدور'],['شو اسم العملاق حارس المفاتيح؟','هاغريد'],['أي بيت شعارو الأفعى؟','سليذرين'],
-['شو اسم عدو هاري بالمدرسة أبو شعر أشقر؟','دراكو مالفوي'],['من أي رصيف بيطلع قطار هوغوورتس؟','9 ¾'],['شو اسم الطابة الدهبية الصغيرة بالكويدتش؟','السنيتش الدهبي'],['مين كاتبة هاري بوتر؟','ج. ك. رولينغ']
+['شو اسم الحلو اللي بيتعمل بالعيد من سميد ومحشي تمر أو جوز أو فستق؟','معمول'],['شو اسم الأكلة اللي هي ورق عنب ملفوف ومحشي؟','ورق عنب (يبرق)'],
+['شو الفاكهة اللي بينعمل منها الغواكامولي؟','أفوكادو'],['من أي بلد أصل البيتزا والمعكرونة؟','إيطاليا'],['شو اسم الكبّة اللي بتتاكل نيّة؟','كبّة نيّة'],
+['شو اسم الحلو اللي رقايق عجين وفستق وقطر؟','بقلاوة'],['شو اسم الأكلة اللي لحمة أو دجاج عالسيخ بيقطّعوها رقايق؟','شاورما']
 ],[
-['شو اسم أستاذ الجرعات اللي طلع بالآخر إنو كان عم يحمي هاري؟','سيفيروس سناب'],['شو اسم عيلة خالة هاري اللي ربّوه؟','عيلة دورسلي'],['شو اسم ابن خالة هاري؟','دودلي'],['شو اسم سجن السحرة؟','أزكابان'],
-['شو اسم الجنّي المنزلي اللي حرّرو هاري؟','دوبي'],['مين عرّاب هاري؟','سيريوس بلاك'],['شو الاسم الحقيقي لفولدمورت؟','توم مارفولو ريدل'],['كم كتاب بسلسلة هاري بوتر الأساسية؟','7'],['شو اسم بنك السحرة؟','غرينغوتس']
+['شو اسم الحلو اللبناني من السميد واللبن وبيتسقّى قطر؟','نمّورة (بسبوسة)'],['شو اسم الحلو الإيطالي اللي فيه قهوة وجبنة ماسكاربوني؟','تيراميسو'],
+['شو البهار الأغلى بالعالم؟','الزعفران'],['شو اسم الحلو الفرنسي المدوّر والملوّن اللي معمول من اللوز؟','ماكارون'],['شو اسم الجبنة الإيطالية اللي بتنحط عالبيتزا؟','موزاريلا'],
+['شو اسم الشوربة اليابانية اللي فيها معكرونة؟','رامن'],['شو اسم الأكلة اللبنانية: باذنجان مشوي مدقوق مع طحينة؟','متبّل (بابا غنوج)']
 ]]},
-{t:'فريندز (Friends)',e:'🛋️',q:[[
-['كم صديق أساسي بمسلسل Friends؟','6'],['شو اسم القهوة اللي دايماً قاعدين فيها؟','سنترال بيرك'],['بأي مدينة بتصير قصّة Friends؟','نيويورك'],['شو جملة جوي المشهورة؟','How you doin\'?'],
-['مين أخو مونيكا؟','روس'],['شو مهنة مونيكا؟','طبّاخة (شيف)'],['مين بتغنّي وبتعزف غيتار بالقهوة؟','فيبي'],['مين اشتغلت نادلة (جرسونة) بسنترال بيرك بالأوّل؟','رايتشل']
+{t:'حيوانات',e:'🦁',q:[[
+['شو اسم هالحيوان؟','زرافة','🦒'],['شو اسم هالحيوان؟','كنغر','🦘'],['شو اسم هالحيوان؟','أخطبوط','🐙'],['شو اسم هالحيوان اللي عايش بالقطب؟','بطريق','🐧'],
+['شو أسرع حيوان عالأرض؟','الفهد (الشيتا)'],['شو أكبر حيوان بالعالم؟','الحوت الأزرق'],['شو بياكل الباندا؟','قصب البامبو (الخيزران)']
 ],[
-['شو كان الحيوان الأليف عند روس بالمواسم الأولى؟','قرد اسمو مارسيل'],['شو اسم أغنية فيبي المشهورة؟','Smelly Cat'],['شو مهنة روس؟','عالم مستحاثات وديناصورات'],['كم موسم لمسلسل Friends؟','10'],
-['مين تجوّزت مونيكا؟','تشاندلر'],['شو جملة روس المشهورة عن علاقتو برايتشل؟','We were on a break!']
+['كم رجل للعنكبوت؟','8'],['شو الحيوان اللي بيغيّر لونو؟','الحرباية'],['شو اسم هالحيوان البطيء اللي بيعيش معلّق بالشجر؟','الكسلان','🦥'],
+['أي حيوان بيخزّن دهن بسنامو وبيتحمّل العطش؟','الجمل'],['شو أكبر طير بالعالم وما بيطير؟','النعامة'],['شو اسم ابن الأسد؟','شبل'],['شو اسم بيت النحل؟','قفير (خليّة)']
 ],[
-['شو اسم البطريق اللعبة تبع جوي؟','هَغزي (Hugsy)'],['كم مرّة تجوّز روس؟','3 مرّات'],['شو اسم بنت روس ورايتشل؟','إيما'],['شو الاسم الأوسط لتشاندلر؟','موريل'],
-['شو اسم الدكتور اللي بيلعب دورو جوي بمسلسل "Days of Our Lives"؟','دريك راموراي'],['بأي شركة أزياء اشتغلت رايتشل؟','رالف لورين'],['شو اسم أخت فيبي التوأم؟','أورسولا']
+['كم قلب للأخطبوط؟','3'],['شو لون جلد الدبّ القطبي تحت الفرو؟','أسود'],['شو الحيوان اللي بيحمل ولادو بجيبة وبياكل ورق الأوكاليبتوس؟','الكوالا'],
+['كم ساعة بينام الكوالا باليوم تقريباً؟','حوالي 20 ساعة'],['شو اسم صوت الأسد بالعربي؟','زئير'],['أي حيوان بيقدر ينام وهو واقف؟','الحصان'],['شو الحيوان الثديي الوحيد اللي بيطير؟','الخفّاش (الوطواط)']
+]]},
+{t:'أمثال شعبية',e:'📜',q:[[
+['شو معنى "إيد لوحدها ما بتزقّف"؟','التعاون ضروري، ما حدا بيقدر لحالو'],['شو معنى "القرد بعين إمّو غزال"؟','الإم بتشوف ولادها أحلى ناس'],
+['شو معنى "الصبر مفتاح الفرج"؟','الصبر بيجيب الحلّ'],['شو معنى "حبل الكذب قصير"؟','الكذب بينكشف بسرعة'],
+['شو معنى "كل شي بوقتو حلو"؟','ما تستعجل، كل شي إلو وقتو'],['شو معنى "اللي بيحفر حفرة لخيّو بيوقع فيها"؟','اللي بيأذي غيرو بيرجع الأذى عليه']
+],[
+['شو معنى "الباب اللي بيجيك منّو الريح سدّو واستريح"؟','ابعد عن المشكلة من أساسها'],['شو معنى "عصفور باليد ولا عشرة عالشجرة"؟','القليل المضمون أحسن من الكتير المش مضمون'],
+['شو معنى "على قد بساطك مدّ إجريك"؟','صرّف على قد مصاريك'],['شو معنى "الجار قبل الدار"؟','اختار جيرانك قبل البيت'],
+['شو معنى "اللي ما بيعرف الصقر بيشويه"؟','اللي ما بيعرف قيمة الشي بيضيّعو'],['شو معنى "اللي بياكل العصي مش متل اللي بيعدّها"؟','اللي عم يتعذّب غير اللي عم يتفرّج']
+],[
+['شو معنى "متل الأطرش بالزفّة"؟','موجود بس مش فاهم شو عم يصير'],['شو معنى "طبّ الجرّة عتمّها بتطلع البنت لإمّها"؟','البنت بتشبه إمّها'],
+['شو معنى "بعد ما شاب ودّوه عالكتّاب"؟','بلّش يتعلّم بعد ما فات الأوان'],['شو معنى "مين جرّب المجرّب كان عقلو مخرّب"؟','ما تعيد نفس الغلطة مع نفس الشخص'],
+['شو معنى "اسأل مجرّب ولا تسأل حكيم"؟','خبرة اللي عاش الشي أهمّ من العلم'],['شو معنى "اللي فيه شوكة بتنخزو"؟','اللي عندو غلطة بيتحسّس لما حدا يحكي عنها']
+]]},
+{t:'كمّل المثل',e:'✍️',q:[[
+['كمّل المثل: "إيد لوحدها..."','ما بتزقّف'],['كمّل المثل: "القرد بعين إمّو..."','غزال'],['كمّل المثل: "الصبر مفتاح..."','الفرج'],
+['كمّل المثل: "عصفور باليد..."','ولا عشرة عالشجرة'],['كمّل المثل: "اللي بيحفر حفرة لخيّو..."','بيوقع فيها'],['كمّل المثل: "الجار قبل..."','الدار'],['كمّل المثل: "حبل الكذب..."','قصير']
+],[
+['كمّل المثل: "على قد بساطك..."','مدّ إجريك'],['كمّل المثل: "اللي ما بيعرف الصقر..."','بيشويه'],['كمّل المثل: "الباب اللي بيجيك منّو الريح..."','سدّو واستريح'],
+['كمّل المثل: "يا رايح..."','كتّر الملايح'],['كمّل المثل: "اللي بياكل العصي..."','مش متل اللي بيعدّها'],['كمّل المثل: "اسأل مجرّب..."','ولا تسأل حكيم']
+],[
+['كمّل المثل: "طبّ الجرّة عتمّها..."','بتطلع البنت لإمّها'],['كمّل المثل: "اللي فيه شوكة..."','بتنخزو'],['كمّل المثل: "متل الأطرش..."','بالزفّة'],
+['كمّل المثل: "اللي ما إلو أوّل..."','ما إلو آخر'],['كمّل المثل: "بعد ما شاب..."','ودّوه عالكتّاب'],['كمّل المثل: "مين جرّب المجرّب..."','كان عقلو مخرّب']
+]]},
+{t:'كلمات لبنانية',e:'🗣️',q:[[
+['شو يعني "هلّق"؟','الآن'],['شو يعني "منيح"؟','جيّد'],['شو يعني "بدّي"؟','أريد'],['شو يعني "وين"؟','أين'],['شو يعني "بكرا"؟','غداً'],['شو يعني "مبارح"؟','أمس']
+],[
+['شو يعني "مهضوم"؟','لطيف ودمّو خفيف'],['شو يعني "عجقة"؟','زحمة'],['شو يعني "بلكي"؟','ربّما (يمكن)'],['شو يعني "قدّيش"؟','كم'],['شو يعني "هيك"؟','هكذا'],['شو يعني "قبضاي"؟','شجاع وقوي']
+],[
+['شو يعني "تقبرني"؟','تعبير محبّة: بحبّك كتير'],['شو يعني "تشكّل آسي"؟','تعبير محبّة: الله يطوّل عمرك بعدي'],['شو يعني "دخلك"؟','من فضلك (أو: عن جدّ؟)'],
+['شو يعني "مسطول"؟','سرحان ومش مركّز'],['شو يعني "فشّ خلقو"؟','نفّس عن غضبو'],['شو يعني "ولو!"؟','عفواً (أو: مش معقول!) حسب الحكي']
+]]},
+{t:'خمّن الشخصية',e:'🕵️',q:[[
+['عالم فيزياء شعرو منكوش، صاحب نظرية النسبية','ألبرت أينشتاين'],['لاعب أرجنتيني لابس رقم 10 وربح كاس العالم 2022','ليونيل ميسي'],
+['لاعب برتغالي بيصرّخ "سيييي" لما يسجّل','كريستيانو رونالدو'],['المطربة اللبنانية اللي بيسمّوها "جارة القمر"','فيروز'],
+['البطل اللي بيطلّع شبكة من إيدو وبيتسلّق الحيطان','سبايدرمان'],['العالم اللي وقعت التفاحة عراسو واكتشف الجاذبية','إسحاق نيوتن']
+],[
+['رسّام إيطالي رسم الموناليزا','ليوناردو دافنشي'],['مؤسّس شركة مايكروسوفت','بيل غيتس'],['كاتب لبناني كتب كتاب "النبي"','جبران خليل جبران'],
+['ملاكم قال "بطير متل الفراشة وبلسع متل النحلة"','محمد علي كلاي'],['المطرب المصري اللي لقبو "العندليب الأسمر"','عبد الحليم حافظ'],['أوّل إنسان مشي عالقمر','نيل أرمسترونغ']
+],[
+['المطربة المصرية اللي لقبها "كوكب الشرق"','أم كلثوم'],['العالمة اللي ربحت جائزتين نوبل واشتغلت عالراديوم','ماري كوري'],
+['الموسيقار اللي كان أطرش وكتب السمفونية التاسعة','بيتهوفن'],['مؤسّس آبل مع ستيف وزنياك','ستيف جوبز'],
+['الكاتب الإنكليزي اللي كتب "روميو وجولييت"','شكسبير'],['المغنّي اللي لقبو "ملك البوب" ومشهور بالـ Moonwalk','مايكل جاكسون']
+]]},
+{t:'خمّن البراند',e:'🏷️',q:[[
+['شركة شعارها تفاحة مقضومة','آبل (Apple)'],['شركة رياضة شعارها علامة صح ✔','نايكي (Nike)'],['مطعم شعارو حرف M أصفر','ماكدونالدز'],
+['شركة سيارات شعارها حصان أسود واقف على رجليه الخلفيين','فيراري'],['شوكولا بالبندق بتندهن عالخبز ومشهورة بالمرطبان','نوتيلا'],['محرّك بحث ألوانو أزرق وأحمر وأصفر وأخضر','غوغل']
+],[
+['شركة رياضة شعارها 3 خطوط','أديداس'],['قهوة شعارها حورية بحر خضرا','ستاربكس'],['شركة سيارات شعارها 4 حلقات','أودي'],
+['تطبيق شعارو شبح أبيض على أصفر','سناب شات'],['شركة ألعاب مكعبات بتركّبها فوق بعض','ليغو'],['شركة سيارات ألمانية شعارها نجمة بتلات رؤوس','مرسيدس']
+],[
+['شركة سيارات شعارها ثور','لامبورغيني'],['شركة ساعات سويسرية شعارها تاج','رولكس'],['شركة ألعاب يابانية عملت ماريو','نينتندو'],
+['براند تياب شعارو تمساح أخضر صغير','لاكوست'],['شركة طيران شعارها أرزة خضرا','طيران الشرق الأوسط (MEA)'],['شوكولا سويسرية مثلّثة بعلبة صفرا طويلة','توبليرون']
+]]},
+{t:'خمّن المكان',e:'🗺️',q:[[
+['بأي مدينة تمثال الحرية؟','نيويورك','🗽'],['بأي بلد الأهرامات؟','مصر'],['بأي بلد برج بيزا المايل؟','إيطاليا'],
+['بأي مدينة برج خليفة؟','دبي'],['بأي بلد سور الصين العظيم؟','الصين'],['بأي مدينة ساعة بيغ بن؟','لندن'],['بأي مدينة برج إيفل؟','باريس']
+],[
+['بأي مدينة الكولوسيوم (المدرّج الروماني الكبير)؟','روما (إيطاليا)'],['بأي مدينة تمثال المسيح الكبير فوق الجبل؟','ريو دي جانيرو (البرازيل)'],
+['بأي بلد تاج محل؟','الهند'],['بأي بلد مدينة البترا الوردية المحفورة بالصخر؟','الأردن'],['بأي مدينة دار الأوبرا اللي شكلها متل الأشرعة؟','سيدني (أستراليا)'],
+['شو اسم البلد اللي علمو هيك؟','اليابان','🇯🇵'],['شو اسم البلد اللي علمو هيك؟','البرازيل','🇧🇷']
+],[
+['بأي بلد مدينة ماتشو بيتشو فوق الجبال؟','البيرو'],['بأي بلد تماثيل الروس الحجرية الضخمة (الموآي)؟','تشيلي (جزيرة الفصح)','🗿'],
+['بأي مدينة الجسر الأحمر "البوابة الذهبية"؟','سان فرانسيسكو'],['شلالات نياغارا عالحدود بين أي بلدين؟','كندا وأميركا'],
+['شو اسم البلد اللي علمو هيك؟','كندا','🇨🇦'],['شو اسم البلد اللي علمو هيك؟','كوريا الجنوبية','🇰🇷'],['بأي مدينة لبنانية القلعة البحرية القديمة؟','صيدا']
+]]},
+{t:'كلمات بحرف',e:'🔤',q:[[
+['قول 3 فواكه بتبلش بحرف الـ "ب"','برتقان، بطيخ، بلح، برقوق…'],['قول 3 حيوانات بتبلش بحرف الـ "ف"','فيل، فار، فهد، فرس…'],
+['قول 3 أسامي شباب بتبلش بحرف الـ "م"','محمد، مارك، مازن، ميشال…'],['قول 3 أسامي بنات بتبلش بحرف الـ "ر"','ريما، رنا، رولا، ريتا…'],
+['قول 3 ألوان بتبلش بحرف الـ "ب"','بنّي، برتقالي، بنفسجي، بيج'],['قول 3 أكلات بتبلش بحرف الـ "ك"','كبّة، كفتة، كنافة، كبسة…']
+],[
+['قول 3 بلدان بتبلش بحرف الـ "س"','سوريا، السعودية، السودان، سويسرا…'],['قول 3 مدن لبنانية بتبلش بحرف الـ "ب"','بيروت، بعلبك، بترون، بشرّي، بكفيا…'],
+['قول 3 خضرا بتبلش بحرف الـ "ب"','بندورة، بطاطا، بصل، باذنجان، بقدونس…'],['قول 3 أغراض مطبخ بتبلش بحرف الـ "م"','معلقة، مقلاية، مصفاية، ملّاحة…'],
+['قول 3 مهن بتبلش بحرف الـ "م"','معلّم، مهندس، محامي، ممرّض…'],['قول 3 حيوانات بتبلش بحرف الـ "ح"','حصان، حمار، حوت، حرباية، حمامة…']
+],[
+['قول 4 بلدان بتبلش بحرف الـ "أ"','الأردن، إيطاليا، ألمانيا، أميركا، إسبانيا…'],['قول 4 عواصم بتبلش بحرف الـ "ب"','بيروت، بغداد، باريس، برلين، بروكسل…'],
+['قول 3 لاعبين فوتبول بتبلش أساميهم بحرف الـ "م"','ميسي، محمد صلاح، مبابي، مودريتش…'],['قول 4 أغراض بالبيت بتبلش بحرف الـ "ك"','كرسي، كنباية، كبّاية، كمبيوتر…'],
+['قول 4 فواكه بتبلش بحرف الـ "م"','موز، مشمش، مانغا، مندلينا…'],['قول 3 رياضات بتبلش بحرف الـ "س"','سباحة، سلّة، سكي، سباق…']
+]]},
+{t:'أسئلة سريعة',e:'⚡',q:[[
+['كم يوم بالأسبوع؟','7'],['كم شهر بالسنة؟','12'],['شو ضدّ "سخن"؟','بارد'],['كم إصبع بالإيدين التنين؟','10'],['شو أوّل حرف بالأبجدية العربية؟','الألف'],['شو لون الموزة لما تستوي؟','أصفر']
+],[
+['كم دقيقة بالساعة؟','60'],['كم لاعب بفريق الفوتبول عالملعب؟','11'],['شو بيطلع إذا خلطت أزرق وأصفر؟','أخضر'],['كم ضلع للمثلّث؟','3'],
+['كم يوم بشهر شباط بالسنة العادية؟','28'],['شو الكوكب الأقرب للشمس؟','عطارد']
+],[
+['كم ثانية بالساعة؟','3600'],['كم سنّ عند الإنسان الكبير؟','32'],['كم يوم بالسنة الكبيسة؟','366'],['كم قارّة بالعالم؟','7'],
+['شو بيطلع إذا خلطت أحمر وأزرق؟','بنفسجي'],['كم ضلع للشكل المسدّس؟','6']
+]]},
+{t:'بديهيات',e:'💡',q:[[
+['شو الشي اللي كل ما أخدت منّو بيكبر؟','الحفرة (الجورة)'],['شو الشي اللي إلو سنان وما بيعضّ؟','المشط'],['شو الشي اللي بيمشي بلا رجلين وبيبكي بلا عيون؟','الغيمة'],
+['معك 3 تفاحات وأخدت منّن 2، كم تفاحة معك؟','2 (اللي أخدتن)'],['شو الشي اللي بيتبلّ وهو عم ينشّف؟','المنشفة'],['شو الشي اللي إلو إيدين وما بيزقّف؟','الساعة']
+],[
+['أي شهر فيه 28 يوم؟','كل الأشهر!'],['شو الشي اللي بيطلع وما بينزل أبداً؟','العمر'],['بيت كل شبابيكو عالجنوب، مرق دبّ حدّو، شو لونو؟','أبيض (البيت بالقطب الشمالي)'],
+['إذا سبقت التاني بسباق، بأي مركز بتصير؟','التاني'],['شو الشي اللي بتشوفو بالليل 3 مرّات وبالنهار مرّة؟','حرف اللام'],['شو الشي اللي إلو راس وما إلو عقل؟','الدبّوس']
+],[
+['شو الشي اللي إذا لفظت اسمو بينكسر؟','السكوت'],['شو الشي اللي هو إلك بس الناس بيستعملوه أكتر منّك؟','اسمك'],['في 10 عصافير عالشجرة، قوّصت واحد، كم بيبقى؟','ولا واحد (طاروا كلّن)'],
+['شو الشي الخفيف كتير بس ما حدا بيقدر يحملو كتير؟','النَّفَس'],['ابن إمّك وابن بيّك وما هو خيّك، مين هو؟','إنت'],['شو الشي اللي كل ما زاد نقص؟','العمر']
+]]},
+{t:'شعارات',e:'📣',q:[[
+['أي براند شعارو "Just Do It"؟','نايكي'],['أي مطعم شعارو "I’m lovin’ it"؟','ماكدونالدز'],['أي مشروب بيقول إنو "بيعطيك جوانح"؟','ريد بول'],
+['أي شوكولا بتقول "خود بريك، خود كيت كات"؟','كيت كات'],['أي شركة تلفونات شعارها كان "Connecting People"؟','نوكيا'],['أي براند شعارو "Impossible is Nothing"؟','أديداس']
+],[
+['أي شركة شعارها "Think Different"؟','آبل'],['أي مطعم دجاج شعارو "Finger lickin’ good"؟','KFC'],['أي براند شعارو "Because you’re worth it"؟','لوريال'],
+['أي مشروب شعارو "Open Happiness"؟','كوكا كولا'],['أي شركة شعارها "Life’s Good"؟','LG'],['أي ماكينة حلاقة شعارها "The Best a Man Can Get"؟','جيليت']
+],[
+['أي شركة سيارات شعارها "Das Auto"؟','فولكسفاغن'],['أي حلو شعارو "Melts in your mouth, not in your hand"؟','M&M’s'],['أي مطعم شعارو "Have it your way"؟','برغر كينغ'],
+['أي شركة سيارات شعارها "Let’s go places"؟','تويوتا'],['أي شركة سيارات شعارها "The Ultimate Driving Machine"؟','BMW'],['أي مشروب شعارو "Taste the Feeling"؟','كوكا كولا']
+]]},
+{t:'بدون كلام',e:'🤫',hide:1,q:[[
+['حيوان: قرد','قرد'],['حيوان: فيل','فيل'],['عم تسبح','عم تسبح'],['مهنة: حلّاق','حلّاق'],['عم تطبخ','عم تطبخ'],['رياضة: ملاكمة','ملاكمة'],['عم تسوق سيارة','عم تسوق سيارة'],['حيوان: بسّينة','بسّينة']
+],[
+['فيلم: تايتانيك','تايتانيك'],['مهنة: إطفائي','إطفائي'],['عم تاخد سيلفي','سيلفي'],['رياضة: تنس','تنس'],['شخصية: سبايدرمان','سبايدرمان'],
+['عم تتزلّج عالتلج','تزلّج'],['مهنة: حكيم سنان','حكيم سنان'],['عم تعمل عجينة بيتزا','بيتزا']
+],[
+['فيلم: الأسد الملك','الأسد الملك'],['فيلم: علاء الدين','علاء الدين'],['ضيّعت مفاتيحك','ضيّعت المفاتيح'],['مثل: "إيد لوحدها ما بتزقّف"','إيد لوحدها ما بتزقّف'],
+['شخصية: تشارلي شابلن','تشارلي شابلن'],['كرتون: سبونج بوب','سبونج بوب'],['فتحت هدية وما عجبتك','هدية ما عجبتك'],['فيلم: سوبرمان','سوبرمان']
 ]]},
 {t:'كرتون زمان',e:'📼',q:[[
 ['شو اسم القط والفار الأشهر؟','توم وجيري'],['شو اسم الكابتن اللي بيلعب فوتبول بالكرتون الياباني؟','كابتن ماجد'],['شو اسم القناة اللي شعارها "قناة شباب المستقبل"؟','سبيستون'],
@@ -2917,7 +3170,7 @@ function w6Do(c,d={}){
   case 'go':if(V.st==='pick'&&V.cats.length===6){V.st='board';V.sc=[0,0];V.turn=0;V.used={};V.log=[];V.help=[{call:1,two:1,dbl:1},{call:1,two:1,dbl:1}];fx='new'}break;
   case 'open':{if(V.st!=='board')break;const s=+d.s,lv=+d.lv,j=+d.j;const k=w6Key(s,lv,j);if(!(s>=0&&s<6&&lv>=0&&lv<3&&(j===0||j===1))||V.used[k])break;
    const cat=w6CatBy(V.cats[s].t),it=pick('w6:'+cat.t+':'+lv,cat.q[lv]);
-   V.cur={s,lv,j,k,q:String(it[0]),a:String(it[1]),ph:'main',team:V.turn,dbl:0,two:0,dur:V.time,end:Date.now()+V.time*1000};V.st='q';w6Beep=-1;fx='new';break}
+   V.cur={s,lv,j,k,q:String(it[0]),a:String(it[1]),pic:String(it[2]||''),hide:cat.hide?1:0,ph:'main',team:V.turn,dbl:0,two:0,dur:V.time,end:Date.now()+V.time*1000};V.st='q';w6Beep=-1;fx='new';break}
   case 'steal':if(V.st==='q'&&cur&&cur.ph==='main'){cur.ph='steal';cur.team=1-V.turn;cur.end=Date.now()+V.steal*1000;w6Beep=-1;fx='x1'}break;
   case 'up':if(V.st==='q'&&cur&&(cur.ph==='main'||cur.ph==='steal')){cur.ph='up';cur.end=0;fx='x1'}break;
   case 'show':if(V.st==='q'&&cur&&cur.ph!=='shown'){cur.ph='shown';cur.end=0;fx='ctl'}break;
@@ -2937,10 +3190,14 @@ function w6Msg(pr,d){if(!d||typeof d.c!=='string'||!w6On()||pr.r!=='judge')retur
  if(['show','award','steal','up'].includes(d.c))w6Do(d.c,{w:d.w})}
 function w6Pub(){if(!w6On())return null;const c=V.cur,cat=c&&V.cats[c.s]?w6CatBy(V.cats[c.s].t):null;
  return{st:V.st,teams:V.teams.map(t=>({n:t.n,c:t.c})),sc:V.sc,turn:V.turn,k:V.k|0,
-  cur:c?{q:c.q,a:c.a,ph:c.ph,team:c.team,pts:W6LV[c.lv],dbl:c.dbl,two:c.two,cat:cat?cat.e+' '+cat.t:''}:null}}
+  cur:c?{q:c.q,a:c.a,pic:c.pic||'',hide:c.hide?1:0,ph:c.ph,team:c.team,pts:W6LV[c.lv],dbl:c.dbl,two:c.two,cat:cat?cat.e+' '+cat.t:''}:null}}
 // ===== شاشة وحش الـ600 =====
 function w6Teams(el){return V.teams.map((t,k)=>teamCard(k,t,V.sc[k],V.st==='board'&&V.turn===k||V.st==='q'&&V.cur&&V.cur.team===k?'on':'',`data-wa="${k}"`,100))}
 let w6LastTurn=-1;
+// بدون كلام: الكلمة بتطلع للممثّل بس ٤ ثواني
+function w6Peek(q){document.querySelectorAll('.w6peek').forEach(x=>x.remove());const o=document.createElement('div');o.className='w6peek';
+ o.innerHTML=`<small>🤫 للممثّل بس</small><b></b><button>✓ شفتها</button>`;o.querySelector('b').textContent=q;document.body.append(o);
+ const bt=o.querySelector('button'),t=setTimeout(()=>o.remove(),4500);bt.onclick=()=>{clearTimeout(t);o.remove()};setTimeout(()=>bt.focus({preventScroll:true}),50)}
 function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
  document.body.classList.toggle('ffplay',V.st==='board'||V.st==='q');
  clearInterval(w6Tm);w6Tm=null;
@@ -2986,7 +3243,11 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
  ${c.ph==='main'?`<div class="w6lf">${[['call','📞 اتصل بصديق (+30 ثانية)'],['two','✌️ جوابين'],['dbl','🎯 دبل (×2)']].map(([w,t])=>`<button class="ghost" data-h="${w}" ${V.help[V.turn][w]?'':'disabled'}>${t}</button>`).join('')}</div>`:''}
  <div class="row w6act">${c.ph==='shown'?`<span class="w6askw">مين جاوب صح؟</span>${V.teams.map((t,k)=>`<button data-w="${k}" style="background:${t.c};color:#082530">✅ ${esc(t.n)}</button>`).join('')}<button data-w="-1" class="ghost">ولا حدا ✗</button>`:`${c.ph==='main'?'<button class="ghost" id="w6st">❌ غلط ← سرقة</button>':''}<button id="w6sh">👁️ اعرض الجواب</button>`}</div>
  <div class="row ffctl"><button class="ghost" id="w6bk">رجوع عاللوح (بلا نقاط)</button></div></div>`;
- el.querySelector('.w6qt').textContent=c.q;const an=el.querySelector('.w6ans b');if(an)an.textContent=c.a;
+ {const qt=el.querySelector('.w6qt');
+  if(c.hide&&c.ph!=='shown'){qt.classList.add('w6hid');qt.innerHTML=`<div>🤫 <b>بدون كلام!</b><br><span>واحد من <b style="color:${tm.c}">${esc(tm.n)}</b> بيمثّل بلا حكي، والباقي بيحزروا</span></div><button class="ghost" id="w6peek">👁️ فرجي الممثّل (الباقي يغمّضوا)</button>`;$('#w6peek').onclick=()=>w6Peek(c.q)}
+  else if(c.pic){qt.classList.add('w6haspic');const pw=document.createElement('div');pw.className='w6pic';setPic(pw,[c.pic],1);const tx=document.createElement('div');tx.textContent=c.q;qt.append(pw,tx)}
+  else qt.textContent=c.q}
+ const an=el.querySelector('.w6ans b');if(an)an.textContent=c.a;
  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>w6Do('help',{w:b.dataset.h}));
  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>w6Do('award',{w:+b.dataset.w}));
  const st=$('#w6st');if(st)st.onclick=()=>w6Do('steal');const sh=$('#w6sh');if(sh)sh.onclick=()=>w6Do('show');
@@ -2994,12 +3255,22 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
  if(run){const l=w6Left();const ring=$('#w6left').parentElement;ring.style.setProperty('--p',(l/(c.ph==='main'?c.dur:V.steal)).toFixed(3));w6Clock()}
 }
 
+// ===== خلّي شاشة التلفزيون صاحية (بلا سكرين سيفر) وإنتو عم تلعبوا =====
+(()=>{let wl=null,v=null;const tv=!phoneHash();
+ const vid=()=>{if(!tv)return;if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+  v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:0';
+  v.innerHTML='<source type="video/webm" src="data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAKyEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEeTbuMU6uEHFO7a1OsggKc7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAwV0GNTGF2ZjYwLjE2LjEwMESJiECfQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYhtReDppMgCmZyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAvrwgDgibCBELqBEJqBAhJUw2f8c3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2MC4xNi4xMDBzc9ZjwItjxYhtReDppMgCmWfIoUWjh0VOQ09ERVJEh5RMYXZjNjAuMzEuMTAyIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDIuMDAwMDAwMDAwAB9DtnVA9+eBAKOjgQAAgBACAJ0BKhAAEAAARwiFhYiFhIgCAgAMDWAA/v+rUICjlYEAyACxAQABEBAAGAAYWC/0AAgAAKOVgQGQALEBAAEQEAAYABhYL/QACAAAo5WBAlgAsQEAARAQABgAGFgv9AAIAACjlYEDIACxAQABEBAAGAAYWC/0AAgAAKOVgQPoALEBAAEQEAAYABhYL/QACAAAo5WBBLAAsQEAARAQABgAGFgv9AAIAACjlYEFeACxAQABEBAUYABhYL/QACAAAKOVgQZAALEBAAEQEAAYABhYL/QACAAAo5WBBwgAsQEAARAQABgAGFgv9AAIAAAcU7trkbuPs4EAt4r3gQHxggGf8IED"><source type="video/mp4" src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANLbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAnV0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHtbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABmG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAVhzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAK/+EAFmdCwArZHsBEAAADAAQAAAMAKDxImSABAAVoy4PLIAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAtYAAALWAAAABhzdHRzAAAAAAAAAAEAAAAKAAAIAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAKAAAAAQAAADxzdHN6AAAAAAAAAAAAAAAKAAACgwAAAAoAAAAKAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAABRzdGNvAAAAAAAAAAEAAAN7AAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAAt5tZGF0AAACcAYF//9s3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTMgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MToweDExMSBtZT1oZXggc3VibWU9NyBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MSA4eDhkY3Q9MCBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tMiB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0wIHdlaWdodHA9MCBrZXlpbnQ9MjUwIGtleWludF9taW49NSBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTQwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAAtliIQEfJigADYjgAAAAAZBmjgI+oAAAAAGQZpUAj6gAAAABUGaYBH1AAAABUGagBH1AAAABUGaoBH1AAAABUGawBH1AAAABUGa4BH1AAAABUGbABD1AAAABUGbID/U">';document.body.append(v)}
+  if(v.paused)v.play().catch(()=>{})};
+ const keep=async()=>{if(document.visibilityState!=='visible')return;vid();
+  try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}};
+ document.addEventListener('visibilitychange',keep);addEventListener('pointerdown',keep,true);addEventListener('keydown',keep,true);keep();
+ window.__keep=()=>({lock:!!wl,video:!!v&&!v.paused})})();
 // ===== ريموت التلفزيون: الأسهم بتحرّك إطار ذهبي، وOK بتكبس =====
 (()=>{if(phoneHash())return;
  const DIRS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
  const SEL='button,input,select,textarea,a[href]';
  const body=document.body;let on=false,lastKey='';
- const layer=()=>$('#qrov').classList.contains('show')?$('#qrcard'):$('#sheet').classList.contains('show')?$('#card'):$('#app');
+ const layer=()=>document.querySelector('.w6peek')||($('#qrov').classList.contains('show')?$('#qrcard'):$('#sheet').classList.contains('show')?$('#card'):$('#app'));
  const vis=e=>{if(!e||e.disabled||e.closest('.hidden,[hidden]'))return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;
   const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05};
  const cands=()=>[...layer().querySelectorAll(SEL)].filter(vis);
