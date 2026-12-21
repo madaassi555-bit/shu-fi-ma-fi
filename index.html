@@ -387,6 +387,15 @@ button.edsc.on{background:var(--gold);color:#082530}
 @media(prefers-reduced-motion:reduce){.boom,.bm,.bm span,.splash,.spi,.bigav .av{animation:none}}
 /* ===== فريقان وحكم: جهّزوا + الوقت ===== */
 .ffwait{opacity:.85;font-size:clamp(18px,3vh,40px)}
+.exitov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:#04141de0;animation:bmIn .2s;padding:5vw}
+.exitc{background:linear-gradient(180deg,#14607a,#0b3d52);border:3px solid var(--gold);border-radius:26px;padding:clamp(18px,4vh,44px) clamp(18px,4vw,60px);text-align:center;max-width:720px;box-shadow:0 20px 60px #0008}
+.exitc .exi{font-size:clamp(46px,9vh,96px);line-height:1}.exitc b{display:block;font-family:"Baloo Bhaijaan 2";font-size:clamp(24px,4.4vh,52px);margin:8px 0}
+.exitc p{opacity:.85;margin:0 0 16px;font-size:clamp(15px,2.2vh,26px)}.exitc button{white-space:nowrap;padding:0 1.4em;font-size:clamp(17px,2.6vh,30px);min-height:clamp(48px,7vh,80px)}.exitc small{display:block;margin-top:10px;color:var(--gold);font-size:clamp(14px,2vh,24px)}
+.w6qt.w6photo{gap:.6vh;padding:1vh 2vw}.w6frame{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px}
+.w6frame img{display:block;max-height:min(35vh,62vw);max-width:min(80vw,1000px);border-radius:14px;box-shadow:0 10px 30px #0007}
+.w6frame.logo{background:#fff;padding:2.4vh 2.4vw;width:min(40vh,62vw);height:min(29vh,44vw)}.w6frame.logo img{max-height:100%;max-width:100%;width:100%;height:100%;object-fit:contain;box-shadow:none;border-radius:0}
+.w6frame.zoom img{transform:scale(3.2);transform-origin:30% 35%}.w6frame img{transition:transform .8s}
+.w6pq{font-size:.62em}.w6cr{font-family:Tajawal,sans-serif;font-size:clamp(11px,1.3vh,16px);opacity:.6;direction:ltr}
 .w6qt.w6haspic{display:flex;flex-direction:column;gap:1vh}.w6pic{line-height:1}.w6pic .e,.w6pic .w{font-size:clamp(56px,12vh,150px)}.w6pic .pimg{height:clamp(70px,14vh,170px);width:auto}.w6qt.w6haspic{padding:1vh 2vw}
 .w6qt.w6hid{display:flex;flex-direction:column;gap:2vh}.w6hid span{font-size:.6em;opacity:.9}.w6hid button{font-size:clamp(16px,2.2vh,30px)}
 .w6peek{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#04141df5;animation:bmIn .2s;text-align:center;padding:4vw}
@@ -2129,7 +2138,7 @@ function phoneView(room){
   else h+=`<div class="ans" style="font-size:24px">وحش الـ600</div><p class="note" style="text-align:center">عم ينقّوا الفئات عالشاشة الكبيرة…</p>`;
   jb.innerHTML=h+'</div>';
   jb.querySelectorAll('.ffps span').forEach((x,k)=>x.querySelector('i').textContent=tm[k].n);
-  const cc=jb.querySelector('.cc');if(cc)cc.textContent=String(c.cat||'');const q=jb.querySelector('.w6jq');if(q)q.textContent=c.hide&&me.role!=='judge'&&c.ph!=='shown'?'🤫 بدون كلام! حدا عم يمثّل، حزروا':(c.pic?String(c.pic)+'  ':'')+String(c.q||'');
+  const cc=jb.querySelector('.cc');if(cc)cc.textContent=String(c.cat||'');const q=jb.querySelector('.w6jq');if(q)q.textContent=c.hide&&me.role!=='judge'&&c.ph!=='shown'?'🤫 بدون كلام! حدا عم يمثّل، حزروا':(c.pic&&!/^img\//.test(c.pic)?String(c.pic)+'  ':'')+String(c.q||'');
   const a=jb.querySelector('.w6ja');if(a)a.textContent=String(c.a||'');
   const bt=jb.querySelector('.ans');if(f.st==='board'&&bt)bt.textContent='دور '+(tm[f.turn]?tm[f.turn].n:'');
   jb.querySelectorAll('button[data-c="award"]').forEach(b=>{const k=+b.dataset.w;if(k>=0)b.textContent='✅ '+tm[k].n});
@@ -3056,28 +3065,11 @@ const W6=[
 ['الموسيقار اللي كان أطرش وكتب السمفونية التاسعة','بيتهوفن'],['مؤسّس آبل مع ستيف وزنياك','ستيف جوبز'],
 ['الكاتب الإنكليزي اللي كتب "روميو وجولييت"','شكسبير'],['المغنّي اللي لقبو "ملك البوب" ومشهور بالـ Moonwalk','مايكل جاكسون']
 ]]},
-{t:'خمّن البراند',e:'🏷️',q:[[
-['شركة شعارها تفاحة مقضومة','آبل (Apple)'],['شركة رياضة شعارها علامة صح ✔','نايكي (Nike)'],['مطعم شعارو حرف M أصفر','ماكدونالدز'],
-['شركة سيارات شعارها حصان أسود واقف على رجليه الخلفيين','فيراري'],['شوكولا بالبندق بتندهن عالخبز ومشهورة بالمرطبان','نوتيلا'],['محرّك بحث ألوانو أزرق وأحمر وأصفر وأخضر','غوغل']
-],[
-['شركة رياضة شعارها 3 خطوط','أديداس'],['قهوة شعارها حورية بحر خضرا','ستاربكس'],['شركة سيارات شعارها 4 حلقات','أودي'],
-['تطبيق شعارو شبح أبيض على أصفر','سناب شات'],['شركة ألعاب مكعبات بتركّبها فوق بعض','ليغو'],['شركة سيارات ألمانية شعارها نجمة بتلات رؤوس','مرسيدس']
-],[
-['شركة سيارات شعارها ثور','لامبورغيني'],['شركة ساعات سويسرية شعارها تاج','رولكس'],['شركة ألعاب يابانية عملت ماريو','نينتندو'],
-['براند تياب شعارو تمساح أخضر صغير','لاكوست'],['شركة طيران شعارها أرزة خضرا','طيران الشرق الأوسط (MEA)'],['شوكولا سويسرية مثلّثة بعلبة صفرا طويلة','توبليرون']
-]]},
-{t:'خمّن المكان',e:'🗺️',q:[[
-['بأي مدينة تمثال الحرية؟','نيويورك','🗽'],['بأي بلد الأهرامات؟','مصر'],['بأي بلد برج بيزا المايل؟','إيطاليا'],
-['بأي مدينة برج خليفة؟','دبي'],['بأي بلد سور الصين العظيم؟','الصين'],['بأي مدينة ساعة بيغ بن؟','لندن'],['بأي مدينة برج إيفل؟','باريس']
-],[
-['بأي مدينة الكولوسيوم (المدرّج الروماني الكبير)؟','روما (إيطاليا)'],['بأي مدينة تمثال المسيح الكبير فوق الجبل؟','ريو دي جانيرو (البرازيل)'],
-['بأي بلد تاج محل؟','الهند'],['بأي بلد مدينة البترا الوردية المحفورة بالصخر؟','الأردن'],['بأي مدينة دار الأوبرا اللي شكلها متل الأشرعة؟','سيدني (أستراليا)'],
-['شو اسم البلد اللي علمو هيك؟','اليابان','🇯🇵'],['شو اسم البلد اللي علمو هيك؟','البرازيل','🇧🇷']
-],[
-['بأي بلد مدينة ماتشو بيتشو فوق الجبال؟','البيرو'],['بأي بلد تماثيل الروس الحجرية الضخمة (الموآي)؟','تشيلي (جزيرة الفصح)','🗿'],
-['بأي مدينة الجسر الأحمر "البوابة الذهبية"؟','سان فرانسيسكو'],['شلالات نياغارا عالحدود بين أي بلدين؟','كندا وأميركا'],
-['شو اسم البلد اللي علمو هيك؟','كندا','🇨🇦'],['شو اسم البلد اللي علمو هيك؟','كوريا الجنوبية','🇰🇷'],['بأي مدينة لبنانية القلعة البحرية القديمة؟','صيدا']
-]]},
+{t:'خمّن المكان',e:'🗺️',q:[
+[['وين هالمكان؟','برج إيفل – باريس (فرنسا)','img/places/eiffel.webp'],['وين هالمكان؟','تمثال الحرية – نيويورك (أميركا)','img/places/liberty.webp'],['وين هالمكان؟','أهرامات الجيزة – مصر','img/places/giza.webp'],['وين هالمكان؟','برج بيزا المايل – إيطاليا','img/places/pisa.webp'],['وين هالمكان؟','سور الصين العظيم – الصين','img/places/wall.webp'],['وين هالمكان؟','ساعة بيغ بن – لندن (بريطانيا)','img/places/bigben.webp'],['وين هالمكان؟','تاج محل – الهند','img/places/taj.webp'],['وين هالمكان؟','الكولوسيوم – روما (إيطاليا)','img/places/colosseum.webp']],
+[['وين هالمكان؟','تمثال المسيح الفادي – ريو دي جانيرو (البرازيل)','img/places/redeemer.webp'],['وين هالمكان؟','الخزنة – البترا (الأردن)','img/places/petra.webp'],['وين هالمكان؟','دار الأوبرا – سيدني (أستراليا)','img/places/sydney.webp'],['وين هالمكان؟','جسر البرج – لندن (بريطانيا)','img/places/towerbridge.webp'],['وين هالمكان؟','جسر البوابة الذهبية – سان فرانسيسكو (أميركا)','img/places/goldengate.webp'],['وين هالمكان؟','شلالات نياغارا – كندا وأميركا','img/places/niagara.webp'],['وين هالمكان؟','قلعة صيدا البحرية – لبنان','img/places/sidon.webp'],['وين هالمكان؟','جبل فوجي – اليابان','img/places/fuji.webp']],
+[['وين هالمكان؟','ماتشو بيتشو – البيرو','img/places/machu.webp'],['وين هالمكان؟','تماثيل الموآي – جزيرة الفصح (تشيلي)','img/places/moai.webp'],['وين هالمكان؟','البارثينون – أثينا (اليونان)','img/places/acropolis.webp'],['وين هالمكان؟','كاتدرائية القديس باسيل – موسكو (روسيا)','img/places/basil.webp'],['وين هالمكان؟','بوابة براندنبورغ – برلين (ألمانيا)','img/places/brandenburg.webp'],['وين هالمكان؟','آيا صوفيا – إسطنبول (تركيا)','img/places/hagia.webp'],['وين هالمكان؟','قلعة نويشفانشتاين – ألمانيا','img/places/neuschwanstein.webp'],['وين هالمكان؟','ساغرادا فاميليا – برشلونة (إسبانيا)','img/places/sagrada.webp']]
+]},
 {t:'كلمات بحرف',e:'🔤',q:[[
 ['قول 3 فواكه بتبلش بحرف الـ "ب"','برتقان، بطيخ، بلح، برقوق…'],['قول 3 حيوانات بتبلش بحرف الـ "ف"','فيل، فار، فهد، فرس…'],
 ['قول 3 أسامي شباب بتبلش بحرف الـ "م"','محمد، مارك، مازن، ميشال…'],['قول 3 أسامي بنات بتبلش بحرف الـ "ر"','ريما، رنا، رولا، ريتا…'],
@@ -3110,16 +3102,11 @@ const W6=[
 ['شو الشي اللي إذا لفظت اسمو بينكسر؟','السكوت'],['شو الشي اللي هو إلك بس الناس بيستعملوه أكتر منّك؟','اسمك'],['في 10 عصافير عالشجرة، قوّصت واحد، كم بيبقى؟','ولا واحد (طاروا كلّن)'],
 ['شو الشي الخفيف كتير بس ما حدا بيقدر يحملو كتير؟','النَّفَس'],['ابن إمّك وابن بيّك وما هو خيّك، مين هو؟','إنت'],['شو الشي اللي كل ما زاد نقص؟','العمر']
 ]]},
-{t:'شعارات',e:'📣',q:[[
-['أي براند شعارو "Just Do It"؟','نايكي'],['أي مطعم شعارو "I’m lovin’ it"؟','ماكدونالدز'],['أي مشروب بيقول إنو "بيعطيك جوانح"؟','ريد بول'],
-['أي شوكولا بتقول "خود بريك، خود كيت كات"؟','كيت كات'],['أي شركة تلفونات شعارها كان "Connecting People"؟','نوكيا'],['أي براند شعارو "Impossible is Nothing"؟','أديداس']
-],[
-['أي شركة شعارها "Think Different"؟','آبل'],['أي مطعم دجاج شعارو "Finger lickin’ good"؟','KFC'],['أي براند شعارو "Because you’re worth it"؟','لوريال'],
-['أي مشروب شعارو "Open Happiness"؟','كوكا كولا'],['أي شركة شعارها "Life’s Good"؟','LG'],['أي ماكينة حلاقة شعارها "The Best a Man Can Get"؟','جيليت']
-],[
-['أي شركة سيارات شعارها "Das Auto"؟','فولكسفاغن'],['أي حلو شعارو "Melts in your mouth, not in your hand"؟','M&M’s'],['أي مطعم شعارو "Have it your way"؟','برغر كينغ'],
-['أي شركة سيارات شعارها "Let’s go places"؟','تويوتا'],['أي شركة سيارات شعارها "The Ultimate Driving Machine"؟','BMW'],['أي مشروب شعارو "Taste the Feeling"؟','كوكا كولا']
-]]},
+{t:'شعارات',e:'🏷️',q:[
+[['شو هالشعار؟','آبل (Apple)','img/logos/apple.svg'],['شو هالشعار؟','نايكي (Nike)','img/logos/nike.svg'],['شو هالشعار؟','ماكدونالدز','img/logos/mcdonalds.svg'],['شو هالشعار؟','واتساب','img/logos/whatsapp.svg'],['شو هالشعار؟','إنستغرام','img/logos/instagram.svg'],['شو هالشعار؟','يوتيوب','img/logos/youtube.svg'],['شو هالشعار؟','فيسبوك','img/logos/facebook.svg']],
+[['شو هالشعار؟','تويتر (X)','img/logos/twitter.svg'],['شو هالشعار؟','نتفليكس','img/logos/netflix.svg'],['شو هالشعار؟','غوغل كروم','img/logos/chrome.svg'],['شو هالشعار؟','جيميل','img/logos/gmail.svg'],['شو هالشعار؟','تيليغرام','img/logos/telegram.svg'],['شو هالشعار؟','مرسيدس','img/logos/mercedes.svg'],['شو هالشعار؟','فولكسفاغن','img/logos/volkswagen.svg'],['شو هالشعار؟','سبوتيفاي','img/logos/spotify.svg']],
+[['شو هالشعار؟','ميتسوبيشي','img/logos/mitsubishi.svg'],['شو هالشعار؟','رينو','img/logos/renault.svg'],['شو هالشعار؟','فايرفوكس','img/logos/firefox.svg'],['شو هالشعار؟','بلوتوث','img/logos/bluetooth.svg'],['شو هالشعار؟','إكس بوكس','img/logos/xbox.svg'],['شو هالشعار؟','مايكروسوفت','img/logos/microsoft.svg'],['شو هالشعار؟','بلايستيشن','img/logos/playstation.svg'],['شو هالشعار؟','أندرويد','img/logos/android.svg'],['شو هالشعار؟','ماسنجر','img/logos/messenger.svg'],['شو هالشعار؟ (مكبّر 🔍)','إنستغرام','img/logos/instagram.svg#z'],['شو هالشعار؟ (مكبّر 🔍)','واتساب','img/logos/whatsapp.svg#z']]
+]},
 {t:'بدون كلام',e:'🤫',hide:1,q:[[
 ['حيوان: قرد','قرد'],['حيوان: فيل','فيل'],['عم تسبح','عم تسبح'],['مهنة: حلّاق','حلّاق'],['عم تطبخ','عم تطبخ'],['رياضة: ملاكمة','ملاكمة'],['عم تسوق سيارة','عم تسوق سيارة'],['حيوان: بسّينة','بسّينة']
 ],[
@@ -3140,6 +3127,8 @@ const W6=[
 ['بأي مطعم بيشتغل سبونج بوب؟','Krusty Krab (مطعم السيّد سلطع)'],['شو اسم صاحب المطعم عند سبونج بوب؟','السيّد سلطع (Mr. Krabs)'],['شو اسم أستاذ الحبّار جار سبونج بوب؟','شفيق (سكويدوارد)']
 ]]},
 ];
+// صور المكان والشعارات من Wikimedia Commons (ترخيص حرّ). اسم المصوّر والترخيص بيطلعوا تحت الصورة
+const IMGCR={"img/places/giza.webp": "Ricardo Liberato · CC BY-SA 2.0", "img/places/wall.webp": "Jakub Hałun · CC BY-SA 3.0", "img/places/colosseum.webp": "FeaturedPics (Wikimedia Commons) · CC BY-SA 4.0", "img/places/redeemer.webp": "Arne Müseler · CC BY-SA 3.0 de", "img/places/taj.webp": "Yann; edited by Jim Carter · CC BY-SA 4.0", "img/places/petra.webp": "Graham Racher · CC BY-SA 2.0", "img/places/sydney.webp": "Diliff · CC BY-SA 3.0", "img/places/towerbridge.webp": "Diliff · CC BY-SA 3.0", "img/places/machu.webp": "Pedro Szekely · CC BY-SA 2.0", "img/places/goldengate.webp": "Rich Niewiroski Jr. · CC BY 2.5", "img/places/niagara.webp": "Saffron Blaze · CC BY-SA 3.0", "img/places/acropolis.webp": "Steve Swayne · CC BY 2.0", "img/places/fuji.webp": "名古屋太郎 · CC BY-SA 3.0", "img/places/brandenburg.webp": "Thomas Wolf, www.foto-tw.de · CC BY-SA 3.0", "img/places/hagia.webp": "Arild Vågen · CC BY-SA 3.0", "img/places/neuschwanstein.webp": "Thomas Wolf, www.foto-tw.de · CC BY-SA 3.0 de", "img/places/sagrada.webp": "Bernard Gagnon · CC BY-SA 3.0", "img/places/sidon.webp": "Assil.arajy · CC BY-SA 3.0", "img/places/pisa.webp": "Saffron Blaze · CC BY-SA 3.0", "img/places/bigben.webp": "Diliff · CC BY 2.5", "img/logos/twitter.svg": "Twitter · Apache License 2.0", "img/logos/firefox.svg": "Mozilla · MPL 2", "img/logos/android.svg": "Google · CC BY 3.0"};
 // ===== وحش الـ600 =====
 // كل فئة: {t:اسم, e:إيموجي, q:[[أسئلة 200],[أسئلة 400],[أسئلة 600]]} وكل سؤال [السؤال, الجواب]
 const W6LV=[200,400,600];
@@ -3193,7 +3182,9 @@ function w6Pub(){if(!w6On())return null;const c=V.cur,cat=c&&V.cats[c.s]?w6CatBy
   cur:c?{q:c.q,a:c.a,pic:c.pic||'',hide:c.hide?1:0,ph:c.ph,team:c.team,pts:W6LV[c.lv],dbl:c.dbl,two:c.two,cat:cat?cat.e+' '+cat.t:''}:null}}
 // ===== شاشة وحش الـ600 =====
 function w6Teams(el){return V.teams.map((t,k)=>teamCard(k,t,V.sc[k],V.st==='board'&&V.turn===k||V.st==='q'&&V.cur&&V.cur.team===k?'on':'',`data-wa="${k}"`,100))}
-let w6LastTurn=-1;
+let w6LastTurn=-1,w6Pre='';
+function w6Preload(){const key=V.cats.map(c=>c.t).join('|');if(key===w6Pre)return;w6Pre=key;
+ V.cats.forEach(x=>{const c=w6CatBy(x.t);if(c)c.q.flat().forEach(it=>{if(it[2]&&/^img\//.test(it[2])){const im=new Image();im.src=String(it[2]).replace(/#z$/,'')}})})}
 // بدون كلام: الكلمة بتطلع للممثّل بس ٤ ثواني
 function w6Peek(q){document.querySelectorAll('.w6peek').forEach(x=>x.remove());const o=document.createElement('div');o.className='w6peek';
  o.innerHTML=`<small>🤫 للممثّل بس</small><b></b><button>✓ شفتها</button>`;o.querySelector('b').textContent=q;document.body.append(o);
@@ -3209,7 +3200,7 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
   <label class="l">وقت كل سؤال</label><div class="seg" id="w6time">${[30,45,60,90].map(s=>`<button data-s="${s}" class="${V.time===s?'sel':''}">${s} ثانية</button>`).join('')}</div>
   <label class="l">الحكم (اختياري)</label><p class="note" style="margin:0 0 6px">إذا الحكم وصّل تلفونو، بيشوف الجواب عليه وبيعطي النقاط منّو. بلاه، كل شي بيمشي من هون.</p>${judgeBar()}
   <div class="row"><button id="w6go" style="font-family:'Baloo Bhaijaan 2';font-size:22px">نقّوا الفئات ←</button></div>
-  <p class="note" style="text-align:center;margin-top:10px">${W6.length} فئة · ${W6N} سؤال · ما في سؤال بينعاد بنفس الفئة لحتّى يخلصوا</p></div>`;
+  <p class="note" style="text-align:center;margin-top:10px">${W6.length} فئة · ${W6N} سؤال · ما في سؤال بينعاد بنفس الفئة لحتّى يخلصوا · <a href="/img/credits.html" style="color:inherit">📷 مصادر الصور</a></p></div>`;
   V.teams.forEach((t,k)=>{const i=$('#w6n'+k);i.value=t.n;i.oninput=()=>{V.teams[k].n=i.value.trim()||(k?'الفريق الأزرق':'الفريق الأحمر');w6Save()}});
   el.querySelectorAll('#w6time button').forEach(b=>b.onclick=()=>{V.time=+b.dataset.s;w6Save();w6Render()});
   $('#w6go').onclick=()=>w6Do('pickcats');bindJudgeBar();w6LastTurn=-1;
@@ -3227,7 +3218,7 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
   $('#w6new').onclick=()=>w6Do('new');return}
  const tb=w6Teams();
  const helps=k=>`<div class="w6hl" style="--c:${V.teams[k].c}">${[['call','📞','+30 ثانية'],['two','✌️','جوابين'],['dbl','🎯','دبل ×2']].map(([w,e,t])=>`<span class="${V.help[k][w]?'':'used'}" title="${t}">${e}</span>`).join('')}</div>`;
- if(V.st==='board'){
+ if(V.st==='board'){w6Preload();
   el.innerHTML=`<div class="w6g"><div class="fftop">${tb[0]}<div class="ffmid"><span class="ffr">دور</span><b class="w6turn"><i style="background:${V.teams[V.turn].c}"></i>${esc(V.teams[V.turn].n)}</b><span class="ffr">نقّوا سؤال</span></div>${tb[1]}</div>
   <div class="w6board">${V.cats.map((x,s)=>{const c=w6CatBy(x.t);return`<div class="w6cat" style="--c:${V.teams[x.by].c}"><div class="w6h"><span class="e">${c.e}</span><b>${esc(c.t)}</b></div><div class="w6tiles">${[0,1,2].map(lv=>[0,1].map(j=>{const u=V.used[w6Key(s,lv,j)];return`<button class="w6t lv${lv} ${u?'used':''}" data-s="${s}" data-lv="${lv}" data-j="${j}" ${u?`disabled style="--w:${u.w>=0?V.teams[u.w].c:'#ffffff55'}"`:''}>${u?(u.w>=0?'✓':'✗'):W6LV[lv]}</button>`}).join('')).join('')}</div></div>`}).join('')}</div>
   <div class="w6foot">${helps(0)}<div class="row ffctl"><button class="ghost qrb">وصّل التلفونات</button><button class="ghost" id="w6und" ${V.log.length?'':'disabled'}>↩ رجّع آخر سؤال</button><button class="ghost" id="ffsnd">${T.snd?'🔊 صوت':'🔇 بلا صوت'}</button><button class="ghost" id="w6end">خلّص اللعبة</button>${edBtn()}</div>${helps(1)}</div></div>`;
@@ -3245,6 +3236,10 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
  <div class="row ffctl"><button class="ghost" id="w6bk">رجوع عاللوح (بلا نقاط)</button></div></div>`;
  {const qt=el.querySelector('.w6qt');
   if(c.hide&&c.ph!=='shown'){qt.classList.add('w6hid');qt.innerHTML=`<div>🤫 <b>بدون كلام!</b><br><span>واحد من <b style="color:${tm.c}">${esc(tm.n)}</b> بيمثّل بلا حكي، والباقي بيحزروا</span></div><button class="ghost" id="w6peek">👁️ فرجي الممثّل (الباقي يغمّضوا)</button>`;$('#w6peek').onclick=()=>w6Peek(c.q)}
+  else if(c.pic&&/^img\//.test(c.pic)){qt.classList.add('w6haspic','w6photo');const src=c.pic.replace(/#z$/,''),logo=/^img\/logos\//.test(src),zoom=/#z$/.test(c.pic)&&c.ph!=='shown';
+   const fr=document.createElement('div');fr.className='w6frame'+(logo?' logo':'')+(zoom?' zoom':'');const im=new Image();im.src=src;im.alt='';fr.append(im);
+   const tx=document.createElement('div');tx.className='w6pq';tx.textContent=c.q;qt.append(fr,tx);
+   if(IMGCR[src]){const cr=document.createElement('small');cr.className='w6cr';cr.textContent='📷 '+IMGCR[src];qt.append(cr)}}
   else if(c.pic){qt.classList.add('w6haspic');const pw=document.createElement('div');pw.className='w6pic';setPic(pw,[c.pic],1);const tx=document.createElement('div');tx.textContent=c.q;qt.append(pw,tx)}
   else qt.textContent=c.q}
  const an=el.querySelector('.w6ans b');if(an)an.textContent=c.a;
@@ -3265,12 +3260,28 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
   try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}};
  document.addEventListener('visibilitychange',keep);addEventListener('pointerdown',keep,true);addEventListener('keydown',keep,true);keep();
  window.__keep=()=>({lock:!!wl,video:!!v&&!v.paused})})();
+// ===== زرّ الرجوع: "بدّك تطلع؟" قبل ما تسكّر اللعبة =====
+(()=>{let armed=false,ov=null;
+ const arm=()=>{if(armed||ov)return;try{history.pushState({stay:1},'');armed=true}catch(e){}};
+ const shut=()=>{if(ov){ov.remove();ov=null}};
+ const ask=()=>{shut();ov=document.createElement('div');ov.className='exitov';
+  ov.innerHTML=`<div class="exitc"><div class="exi">🚪</div><b>بدّك تطلع من اللعبة؟</b><p>${phoneHash()?'تلفونك رح ينفصل عن اللعبة.':'إذا طلعت، التلفونات بتنفصل.'}</p><div class="row"><button id="exstay">▶️ لا، كمّل</button><button id="exgo" class="ghost">إيه، اطلع</button></div><small id="exhint"></small></div>`;
+  document.body.append(ov);
+  $('#exstay').onclick=()=>{shut();arm()};
+  $('#exgo').onclick=()=>{try{window.close()}catch(e){}setTimeout(()=>{const h=$('#exhint');if(h)h.textContent='اكبس زرّ الرجوع ↩ مرّة كمان لتطلع';try{history.back()}catch(e){}},300)};
+  setTimeout(()=>{const b=$('#exstay');if(b)b.focus({preventScroll:true})},30)};
+ addEventListener('popstate',()=>{armed=false;
+  if($('#qrov').classList.contains('show')){$('#qrx').click();arm();return}
+  if(document.querySelector('.w6peek')){document.querySelector('.w6peek').remove();arm();return}
+  ask()});
+ addEventListener('pointerdown',arm,true);addEventListener('keydown',arm,true);
+})();
 // ===== ريموت التلفزيون: الأسهم بتحرّك إطار ذهبي، وOK بتكبس =====
 (()=>{if(phoneHash())return;
  const DIRS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
  const SEL='button,input,select,textarea,a[href]';
  const body=document.body;let on=false,lastKey='';
- const layer=()=>document.querySelector('.w6peek')||($('#qrov').classList.contains('show')?$('#qrcard'):$('#sheet').classList.contains('show')?$('#card'):$('#app'));
+ const layer=()=>document.querySelector('.exitov,.w6peek')||($('#qrov').classList.contains('show')?$('#qrcard'):$('#sheet').classList.contains('show')?$('#card'):$('#app'));
  const vis=e=>{if(!e||e.disabled||e.closest('.hidden,[hidden]'))return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;
   const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05};
  const cands=()=>[...layer().querySelectorAll(SEL)].filter(vis);
@@ -3305,7 +3316,7 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
    if(!ok()){go(def());return}const n=best(ae,d);if(n)go(n);return}
   if((e.key==='Enter'||e.keyCode===23)&&ok()&&lk.has(ae)){e.preventDefault();e.stopPropagation();type(ae);return}
   if(e.keyCode===23&&ok()){e.preventDefault();ae.click();return}
-  if((e.key==='Escape'||e.key==='GoBack'||e.key==='BrowserBack')&&$('#qrov').classList.contains('show')){e.preventDefault();$('#qrx').click()}},true);
+  if(e.key==='Escape'&&$('#qrov').classList.contains('show')){e.preventDefault();$('#qrx').click()}},true);
  addEventListener('focusin',e=>{const t=e.target;if(on&&t!==body){lastKey=keyOfEl(t);if(TXT(t)&&!t.readOnly&&!typing.has(t)){lock(t);t.blur();t.focus({preventScroll:true})}}});
  addEventListener('focusout',e=>{const t=e.target;setTimeout(()=>{if(document.activeElement!==t){unlk(t);typing.delete(t)}},0)});
  addEventListener('pointerdown',e=>{if(on&&e.pointerType!==''){on=false;body.classList.remove('tvnav');const a=document.activeElement;if(a)unlk(a)}},true);
