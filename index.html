@@ -476,26 +476,133 @@ body.tvnav .tabs button:focus,body.tvnav .w6t:focus{transform:scale(1.08)}
 .hzsc{position:relative;height:min(74vh,760px,calc(100vh - 235px));border-radius:26px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 80px #000a}
 .hzdeco{position:absolute;top:24%;left:0;right:0;display:flex;justify-content:space-around;font-size:clamp(40px,7vh,90px);opacity:.55}
 .hztop{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:clamp(15px,2vh,26px);opacity:.85}
-.hzchar{position:absolute;top:5%;left:50%;margin-left:calc(min(14vh,130px)/-2);font-size:min(14vh,130px);line-height:1;transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:3}
-.hzchar.away{transform:scaleX(-1) rotate(-8deg);filter:brightness(.8)}.hzchar i{position:absolute;top:-10%;right:-30%;font-size:.4em;font-style:normal;animation:hzz 1.6s infinite}
-@keyframes hzz{50%{transform:translate(6px,-8px);opacity:.5}}
-.hzbeam{position:absolute;top:12%;left:50%;width:120vw;height:120vh;margin-left:-60vw;background:conic-gradient(from 165deg at 50% 0%,transparent 0deg,#fff6 8deg,#fff3 22deg,transparent 30deg);opacity:0;transform-origin:50% 0;pointer-events:none}
-.hzsc.freeze .hzbeam{opacity:1;animation:hzbeam 1.6s ease-in-out infinite alternate}@keyframes hzbeam{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}
-.hzsc.freeze{box-shadow:inset 0 0 0 6px #ff5a5f,inset 0 0 120px #ff000055}
-.hzmsg{position:absolute;top:calc(5% + min(15vh,140px));left:0;right:0;text-align:center;font-family:"Baloo Bhaijaan 2";font-size:clamp(22px,3.4vh,44px);text-shadow:0 3px 12px #000}
-.hzbig{position:absolute;top:38%;left:0;right:0;text-align:center;font-family:"Baloo Bhaijaan 2";font-size:clamp(50px,11vh,140px);color:#ff5a5f;text-shadow:0 4px 30px #000;animation:pop .4s;z-index:2}
-.hzppl{position:absolute;bottom:4%;left:2%;right:2%;display:flex;justify-content:center;gap:2.4vw;flex-wrap:wrap}
-.hzp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;--e:0;transition:transform .18s,filter .4s,opacity .4s}
-.hzp b{font-size:clamp(15px,2vh,26px);text-shadow:0 2px 6px #000}
-.hzsc.dance .hzp{animation:hzbop calc(.9s - var(--e)*.55s) ease-in-out infinite;transform-origin:50% 100%}
-@keyframes hzbop{0%,100%{transform:translateY(0) rotate(calc(var(--e)*-14deg))}50%{transform:translateY(calc(var(--e)*-46px - 4px)) rotate(calc(var(--e)*14deg))}}
-.hzp.lazy::after{content:"ارقص! 😴";position:absolute;top:-26px;background:#fff;color:#082530;border-radius:12px;padding:1px 8px;font-size:clamp(12px,1.5vh,18px);white-space:nowrap}
-.hzp.out{filter:grayscale(1);opacity:.45;animation:none!important;transform:translateY(10px) rotate(-8deg)}
 .hzgot{position:absolute;bottom:105%;display:flex;flex-direction:column;align-items:center;background:#ff5a5f;color:#fff;border-radius:16px;padding:4px 12px;white-space:nowrap;animation:pop .4s;z-index:4}
 .hzgot b{font-size:clamp(16px,2.2vh,28px)}.hzgot small{font-size:clamp(12px,1.4vh,18px)}
 .hzwin{position:absolute;top:21%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;animation:pop .6s}
 .hzwin b{font-family:"Baloo Bhaijaan 2";font-size:clamp(36px,6vh,80px);text-shadow:0 4px 20px #000}.hzwin small{font-size:clamp(16px,2vh,26px)}
 .hzsc.win .hzppl{opacity:.15}.hzwin .av.huge{width:min(34vh,30vw);height:min(34vh,30vw);font-size:min(18vh,16vw)}.hzwin{background:radial-gradient(closest-side,#0008,transparent);padding:2vh 0}
+.hzsc{container-type:size;--t:calc(120s / var(--bpm,116))}
+.hzsc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:radial-gradient(ellipse at 50% 100%,#ffffff38,transparent 70%);opacity:0;pointer-events:none}
+.hzsc.dance::before{animation:hzpulse calc(60s / var(--bpm,116)) ease-out infinite}
+@keyframes hzpulse{0%{opacity:1}100%{opacity:.12}}
+.hzsc::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .25s;pointer-events:none;z-index:1}
+.hzsc.freeze::after{opacity:.38}.hzsc.breath::after{opacity:.2}
+.hzsc.siren::after{animation:hzsiren .28s linear 6 alternate}@keyframes hzsiren{from{background:#ff1f3d;opacity:.35}to{background:#1f5bff;opacity:.35}}
+.hzlights{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:screen;overflow:hidden}
+.hzsc.dance .hzlights{opacity:.6}
+.hzlights i{position:absolute;top:-6%;left:50%;width:160cqh;height:160cqh;margin-left:-80cqh;background:conic-gradient(from 0deg at 50% 0%,transparent 168deg,var(--lc) 176deg,var(--lc) 184deg,transparent 192deg);transform-origin:50% 0;animation:hzsweep 3.2s ease-in-out infinite alternate}
+.hzlights i:nth-child(1){--lc:#ff4fa388;left:16%}.hzlights i:nth-child(2){--lc:#4fc3ff88;animation-duration:2.5s;animation-direction:alternate-reverse}.hzlights i:nth-child(3){--lc:#ffe14f88;left:84%;animation-duration:3.7s}
+@keyframes hzsweep{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+.hznotes{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}.hzsc.dance .hznotes{opacity:1}
+.hznotes i{position:absolute;bottom:42%;font-style:normal;font-size:5cqh;opacity:0;animation:hznote 3.2s linear infinite}
+.hznotes i:nth-child(1){left:6%}.hznotes i:nth-child(2){left:22%;animation-delay:.6s}.hznotes i:nth-child(3){left:40%;animation-delay:1.9s}.hznotes i:nth-child(4){left:60%;animation-delay:1.1s}.hznotes i:nth-child(5){left:77%;animation-delay:2.5s}.hznotes i:nth-child(6){left:93%;animation-delay:1.5s}
+@keyframes hznote{0%{transform:translateY(0) rotate(-12deg);opacity:0}15%{opacity:.85}100%{transform:translateY(-38cqh) rotate(18deg);opacity:0}}
+.hzdeco{z-index:0}.hzsc.freeze .hzdeco{opacity:.3}
+.hzmsg{position:absolute;top:8.5%;left:12%;right:12%;text-align:center;font-family:"Baloo Bhaijaan 2";font-size:clamp(20px,4.4cqh,44px);text-shadow:0 3px 12px #000;z-index:5}
+.hzbig{position:absolute;top:30%;left:0;right:0;text-align:center;font-family:"Baloo Bhaijaan 2";font-size:clamp(48px,15cqh,140px);color:#ff5a5f;text-shadow:0 4px 30px #000;z-index:5;opacity:0;pointer-events:none}
+.hzsc.freeze .hzbig.go{animation:hzbigA 1.9s forwards}
+@keyframes hzbigA{0%{transform:scale(.3);opacity:0}12%{transform:scale(1.18);opacity:1}22%{transform:scale(1)}72%{opacity:1}100%{transform:scale(1.08);opacity:0}}
+/* ---- الشخصية اللي بتلقط ---- */
+.hzk{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:var(--kw);transform:translateX(-50%);transition:left var(--mt,1s) linear,top .45s ease,opacity .6s;z-index:3;pointer-events:none}
+.k-guard .hzk{--kw:17cqh}.k-lion .hzk{--kw:36cqh}.k-ufo .hzk{--kw:33cqh}.k-ghost .hzk{--kw:19cqh}.hzwin:empty{display:none}
+.hzkf{position:relative;transition:transform .22s}.hzk.flip .hzkf{transform:scaleX(-1)}
+.hzk svg{position:relative;display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1.2cqh 1.4cqh #0009);transform-origin:50% 100%}
+.hzk .ez,.hzk .roar{display:none}.hzk.sleep .ez{display:inline}.hzk.sleep .eo{display:none}
+.hzk.sleep svg{animation:kbreath 2.4s ease-in-out infinite}@keyframes kbreath{50%{transform:scale(1.03,.95)}}
+.hzk .zz,.hzk .ex,.hzk .dz{position:absolute;font-style:normal;opacity:0;pointer-events:none}
+.hzk .zz{top:-8%;right:-12%;font-size:5cqh}.hzk.sleep .zz{opacity:1;animation:hzz 1.8s infinite}
+@keyframes hzz{50%{transform:translate(8px,-10px);opacity:.45}}
+.hzk .ex{top:-30%;left:50%;font-size:8cqh;margin-left:-3cqh}.hzk.wake .ex{animation:kex .8s}
+@keyframes kex{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.35)}75%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.hzk.wake svg{animation:kjump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes kjump{40%{transform:translateY(-14%) scale(1.06)}}
+.hzk .dz{top:-14%;left:50%;font-size:6cqh;margin-left:-3cqh}.hzk.dizzy .dz{opacity:1;animation:hzspin 1.1s linear infinite}
+.hzk.dizzy svg{animation:kdizzy 1.2s ease-in-out infinite}@keyframes kdizzy{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes hzspin{to{transform:rotate(360deg)}}
+.hzk .rw{position:absolute;left:50%;top:55%;width:12cqh;height:12cqh;margin:-6cqh;border-radius:50%;border:.7cqh solid #fff;opacity:0}
+.hzk.grab .rw{animation:krw .75s ease-out 2}@keyframes krw{0%{transform:scale(.3);opacity:1}100%{transform:scale(3.6);opacity:0}}
+.hzk.walk svg{animation:kbob .21s ease-in-out infinite alternate}@keyframes kbob{to{transform:translateY(-3.5%)}}
+@keyframes kswing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.hzk .bm{position:absolute;opacity:0;transition:opacity .3s;pointer-events:none;transform-origin:50% 0}
+.hzsc.freeze .hzk:not(.sleep) .bm{opacity:1}
+/* الحارس */
+.kg .lb{transform-origin:55px 118px}.kg .lf{transform-origin:65px 118px}.kg .ab{transform-origin:52px 76px}.kg .af{transform-origin:64px 76px;transition:transform .3s}
+.hzk:not(.sleep) .kg .af{transform:rotate(-38deg)}
+.hzk.walk .kg .lf,.hzk.walk .kg .ab{animation:kswing .42s ease-in-out infinite alternate}.hzk.walk .kg .lb{animation:kswing .42s ease-in-out infinite alternate-reverse}
+.hzk.chase .kg .lf,.hzk.chase .kg .lb,.hzk.chase .kg .ab{animation-duration:.18s}
+.hzk.grab .kg .af{transform:rotate(-150deg)}
+.k-guard .bm{left:68%;top:56%;width:34cqh;margin-left:-17cqh;height:42cqh;background:linear-gradient(#fff7b8bb,#fff7b800);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:kbm 1.5s ease-in-out infinite alternate}
+@keyframes kbm{from{transform:rotate(-26deg)}to{transform:rotate(30deg)}}
+/* الأسد */
+.kl .l1{transform-origin:48px 88px}.kl .l2{transform-origin:128px 88px}.kl .l3{transform-origin:64px 92px}.kl .l4{transform-origin:142px 92px}
+.kl .tl{transform-origin:32px 74px;animation:ktail 1.6s ease-in-out infinite alternate}@keyframes ktail{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+.hzk.walk .kl .l1,.hzk.walk .kl .l4{animation:kswing .4s ease-in-out infinite alternate}.hzk.walk .kl .l2,.hzk.walk .kl .l3{animation:kswing .4s ease-in-out infinite alternate-reverse}
+.hzk.chase .kl .l1,.hzk.chase .kl .l2,.hzk.chase .kl .l3,.hzk.chase .kl .l4{animation-duration:.16s}
+.hzk.sleep .kl{transform:translateY(8%)}
+.k-lion .hzk.grab .roar{display:inline}.k-lion .hzk.grab .mo{display:none}
+.k-lion .hzk.grab svg{animation:kpounce .65s cubic-bezier(.3,1.3,.5,1)}@keyframes kpounce{0%{transform:none}40%{transform:translateY(-34%) rotate(-12deg)}100%{transform:translateY(12%) scale(1.08)}}
+.k-lion .bm{display:none}
+/* الصحن الطاير */
+.k-ufo .hzk:not(.dizzy) svg{animation:kufo 1.8s ease-in-out infinite alternate}@keyframes kufo{from{transform:translateY(-4%) rotate(-3deg)}to{transform:translateY(4%) rotate(3deg)}}
+.ku .lt{animation:klt .9s infinite}@keyframes klt{50%{fill:#fff;opacity:.5}}
+.k-ufo .bm{left:50%;top:68%;width:26cqh;margin-left:-13cqh;height:52cqh;background:linear-gradient(#8dffa6aa,#8dffa610);clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);z-index:-1}
+.k-ufo .hzk.grab .bm{background:linear-gradient(#d4ffdcee,#8dffa680)}
+.k-ufo .hzk.dizzy{top:-45%!important;transition:top 2.4s ease-in,left 2.4s ease-in}
+/* الشبح */
+.k-ghost .hzk svg{filter:drop-shadow(0 0 2.4cqh #c9b8ffcc)}
+.k-ghost .hzk:not(.sleep):not(.grab) svg{animation:kfloat 1.6s ease-in-out infinite alternate}@keyframes kfloat{from{transform:translateY(-4%) rotate(-4deg)}to{transform:translateY(4%) rotate(4deg)}}
+.k-ghost .hzk.sleep{opacity:.22}.k-ghost .bm{display:none}
+.k-ghost .hzk.grab svg{animation:kboo .55s cubic-bezier(.3,1.6,.5,1)}@keyframes kboo{50%{transform:scale(1.45)}}
+.k-ghost .hzk.grab .mo{transform:scale(1.7);transform-origin:60px 86px}
+.k-ghost .hzk.dizzy{opacity:.25}
+/* ---- اللعيبة (راس + جسم) ---- */
+.hzppl{position:absolute;bottom:3%;left:2%;right:2%;display:flex;justify-content:center;align-items:flex-end;gap:3cqh;z-index:2}
+.hzp{position:relative;display:flex;flex-direction:column;align-items:center;--e:0}
+.hzsh{will-change:transform}
+.hzfig{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:filter .6s,opacity .6s}
+.hzp .av{width:12cqh;height:12cqh;font-size:6.6cqh;border-width:.5cqh;position:relative;z-index:1;box-shadow:0 0 2cqh var(--c)}
+.hzbd{width:13cqh;height:auto;margin-top:-1.8cqh;overflow:visible}
+.hzbd .tor{fill:var(--c)}.hzbd .am path{stroke:var(--c);stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round}.hzbd .am circle{fill:#f2c592}
+.hzbd .lg path{stroke:#263452;stroke-width:10;stroke-linecap:round}.hzbd .lg ellipse{fill:#111}
+.hzbd .am.l{transform-origin:33px 22px}.hzbd .am.r{transform-origin:67px 22px}.hzbd .lg.l{transform-origin:42px 80px}.hzbd .lg.r{transform-origin:58px 80px}
+.hzsc.dance .hzfig,.hzsc.freeze .hzfig{animation:hzjump var(--t) ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+.hzsc.dance .am.l,.hzsc.freeze .am.l{animation:hzarmL var(--t) ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+.hzsc.dance .am.r,.hzsc.freeze .am.r{animation:hzarmR var(--t) ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+.hzsc.dance .lg.l,.hzsc.freeze .lg.l{animation:hzlegL var(--t) ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+.hzsc.dance .lg.r,.hzsc.freeze .lg.r{animation:hzlegR var(--t) ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+.hzsc.freeze .hzfig,.hzsc.freeze .am,.hzsc.freeze .lg{animation-play-state:paused}
+@keyframes hzjump{0%,100%{transform:translateY(0) rotate(calc(var(--e)*-9deg))}50%{transform:translateY(calc(var(--e)*-7cqh - .6cqh)) rotate(calc(var(--e)*9deg))}}
+@keyframes hzarmL{0%,100%{transform:rotate(calc(-14deg - var(--e)*10deg))}50%{transform:rotate(calc(14deg + var(--e)*125deg))}}
+@keyframes hzarmR{0%,100%{transform:rotate(calc(-14deg - var(--e)*125deg))}50%{transform:rotate(calc(14deg + var(--e)*10deg))}}
+@keyframes hzlegL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(calc(var(--e)*30deg))}}
+@keyframes hzlegR{0%,100%{transform:rotate(calc(var(--e)*-30deg))}50%{transform:rotate(0deg)}}
+.hzp>b{font-size:clamp(13px,2.7cqh,26px);text-shadow:0 2px 6px #000;margin-top:.3cqh;white-space:nowrap}
+.hzped{width:15cqh;height:0;background:linear-gradient(#a7adb3,#5d6268);border-radius:.6cqh .6cqh 0 0;transition:height .4s;margin-top:-.4cqh;box-shadow:0 .4cqh 1cqh #0008}
+.hzp.stone .hzped{height:2.4cqh}
+.hzp.stone .hzfig{filter:grayscale(1) sepia(.22) brightness(1.15) contrast(.95)}
+.hzp.wob::before{content:"💦";position:absolute;top:-3cqh;right:-1cqh;font-size:4.5cqh;z-index:4;animation:pop .3s}
+.hzp.lazy::after{content:"ارقص! 😴";position:absolute;top:-4cqh;background:#fff;color:#082530;border-radius:12px;padding:1px 8px;font-size:clamp(12px,2.2cqh,20px);white-space:nowrap;z-index:4}
+/* انمسك */
+.hzp.out>b{opacity:.5}.hzp.out .hzfig,.hzp.out .am,.hzp.out .lg{animation:none!important}.hzp.out .hzsh{transform:none!important}
+.hzp .hzmark{position:absolute;top:-4cqh;left:50%;margin-left:-2.5cqh;font-style:normal;font-size:5cqh;z-index:4}
+.hzcage{position:absolute;left:-1.2cqh;right:-1.2cqh;top:-2cqh;bottom:3cqh;border:.6cqh solid #9aa3ad;border-radius:1.2cqh;background:repeating-linear-gradient(90deg,#d0d7df 0 .8cqh,transparent .8cqh 3.2cqh);z-index:3;box-shadow:0 0 2cqh #000a}
+.hzcage i{position:absolute;bottom:-2.6cqh;left:50%;margin-left:-2cqh;font-size:4cqh;font-style:normal}
+.hzp.o-guard.anim .hzcage{animation:hzcage .55s cubic-bezier(.5,0,.6,1.5)}@keyframes hzcage{from{transform:translateY(-75cqh)}}
+.hzp.o-guard .hzfig{filter:grayscale(.6) brightness(.8)}
+.hzp.o-lion .hzfig{transform:scale(1.3,.3);filter:grayscale(.5)}
+.hzp.o-lion.anim .hzfig{animation:hzknock .6s cubic-bezier(.3,1.5,.5,1)!important}@keyframes hzknock{0%{transform:none}30%{transform:scale(.85,1.2)}55%{transform:scale(1.45,.22)}}
+.hzp.o-lion .hzmark{top:16cqh;animation:hzspin 1.2s linear infinite}
+.hzp.o-ufo .hzfig{opacity:0;transform:translateY(-42cqh) scale(.15) rotate(540deg)}
+.hzp.o-ufo.anim .hzfig{animation:hzabd 1.4s ease-in!important}@keyframes hzabd{0%{opacity:1;transform:none;filter:drop-shadow(0 0 3cqh #8dffa6)}30%{opacity:1;transform:translateY(-5cqh) rotate(30deg);filter:drop-shadow(0 0 3cqh #8dffa6)}}
+.hzp.o-ufo .hzmark{top:10cqh;opacity:.75}
+.hzp.o-ghost .hzfig{filter:grayscale(1) brightness(1.9);opacity:.45;animation:hzgh 2.4s ease-in-out infinite!important}@keyframes hzgh{50%{transform:translateY(-2.4cqh)}}
+.hzp.o-ghost.anim .hzsh{animation:hzflash .7s}@keyframes hzflash{30%{transform:scale(1.25);filter:brightness(3)}}
+.hzgot{bottom:auto;top:-11cqh}
+.hzcrown{font-size:9cqh;line-height:1;animation:hzcr 1s ease-in-out infinite alternate}@keyframes hzcr{to{transform:translateY(-1.2cqh) rotate(8deg)}}
+/* التلفون: الراقص بيرقص قد ما بتهزّ */
+.pgdn{display:inline-block;font-size:110px;line-height:1;animation:pgdn .45s ease-in-out infinite alternate}
+@keyframes pgdn{from{transform:rotate(calc(-6deg - var(--e,0)*26deg)) translateY(0) scale(calc(1 + var(--e,0)*.12))}to{transform:rotate(calc(6deg + var(--e,0)*26deg)) translateY(calc(var(--e,0)*-34px))}}
+.pgfull .pgw{display:none;font-family:"Baloo Bhaijaan 2";font-size:24px;background:#fff;color:#d62828;border-radius:14px;padding:2px 12px}
+.pgfull.frz.warn{animation:pgwarn .12s infinite alternate}.pgfull.frz.warn .pgw{display:block}@keyframes pgwarn{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
 .hzface{font-size:clamp(90px,20vh,240px);line-height:1.1;animation:pop .5s}.hzface.sm{font-size:clamp(40px,7vh,90px)}.hzface.ph{font-size:110px}
 .hzpr{font-size:clamp(28px,5vh,64px);margin:.2em 0}
 .hzclock{display:inline-flex;flex-direction:column;align-items:center;background:#00000033;border-radius:20px;padding:4px 26px}.hzclock b{font-family:"Baloo Bhaijaan 2";font-size:clamp(34px,6vh,76px);line-height:1}
@@ -513,8 +620,8 @@ body.tvnav .tabs button:focus,body.tvnav .w6t:focus{transform:scale(1.08)}
 .pgmeter{height:16px;background:#ffffff22;border-radius:10px;overflow:hidden;margin:10px 0}.pgmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34e0b0,#ffcf3f,#ff5a5f);transition:width .2s}
 .pgfull{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:62vh;border-radius:26px;margin-top:10px;padding:20px;text-align:center}
 .pgfull b{font-family:"Baloo Bhaijaan 2";font-size:54px;line-height:1.2}.pgfull small{font-size:20px;opacity:.85}.pgfull .pgmeter{width:80%}
-.pgfull.dance{background:linear-gradient(135deg,#ff6fa5,#ffcf3f,#55c2ff);background-size:300% 300%;animation:pgdance 1.2s linear infinite;color:#082530}
-@keyframes pgdance{0%{background-position:0 50%}100%{background-position:300% 50%}}
+.pgfull.dance{background:linear-gradient(135deg,#ff6fa5,#ffcf3f,#55c2ff);background-size:300% 300%;animation:pgdance 1.4s ease-in-out infinite alternate;color:#082530}
+@keyframes pgdance{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 .pgfull.frz{background:#d62828;color:#fff;animation:pop .3s}.pgfull.outp{background:#ffffff14;filter:grayscale(.6)}.pgfull.brth{background:#ffffff14}
 .pgfull.win{background:linear-gradient(135deg,#ffcf3f,#ff9147);color:#082530}
 #jv:has(.pgfull.dance,.pgfull.frz,.pgfull.brth)>.row{display:none}#jv:has(.pgfull.dance,.pgfull.frz,.pgfull.brth) .pgfull{min-height:80vh}
@@ -2176,17 +2283,17 @@ function hbRender(){const el=$('#hbv');if(!el||!hbOn())return;
 
 // ===== 📳 هزة =====
 const HZT={
- museum:{n:'المتحف',e:'🏛️',ch:'👮',deco:['🖼️','🗿','🏺','🖼️','🗿'],bg:'radial-gradient(circle at 50% 0%,#6b4f8a,#22172f 70%)',sleep:'الحارس عم يتفرّج عاللوحات… ارقصوا! 💃',wake:'الحارس برم! 🔦 ولا حركة!',got:'مسكتك! 🚨',sc:[57,60,62,64,65,67,69,72],bpm:116,ins:'triangle'},
- jungle:{n:'الغابة',e:'🌴',ch:'🦁',deco:['🌴','🌿','🌳','🦜','🌴'],bg:'radial-gradient(circle at 50% 0%,#3f8f4a,#123b1e 70%)',sleep:'الأسد نايم 💤 ارقصوا ونطّوا!',wake:'الأسد فاق! 🦁 ثبتوا!',got:'هااام! 🦁',sc:[60,62,64,67,69,72,74,76],bpm:122,ins:'sine'},
- space:{n:'الفضاء',e:'🚀',ch:'👽',deco:['🪐','⭐','🌙','🚀','✨'],bg:'radial-gradient(circle at 50% 0%,#3a3f9a,#0b0d2a 70%)',sleep:'الفضائي مش منتبه… ارقصوا! 🕺',wake:'الرادار شغّال! 👽 ثبتوا!',got:'خطفتك! 🛸',sc:[62,65,67,69,72,74,77,79],bpm:128,ins:'square'},
- ghost:{n:'البيت المسكون',e:'🏚️',ch:'👻',deco:['🕯️','🦇','🕸️','🎃','🕯️'],bg:'radial-gradient(circle at 50% 0%,#5a4a3a,#160f0b 70%)',sleep:'الشبح مختبي… ارقصوا! 💃',wake:'الشبح طلع! 👻 ولا نَفَس!',got:'بووو! 👻',sc:[57,59,60,63,64,66,68,69],bpm:106,ins:'sawtooth'}};
+ museum:{n:'المتحف',e:'🏛️',k:'guard',ky:[13,15,30],ch:'👮',deco:['🖼️','🗿','🏺','🖼️','🗿'],bg:'radial-gradient(circle at 50% 0%,#6b4f8a,#22172f 70%)',sleep:'الحارس غفي عالكرسي 😴 ارقصوا!',wake:'الحارس برم! 🔦 ولا حركة!',got:'مسكتك! 🚨',sc:[57,60,62,64,65,67,69,72],bpm:116,ins:'triangle'},
+ jungle:{n:'الغابة',e:'🌴',k:'lion',ky:[20,21,36],ch:'🦁',deco:['🌴','🌿','🌳','🦜','🌴'],bg:'radial-gradient(circle at 50% 0%,#3f8f4a,#123b1e 70%)',sleep:'الأسد نايم 💤 ارقصوا ونطّوا!',wake:'الأسد فاق! 🦁 ثبتوا!',got:'هااام! 🦁',sc:[60,62,64,67,69,72,74,76],bpm:122,ins:'sine'},
+ space:{n:'الفضاء',e:'🚀',k:'ufo',ky:[3,14,12],ch:'👽',deco:['🪐','⭐','🌙','🚀','✨'],bg:'radial-gradient(circle at 50% 0%,#3a3f9a,#0b0d2a 70%)',sleep:'الفضائي غفي بالصحن الطاير 😴 ارقصوا!',wake:'الرادار شغّال! 🛸 ثبتوا!',got:'خطفتك! 🛸',sc:[62,65,67,69,72,74,77,79],bpm:128,ins:'square'},
+ ghost:{n:'البيت المسكون',e:'🏚️',k:'ghost',ky:[12,14,30],ch:'👻',deco:['🕯️','🦇','🕸️','🎃','🕯️'],bg:'radial-gradient(circle at 50% 0%,#5a4a3a,#160f0b 70%)',sleep:'الشبح مختبي… ارقصوا! 💃',wake:'الشبح طلع! 👻 ولا نَفَس!',got:'بووو! 👻',sc:[57,59,60,63,64,66,68,69],bpm:106,ins:'sawtooth'}};
 const HZFACES=['😱','😜','🤪','😡','😭','🥴','😲','🤨','😏','🥺','🤢','😴','🤓','😎','🥶','🤯','😬','🙄','😤','😘','🤔','😇','🤠','🥳','😝','😳','🤩','😮','🤭','😵'];
 const HZHUNT=['شي لونو أحمر 🔴','شي لونو أخضر 🟢','شي لونو أصفر 🟡','شي لونو أزرق 🔵','شي مدوّر ⚪','شي شكلو نجمة ⭐','شي شكلو قلب ❤️','شي مربّع 🟥','شي أطول منك 📏','شي أصغر من إصبعك 🤏','شي ريحتو طيبة 🌸','أغرب شي بالمطبخ 🍳','شي بيلمع ✨','شي عليه رقم ٧','شي بيذكّرك بالصيف ☀️','شي ناعم كتير ☁️','أعتق شي بالبيت 🕰️','شي فيه حرف إنكليزي 🔤','شي بتحطّو عراسك 🧢','شي بيعمل صوت 🔔','شي بيتاكل وبيضحّك 😂','شي بيشبه وجّ 🙂','شي مخطّط 🦓','شي فيه أكتر من ٣ ألوان 🌈','شي بتلبسو برجلك 👟','شي شفّاف 🫙','شي أسود ⚫','شي أبيض ⚪','أهضم شي بالبيت 🤣','شي بيمشي عالكهربا 🔌','شي إلو ريحة قوية 🧄','شي بيطير أو بيشبه شي بيطير ✈️','شي بيذكّرك بتيتا 👵','شي فيه وردة 🌹','شي مصنوع من خشب 🪵','شي بيتعلّق عالحيط 🖼️','أكبر شي بتقدر تشيلو 💪','شي إلو دواليب 🛞','شي بيشبه حيوان 🐾','شي بيبرق متل الدهب 🥇'];
 let HZ=Object.assign({theme:'rnd',sens:1,rounds:3,dur:75},store.get('ttHZ')||{},{st:'menu'});
 const hzSave=()=>store.set('ttHZ',{theme:HZ.theme,sens:HZ.sens,rounds:HZ.rounds,dur:HZ.dur});
 let hzTs=[],hzI=null;
 const hzLater=(f,ms)=>{hzTs.push(setTimeout(f,ms))};
-function hzClear(){hzTs.forEach(clearTimeout);hzTs=[];clearInterval(hzI);hzI=null;musStop()}
+function hzClear(){hzTs.forEach(clearTimeout);hzTs=[];if(typeof K!=='undefined'){clearTimeout(K.pt);K.q=[];K.busy=0;K.cur=-1}clearInterval(hzI);hzI=null;musStop()}
 function hzMenu(){hzClear();HZ.st='menu';HZ.g='';PG={tab:'hz',id:0,pub:()=>({g:'menu'}),on:null};pushHost();hzRender()}
 function hzRender(){const el=$('#hzv');if(!el||!hzOn())return;
  if(!PG||PG.tab!=='hz'){PG={tab:'hz',id:0,pub:()=>({g:'menu'}),on:null};HZ.st='menu'}
@@ -2226,7 +2333,7 @@ const FRZ_THR=[3,1.8,1.1];
 function hzFrz(){hzClear();const id=Date.now();
  Object.assign(HZ,{st:'arm',g:'frz',id,rdy:{},alive:[],outs:[],cy:0,lv:{},peak:{},th:null,win:-1,fT:0,thK:'',caughtNow:[]});
  PG={tab:'hz',id,pub:frzPub,on:frzMsg};pushHost();hzRender()}
-function frzPub(){return{g:'frz',id:HZ.id,st:HZ.st,cy:HZ.cy,alive:HZ.alive,outs:HZ.outs,rdy:Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===1).map(Number),no:Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===0).map(Number),win:HZ.win,th:HZ.th?HZ.thK:''}}
+function frzPub(){return{g:'frz',id:HZ.id,st:HZ.st,cy:HZ.cy,alive:HZ.alive,outs:HZ.outs,rdy:Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===1).map(Number),no:Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===0).map(Number),win:HZ.win,th:HZ.th?HZ.thK:'',thr:+frzThr().toFixed(2)}}
 function frzThr(){return FRZ_THR[HZ.sens]*Math.pow(.88,Math.max(0,HZ.cy-3))}
 function frzMsg(i,d){
  if(d.c==='rdy'&&HZ.st==='arm'){HZ.rdy[i]=d.ok?1:0;pushHost();hzRender();return}
@@ -2234,25 +2341,126 @@ function frzMsg(i,d){
   if(HZ.st==='freeze'&&+d.cy===HZ.cy&&HZ.alive.includes(i)&&+d.f>=700&&performance.now()-HZ.fT>500&&v>frzThr()&&HZ.alive.length>1)frzCatch(i,v)}}
 function frzGo(){const ok=Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===1).map(Number);if(ok.length<2){alert('لازم لاعبين اتنين عالأقل يكونوا كابسين "فعّل الحركة"');return}
  const ks=Object.keys(HZT);HZ.thK=HZ.theme!=='rnd'&&HZT[HZ.theme]?HZ.theme:ks[rnd(0,ks.length-1)];HZ.th=HZT[HZ.thK];
- HZ.alive=ok;HZ.outs=[];HZ.cy=0;HZ.win=-1;frzCycle()}
-function frzCycle(){HZ.cy++;HZ.st='dance';HZ.caughtNow=[];pushHost();hzRender();musStart(HZ.th);
+ HZ.alive=ok;HZ.outs=[];HZ.cy=0;HZ.win=-1;HZ.gk=Date.now();for(const k in hzE)delete hzE[k];frzCycle()}
+// ----- رسومات حريقة صنم (SVG، كلها مرسومة هون) -----
+const HZBODY=`<svg class="hzbd" viewBox="0 0 100 130" aria-hidden="true"><g class="lg l"><path d="M42 80L38 115"/><ellipse cx="34" cy="120" rx="10" ry="5.5"/></g><g class="lg r"><path d="M58 80L62 115"/><ellipse cx="66" cy="120" rx="10" ry="5.5"/></g><path class="tor" d="M30 14Q50 4 70 14L67 84Q50 92 33 84Z"/><g class="am l"><path d="M33 22L18 46L10 34"/><circle cx="10" cy="32" r="5.5"/></g><g class="am r"><path d="M67 22L82 46L90 34"/><circle cx="90" cy="32" r="5.5"/></g></svg>`;
+const HZK={
+ guard:`<svg viewBox="0 0 120 190" class="kg" aria-hidden="true">
+<g class="lb"><rect x="49" y="116" width="13" height="54" rx="6" fill="#1b2747"/><ellipse cx="58" cy="172" rx="12" ry="6" fill="#0d0d0d"/></g>
+<g class="ab"><rect x="46" y="72" width="12" height="44" rx="6" fill="#1f3166"/><circle cx="52" cy="117" r="6" fill="#e9b783"/></g>
+<g class="lf"><rect x="59" y="116" width="13" height="54" rx="6" fill="#22325c"/><ellipse cx="69" cy="172" rx="12" ry="6" fill="#0d0d0d"/></g>
+<path d="M38 72Q60 58 82 72L84 122Q60 130 36 122Z" fill="#2b4384"/>
+<rect x="37" y="111" width="47" height="7" rx="2" fill="#141414"/><rect x="57" y="110" width="8" height="9" rx="1" fill="#ffcf3f"/>
+<path d="M71 80l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#ffcf3f"/>
+<rect x="55" y="58" width="12" height="10" fill="#e9b783"/><circle cx="60" cy="44" r="21" fill="#f2c592"/><circle cx="42" cy="46" r="5" fill="#e9b783"/>
+<g class="eo"><ellipse cx="66" cy="42" rx="2.6" ry="3.6" fill="#1a1a1a"/><ellipse cx="76" cy="42" rx="2.6" ry="3.6" fill="#1a1a1a"/></g>
+<g class="ez"><path d="M62 43q3 2.5 6 0M72 43q3 2.5 6 0" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="81" cy="48" rx="4.5" ry="3.6" fill="#e2a870"/><path d="M66 54q7-5 14 0q-7 4-14 0z" fill="#4b2e1a"/>
+<path class="mo" d="M69 59q5 3 9 0" stroke="#7a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M38 36Q58 12 84 33L84 37L38 37Z" fill="#1b2747"/><path d="M80 34L99 39L80 40Z" fill="#0d0d0d"/><circle cx="62" cy="27" r="4" fill="#ffcf3f"/>
+<g class="af"><rect x="58" y="72" width="12" height="42" rx="6" fill="#2b4384"/><circle cx="64" cy="115" r="6.5" fill="#f2c592"/><rect x="62" y="110" width="22" height="9" rx="3" fill="#4a4a4a"/><rect x="82" y="107.5" width="6" height="14" rx="2" fill="#fff3a0"/></g></svg>`,
+ lion:`<svg viewBox="0 0 200 140" class="kl" aria-hidden="true">
+<g class="tl"><path d="M32 74Q10 66 12 40" stroke="#d9952f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="12" cy="37" r="8" fill="#8f4a15"/></g>
+<g class="l1"><rect x="40" y="86" width="16" height="44" rx="7" fill="#cf8a2c"/></g><g class="l2"><rect x="120" y="86" width="16" height="44" rx="7" fill="#cf8a2c"/></g>
+<ellipse cx="90" cy="82" rx="60" ry="31" fill="#eaa63f"/><ellipse cx="88" cy="94" rx="40" ry="13" fill="#f5c26b" opacity=".6"/>
+<g class="l3"><rect x="56" y="90" width="17" height="44" rx="7" fill="#eaa63f"/><ellipse cx="65" cy="133" rx="12" ry="5.5" fill="#f6c870"/></g>
+<g class="l4"><rect x="134" y="90" width="17" height="44" rx="7" fill="#eaa63f"/><ellipse cx="143" cy="133" rx="12" ry="5.5" fill="#f6c870"/></g>
+<g fill="#9a4f18">${Array.from({length:14},(_,k)=>{const a=k/14*Math.PI*2;return `<circle cx="${(153+Math.cos(a)*32).toFixed(1)}" cy="${(57+Math.sin(a)*32).toFixed(1)}" r="13"/>`}).join('')}<circle cx="153" cy="57" r="34"/></g>
+<circle cx="140" cy="35" r="8" fill="#eaa63f"/><circle cx="170" cy="34" r="8" fill="#eaa63f"/><circle cx="157" cy="58" r="25" fill="#f2b64e"/>
+<g class="eo"><ellipse cx="149" cy="52" rx="3.2" ry="4.4" fill="#2a1708"/><ellipse cx="166" cy="52" rx="3.2" ry="4.4" fill="#2a1708"/><circle cx="150" cy="50.5" r="1.1" fill="#fff"/><circle cx="167" cy="50.5" r="1.1" fill="#fff"/></g>
+<g class="ez"><path d="M145 53q4 3 8 0M162 53q4 3 8 0" stroke="#2a1708" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="160" cy="69" rx="13" ry="10" fill="#fde3ae"/><path d="M154 61h12l-6 6.5z" fill="#4a2810"/>
+<path class="mo" d="M160 68q-4 6-9 3M160 68q4 6 9 3" stroke="#4a2810" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<g class="roar"><ellipse cx="160" cy="75" rx="10" ry="9" fill="#6e1414"/><path d="M151 70l3 4 2-4 3 4 2-4 3 4 3-4 2 4z" fill="#fff"/></g></svg>`,
+ ufo:`<svg viewBox="0 0 180 120" class="ku" aria-hidden="true">
+<path d="M48 60Q50 6 90 6Q130 6 132 60Z" fill="#a8ecff" opacity=".45"/>
+<path d="M84 20l-6-12M96 20l6-12" stroke="#5fc94a" stroke-width="2.4"/><circle cx="78" cy="7" r="3.4" fill="#ffcf3f"/><circle cx="102" cy="7" r="3.4" fill="#ffcf3f"/>
+<ellipse cx="90" cy="36" rx="17" ry="20" fill="#7ee36a"/>
+<g class="eo"><ellipse cx="82" cy="35" rx="5.5" ry="8" fill="#101010" transform="rotate(-22 82 35)"/><ellipse cx="98" cy="35" rx="5.5" ry="8" fill="#101010" transform="rotate(22 98 35)"/></g>
+<g class="ez"><path d="M77 37q5 3 10 0M93 37q5 3 10 0" stroke="#101010" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<path class="mo" d="M86 48q4 2 8 0" stroke="#2c6b22" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M48 60Q50 6 90 6Q130 6 132 60Z" fill="#e6fbff" opacity=".22"/>
+<ellipse cx="90" cy="66" rx="86" ry="20" fill="#8a96ab"/><ellipse cx="90" cy="59" rx="60" ry="11" fill="#c8d2e0"/>
+${['#ff5a5f','#ffcf3f','#34e0b0','#55c2ff','#ff6fa5','#ffcf3f','#34e0b0'].map((c,k)=>`<circle class="lt" cx="${30+k*20}" cy="72" r="5" fill="${c}" style="animation-delay:${(k*.13).toFixed(2)}s"/>`).join('')}
+<ellipse cx="90" cy="84" rx="30" ry="7" fill="#596479"/></svg>`,
+ ghost:`<svg viewBox="0 0 120 150" class="kh" aria-hidden="true">
+<path d="M18 74Q18 10 60 10Q102 10 102 74L102 128Q93 142 84 128Q74 114 64 128Q55 142 46 128Q36 114 28 128Q20 140 18 128Z" fill="#f6f3ff"/>
+<path d="M20 80Q4 86 8 100M100 80Q116 86 112 100" stroke="#f6f3ff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g class="eo"><ellipse cx="46" cy="58" rx="7" ry="11" fill="#1b1030"/><ellipse cx="74" cy="58" rx="7" ry="11" fill="#1b1030"/><circle cx="48" cy="54" r="2.2" fill="#fff"/><circle cx="76" cy="54" r="2.2" fill="#fff"/></g>
+<g class="ez"><path d="M39 60q7 4 14 0M67 60q7 4 14 0" stroke="#1b1030" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="36" cy="76" rx="6" ry="3.5" fill="#ffb3c8" opacity=".7"/><ellipse cx="84" cy="76" rx="6" ry="3.5" fill="#ffb3c8" opacity=".7"/>
+<ellipse class="mo" cx="60" cy="86" rx="6" ry="8" fill="#1b1030"/></svg>`};
+const HZMARK={guard:'',lion:'💫',ufo:'🛸',ghost:'👻'};
+function hzSweep(f1,f2,d,type='sine',v=.2,when=0){if(!T.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();
+ o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const HZSFX={guard:()=>{for(let k=0;k<6;k++)tone(k%2?2600:2150,.07,'square',.09,k*.075);hzSweep(650,1100,.4,'sawtooth',.07,.48);hzSweep(1100,650,.4,'sawtooth',.07,.9)},
+ lion:()=>{hzSweep(240,70,.95,'sawtooth',.26);hzSweep(170,55,.95,'square',.12)},
+ ufo:()=>{hzSweep(280,1500,.75,'sine',.22);hzSweep(1500,420,.55,'triangle',.12,.75)},
+ ghost:()=>{hzSweep(760,240,1.1,'triangle',.22);hzSweep(780,230,1.1,'sine',.14,.06)}};
+
+// ----- حركة الشخصية -----
+var K={busy:0,q:[],cur:-1,pt:0,wt:0};
+const kEl=()=>document.querySelector('#hzsc .hzk');
+function kMove(x,y,ms,face){const k=kEl();if(!k)return;const cx=parseFloat(k.style.getPropertyValue('--x'))||50;
+ k.classList.toggle('flip',face!==undefined?!!face:x<cx-.5);k.style.setProperty('--mt',ms+'ms');k.style.setProperty('--x',x.toFixed(1));k.style.setProperty('--y',y);
+ if(Math.abs(x-cx)>.5){k.classList.add('walk');clearTimeout(K.wt);K.wt=setTimeout(()=>{const k2=kEl();if(k2)k2.classList.remove('walk')},ms)}}
+function hzPX(p){const sc=$('#hzsc'),r=sc.getBoundingClientRect(),q=p.getBoundingClientRect();return (q.left+q.width/2-r.left)/r.width*100}
+function kReset(){clearTimeout(K.pt);clearTimeout(K.wt);K.q.forEach(i=>hzOut(i,0));K.q=[];K.busy=0;K.cur=-1}
+function kIdle(){kReset();const k=kEl();if(!k)return;k.classList.remove('grab','chase','wake','dizzy');const ky=HZ.th.ky;
+ kMove(88,ky[0],900,1);K.pt=setTimeout(()=>{const k2=kEl();if(k2&&HZ.st!=='freeze')k2.classList.add('sleep')},700)}
+function kWake(){clearTimeout(K.pt);const k=kEl();if(!k)return;k.classList.remove('sleep','dizzy');k.classList.add('wake');kMove(88,HZ.th.ky[1],300,1);
+ setTimeout(()=>{const k2=kEl();if(k2)k2.classList.remove('wake')},800);K.pt=setTimeout(kPatrol,750)}
+function kPatrol(){clearTimeout(K.pt);if(HZ.st!=='freeze'||K.busy)return;const k=kEl(),sc=$('#hzsc');if(!k||!sc)return;
+ const xs=[...sc.querySelectorAll('.hzp:not(.out)')].map(hzPX),cx=parseFloat(k.style.getPropertyValue('--x'))||50;
+ let x=xs.length?xs[rnd(0,xs.length-1)]:rnd(15,85);if(Math.abs(x-cx)<6)x=cx>50?rnd(10,40):rnd(60,90);
+ const ms=Math.max(500,Math.abs(x-cx)*26);kMove(x,HZ.th.ky[1],ms);K.pt=setTimeout(kPatrol,ms+rnd(400,900))}
+function kCatch(i){K.q.push(i);if(!K.busy)kNext()}
+function kNext(){clearTimeout(K.pt);const i=K.q.shift();K.cur=-1;
+ if(i===undefined){K.busy=0;const k=kEl();if(k)k.classList.remove('grab','chase');if(HZ.st==='freeze')K.pt=setTimeout(kPatrol,300);return}
+ K.busy=1;K.cur=i;const k=kEl(),sc=$('#hzsc'),p=sc&&sc.querySelector(`.hzp[data-i="${i}"]`);
+ if(!k||!p){hzOut(i,0);kNext();return}
+ k.classList.remove('sleep');k.classList.add('chase');const x=hzPX(p),cx=parseFloat(k.style.getPropertyValue('--x'))||50;
+ kMove(x,HZ.th.ky[2],Math.min(520,Math.max(260,Math.abs(x-cx)*9)));
+ hzLater(()=>{const k2=kEl();if(!k2)return;k2.classList.add('grab');hzOut(i,1);(HZSFX[HZ.th.k]||SFX.x)();
+  if(HZ.th.k==='guard'){const s=$('#hzsc');if(s){s.classList.add('siren');setTimeout(()=>s.classList.remove('siren'),1700)}}
+  hzLater(()=>{const k3=kEl();if(k3)k3.classList.remove('grab','chase');kMove(parseFloat(k3?k3.style.getPropertyValue('--x'):50)||50,HZ.th.ky[1],300);hzLater(kNext,250)},K.q.length?900:1250)},
+  Math.min(540,Math.max(280,Math.abs(x-cx)*9))+40)}
+function kDizzy(){kReset();const k=kEl();if(!k)return;k.classList.remove('sleep','grab','chase','wake');k.classList.add('dizzy');kMove(86,HZ.th.ky[0],700,1)}
+// اللاعب انمسك: شكل حسب الشخصية
+function hzOut(i,anim){const sc=$('#hzsc'),p=sc&&sc.querySelector(`.hzp[data-i="${i}"]`);if(!p||p.classList.contains('out'))return;
+ const k=HZ.th.k;p.classList.remove('stone','lazy','wob');p.classList.add('out','o-'+k);if(anim)p.classList.add('anim');
+ if(k==='guard')p.insertAdjacentHTML('beforeend','<div class="hzcage"><i>🔒</i></div>');
+ if(HZMARK[k])p.insertAdjacentHTML('beforeend',`<i class="hzmark">${HZMARK[k]}</i>`);
+ if(anim){const b=document.createElement('div');b.className='hzgot';b.innerHTML='<b></b><small></small>';b.querySelector('b').textContent=HZ.th.got;b.querySelector('small').textContent=S.names[i]+' تحرّك!';p.append(b);setTimeout(()=>b.remove(),2600)}}
+// هزّة اللاعب على التلفزيون قد ما عم يهزّ تلفونو
+const hzE={};let hzRaf=0;
+function hzShake(){cancelAnimationFrame(hzRaf);const sc0=$('#hzsc');let fr=0;
+ const f=()=>{const sc=$('#hzsc');if(!sc||sc!==sc0){hzRaf=0;return}
+  if(++fr%2===0){const Hh=sc.clientHeight,live=HZ.st==='dance'||HZ.st==='freeze';
+   sc.querySelectorAll('.hzp').forEach(p=>{const i=+p.dataset.i,o=hzE[i]||(hzE[i]={c:0,t:0}),sh=p.firstElementChild;o.t*=.95;o.c+=(o.t-o.c)*.3;
+    if(!live||p.classList.contains('out')){sh.style.transform='';return}
+    if(HZ.st==='dance')p.style.setProperty('--e',Math.min(1,o.c).toFixed(2));
+    const a=Hh*.013*Math.min(1.5,o.c);const R=()=>(Math.random()*2-1);
+    sh.style.transform=a>.5?`translate(${(R()*a).toFixed(1)}px,${(R()*a*.7).toFixed(1)}px) rotate(${(R()*a*.4).toFixed(1)}deg)`:''})}
+  hzRaf=requestAnimationFrame(f)};hzRaf=requestAnimationFrame(f)}
+function frzCycle(){HZ.cy++;HZ.st='dance';HZ.caughtNow=[];pushHost();hzRender();kIdle();musStart(HZ.th);
  const ms=(HZ.cy===1?rnd(8,12):rnd(5,12))*1000+rnd(0,900);hzLater(frzFreeze,ms)}
-function frzFreeze(){musStop();HZ.st='freeze';HZ.fT=performance.now();pushHost();hzRender();
+function frzFreeze(){musStop();HZ.st='freeze';HZ.fT=performance.now();HZ.fx=0;pushHost();hzRender();kWake();
  tone(1046,.12,'square',.14);tone(784,.2,'square',.14,.12);
+ hzLater(()=>{const sc=$('#hzsc');if(sc&&HZ.st==='freeze')sc.querySelectorAll('.hzp:not(.out)').forEach(p=>p.classList.add('stone'))},900);
  hzLater(frzEnd,rnd(3600,5000))}
 function frzEnd(){if(HZ.st!=='freeze')return;
+ if(K.busy&&(HZ.fx=(HZ.fx||0)+1)<12){hzLater(frzEnd,400);return}
  if(HZ.alive.length<=1){frzWin();return}
- HZ.st='breath';pushHost();hzRender();hzLater(frzCycle,HZ.caughtNow.length?2600:1800)}
-function frzCatch(i,v){HZ.alive=HZ.alive.filter(j=>j!==i);HZ.outs.push(i);HZ.caughtNow.push(i);SFX.x();pushHost();
- const sc=$('#hzsc'),p=sc&&sc.querySelector(`.hzp[data-i="${i}"]`),ch=sc&&sc.querySelector('.hzchar');
- if(p){p.classList.add('out');const b=document.createElement('div');b.className='hzgot';b.innerHTML=`<b></b><small></small>`;b.querySelector('b').textContent=HZ.th.got;b.querySelector('small').textContent=S.names[i]+' تحرّك!';p.append(b)}
- if(ch&&p){const r=p.getBoundingClientRect(),c=ch.getBoundingClientRect();ch.style.transform=`translate(${r.left+r.width/2-(c.left+c.width/2)}px,${r.top-c.top-c.height*.3}px) scale(1.3)`;setTimeout(()=>{ch.style.transform=''},900)}
- frzStat()}
+ HZ.st='breath';pushHost();hzRender();kIdle();hzLater(frzCycle,HZ.caughtNow.length?2600:1800)}
+function frzCatch(i,v){HZ.alive=HZ.alive.filter(j=>j!==i);HZ.outs.push(i);HZ.caughtNow.push(i);pushHost();kCatch(i);frzStat()}
 function frzWin(){HZ.st='win';HZ.win=HZ.alive[0]===undefined?-1:HZ.alive[0];
  if(HZ.win>=0)pgAdd('hz',HZ.win,3);const ru=HZ.outs[HZ.outs.length-1];if(ru!==undefined&&ru!==HZ.win)pgAdd('hz',ru,1);
- pushHost();hzRender();confetti();SFX.win()}
-function frzBounce(i,v){const p=document.querySelector(`#hzsc .hzp[data-i="${i}"]`);if(!p||p.classList.contains('out'))return;
- const e=Math.min(1,v/6);p.style.setProperty('--e',e.toFixed(2));p.classList.toggle('lazy',HZ.st==='dance'&&v<.35)}
+ pushHost();hzRender();kDizzy();confetti();SFX.win()}
+function frzBounce(i,v){const o=hzE[i]||(hzE[i]={c:0,t:0});o.t=Math.min(1.5,v/5);
+ const p=document.querySelector(`#hzsc .hzp[data-i="${i}"]`);if(!p||p.classList.contains('out'))return;
+ p.classList.toggle('lazy',HZ.st==='dance'&&v<.35);
+ if(HZ.st==='freeze'&&v>frzThr()*.4&&!p.classList.contains('wob')){p.classList.add('wob');setTimeout(()=>p.classList.remove('wob'),700)}}
 function frzStat(){const s=$('#hzstat');if(s)s.textContent=`باقيين ${HZ.alive.length} · طلعوا ${HZ.outs.length}`}
 function frzRender(el){const st=HZ.st;
  if(st==='arm'){const ok=Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===1).map(Number),no=Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===0).map(Number);
@@ -2266,21 +2474,32 @@ function frzRender(el){const st=HZ.st;
   el.querySelectorAll('#hzth button').forEach(b=>b.onclick=()=>{HZ.theme=b.dataset.k;hzSave();hzRender()});
   el.querySelectorAll('#hzsn button').forEach(b=>b.onclick=()=>{HZ.sens=+b.dataset.k;hzSave();hzRender()});
   $('#hzgo').onclick=frzGo;$('#hzbk').onclick=hzMenu;pgBind(el);return}
- const th=HZ.th,all=[...HZ.alive,...HZ.outs].sort((a,b)=>a-b);
- const msg=st==='dance'?th.sleep:st==='freeze'?th.wake:st==='breath'?(HZ.caughtNow.length?'طلع '+HZ.caughtNow.map(i=>S.names[i]).join(' و')+'! 😵 جهّزوا حالكن…':'ولا حدا تحرّك! 👏 جهّزوا حالكن…'):HZ.win>=0?'':'';
- el.innerHTML=`<div class="hzsc ${st}" id="hzsc" style="--bg:${th.bg}">
+ const sc=$('#hzsc');if(!sc||sc.dataset.gk!==String(HZ.gk)||!el.contains(sc))frzBuild(el);frzSync()}
+function frzBuild(el){const th=HZ.th,all=[...HZ.alive,...HZ.outs].sort((a,b)=>a-b);kReset();
+ el.innerHTML=`<div class="hzsc k-${th.k}" id="hzsc" data-gk="${HZ.gk}" style="--bg:${th.bg};--bpm:${th.bpm}">
+  <div class="hzlights"><i></i><i></i><i></i></div>
   <div class="hzdeco">${th.deco.map(d=>`<span>${d}</span>`).join('')}</div>
-  <div class="hzbeam"></div><div class="hzchar ${st==='dance'||st==='breath'?'away':''}">${th.ch}${st==='dance'?'<i>💤</i>':''}</div>
-  <div class="hzmsg"></div>${st==='freeze'?'<div class="hzbig">🛑 ثبتوا!</div>':''}
-  ${st==='win'?`<div class="hzwin">${HZ.win>=0?`${av(HZ.win,'huge')}<b style="color:${COLORS[HZ.win]}">${N(HZ.win)} ربح! 🏆</b><small>آخر صنم ضلّ واقف (+٣)</small>`:'<b>خلصت!</b>'}</div>`:''}
-  <div class="hzppl">${all.map(i=>`<div class="hzp ${HZ.outs.includes(i)?'out':''}" data-i="${i}" style="--c:${COLORS[i]}">${av(i,'big')}<b>${N(i)}</b></div>`).join('')}</div>
-  <div class="hztop"><span>${th.e} ${esc(th.n)}</span><span id="hzstat"></span><span>جولة ${HZ.cy}</span></div></div>
-  <div class="row ffctl">${st==='win'?`<button id="hzag" class="pgbig">جولة كمان 🔁</button>`:''}<button class="ghost" id="hzst">⏹ وقّف</button><button class="ghost" id="hzsnd">${T.snd?'🔊 صوت':'🔇 بلا صوت'}</button></div>`;
- el.querySelector('.hzmsg').textContent=msg;frzStat();
- all.forEach(i=>{if(HZ.lv[i]!==undefined)frzBounce(i,HZ.lv[i])});
+  <div class="hznotes"><i>🎵</i><i>🎶</i><i>🎵</i><i>🎶</i><i>🎵</i><i>🎶</i></div>
+  <div class="hzk ${HZ.st==='freeze'?'':HZ.st==='win'?'dizzy':'sleep'} flip" style="--x:88;--y:${th.ky[HZ.st==='freeze'?1:0]}"><div class="hzkf"><div class="bm"></div>${HZK[th.k]}</div><i class="rw"></i><i class="zz">💤</i><b class="ex">❗</b><i class="dz">💫</i></div>
+  <div class="hzmsg"></div><div class="hzbig">🛑 ثبتوا!</div>
+  <div class="hzppl">${all.map(i=>`<div class="hzp" data-i="${i}" style="--c:${COLORS[i]};--d:${((i*.37)%1).toFixed(2)}"><div class="hzsh"><div class="hzfig">${av(i,'big')}${HZBODY}</div></div><div class="hzped"></div><b>${N(i)}</b></div>`).join('')}</div>
+  <div class="hzwin"></div>
+  <div class="hztop"><span>${th.e} ${esc(th.n)}</span><span id="hzstat"></span><span class="hzr"></span></div></div>
+  <div class="row ffctl" id="hzctl"></div>`;
+ HZ.outs.forEach(i=>hzOut(i,0));hzShake();
+ if(HZ.st==='freeze')K.pt=setTimeout(kPatrol,400)}
+function frzSync(){const sc=$('#hzsc');if(!sc)return;const st=HZ.st,th=HZ.th;
+ sc.className=`hzsc k-${th.k} ${st}`;
+ sc.querySelector('.hzmsg').textContent=st==='dance'?th.sleep:st==='freeze'?th.wake:st==='breath'?(HZ.caughtNow.length?'طلع '+HZ.caughtNow.map(i=>S.names[i]).join(' و')+'! 😵 جهّزوا حالكن…':'ولا حدا تحرّك! 👏 جهّزوا حالكن…'):'';
+ sc.querySelector('.hzr').textContent='جولة '+HZ.cy;frzStat();
+ sc.querySelector('.hzbig').classList.toggle('go',st==='freeze');
+ sc.querySelectorAll('.hzp').forEach(p=>{const i=+p.dataset.i;if(st!=='freeze')p.classList.remove('stone','wob');if(st!=='dance')p.classList.remove('lazy');
+  if(HZ.outs.includes(i)&&!K.q.includes(i)&&K.cur!==i)hzOut(i,0)});
+ sc.querySelector('.hzwin').innerHTML=st==='win'?(HZ.win>=0?`<span class="hzcrown">👑</span>${av(HZ.win,'huge')}<b style="color:${COLORS[HZ.win]}">${N(HZ.win)} ربح! 🏆</b><small>آخر صنم ضلّ واقف (+٣)</small>`:'<b>خلصت!</b>'):'';
+ const ctl=$('#hzctl');ctl.innerHTML=`${st==='win'?`<button id="hzag" class="pgbig">جولة كمان 🔁</button>`:''}<button class="ghost" id="hzst">⏹ وقّف</button><button class="ghost" id="hzsnd">${T.snd?'🔊 صوت':'🔇 بلا صوت'}</button>`;
  const ag=$('#hzag');if(ag)ag.onclick=()=>{HZ.rdy=Object.fromEntries(Object.entries(HZ.rdy).filter(([k])=>phones.has(+k)));HZ.st='arm';const ok=Object.keys(HZ.rdy).filter(k=>HZ.rdy[k]===1);if(ok.length>=2)frzGo();else{pushHost();hzRender()}};
  $('#hzst').onclick=()=>{if(st==='win'||confirm('توقّفوا اللعبة؟'))hzMenu()};
- $('#hzsnd').onclick=()=>{T.snd=T.snd?0:1;ffSave();if(!T.snd)musStop();else if(HZ.st==='dance')musStart(HZ.th);hzRender()}}
+ $('#hzsnd').onclick=()=>{T.snd=T.snd?0:1;ffSave();if(!T.snd)musStop();else if(HZ.st==='dance')musStart(HZ.th);frzSync()}}
 
 // ----- 📸 صيد الصور و🤪 قلّد الوجّ -----
 function hzPicSet(kind){hzClear();Object.assign(HZ,{st:'pset',g:'pic',kind,id:Date.now(),r:0});PG={tab:'hz',id:HZ.id,pub:picPub,on:picMsg};pushHost();hzRender()}
@@ -2574,7 +2793,8 @@ function phoneView(room){
   if((g.st!=='dance'&&g.st!=='freeze')||!(g.alive||[]).map(Number).includes(me.i))return;
   if(g.st==='freeze'&&pgL.fCy!==g.cy){pgL.fCy=g.cy;pgL.fT=performance.now()}
   room.send&&room.send({t:'g',id:+g.id,c:'mv',v:+MOT.lv.toFixed(2),cy:+g.cy,f:g.st==='freeze'?Math.round(performance.now()-pgL.fT):-1});
-  const bar=$('#pgmb');if(bar)bar.style.width=Math.min(100,MOT.lv/6*100)+'%'},200);
+  const bar=$('#pgmb');if(bar)bar.style.width=Math.min(100,MOT.lv/6*100)+'%';
+  const pf=$('#jb .pgfull');if(pf){pf.style.setProperty('--e',Math.min(1,MOT.lv/5).toFixed(2));if(g.st==='freeze')pf.classList.toggle('warn',MOT.lv>(+g.thr||2)*.45)}},200);
  setInterval(()=>{const c=$('#pgclk');if(!c)return;const l=Math.max(0,Math.ceil((pgL.lt-performance.now())/1000));c.textContent=l?l+' ثانية':'خلص الوقت!'},500);
  function pgPhone(jb){
   const g=H.pg,id=+g.id||0,gsend=o=>room.send&&room.send(Object.assign({t:'g',id},o));
@@ -2615,8 +2835,8 @@ function phoneView(room){
      :`<p class="note">بس تشتغل الموسيقى ارقص، وبس توقف ثبّت! التلفون بيحسّ فيك 😏</p><button class="pgmot" id="pgmot">📳 فعّل الحركة</button>`)+'</div>'}
    else if(g.st==='win')h=`<div class="pgfull ${+g.win===I?'win':''}"><b>${+g.win===I?'ربحت! 🏆':'خلصت الجولة!'}</b><small>${+g.win===I?'أحلى صنم 🗿':'شوفوا الشاشة 👀'}</small></div>`;
    else if(!alive)h=`<div class="pgfull outp"><b>${out?'انمسكت! 😵':'إنت برّا هالجولة'}</b><small>شجّع الباقيين 📣</small></div>`;
-   else if(g.st==='dance')h=`<div class="pgfull dance"><b>ارقص! 💃🕺</b><div class="pgmeter"><i id="pgmb"></i></div><small>نطّ، هزّ، تحرّك!</small></div>`;
-   else if(g.st==='freeze')h=`<div class="pgfull frz"><b>🛑 ثبّت!!</b><small>ولا حركة… ولا نَفَس 🤫</small></div>`;
+   else if(g.st==='dance')h=`<div class="pgfull dance"><span class="pgdn">🕺</span><b>ارقص! 💃</b><div class="pgmeter"><i id="pgmb"></i></div><small>كل ما هزّيت أكتر، بترقص أكتر عالشاشة!</small></div>`;
+   else if(g.st==='freeze')h=`<div class="pgfull frz"><b>🛑 ثبّت!!</b><small>ولا حركة… ولا نَفَس 🤫</small><span class="pgw">⚠️ انتبه! عم تتحرّك</span></div>`;
    else h=`<div class="pgfull brth"><b>😮‍💨 نَفَس…</b><small>جهّز حالك للموسيقى</small></div>`;
    jb.innerHTML=h;
    const b=$('#pgmot');if(b)b.onclick=async()=>{b.disabled=true;b.textContent='لحظة…';const ok=await motEnable();gsend({c:'rdy',ok:ok?1:0});sig='';draw()};
