@@ -2,7 +2,7 @@
 // Page: network first, but if the network takes more than 2.5s the saved copy opens
 // (and the fresh one is saved for next time). Other files: saved copy first,
 // refreshed in the background.
-const C='shu-fi-ma-fi-v5';
+const C='shu-fi-ma-fi-v6';
 const PRE=['/','/manifest.json','/icon-192.png','/icon-512.png','/lib/peerjs.min.js','/lib/qrcode.min.js','/pics.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

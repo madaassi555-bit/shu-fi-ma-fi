@@ -8,8 +8,8 @@
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="شو في ما في">
-<title>شو في ما في</title>
+<meta name="apple-mobile-web-app-title" content="شوفي مافي">
+<title>شوفي مافي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://0.peerjs.com">
@@ -27,7 +27,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 50% -1
 h1,h2,.disp{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-weight:800;line-height:1.1;margin:0}
 .wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
 header{text-align:center;margin-bottom:12px}
-h1{font-size:clamp(34px,8vw,52px);background:linear-gradient(180deg,#fff2a8,var(--gold) 55%,#ff9f2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0005)}
+h1{font-size:clamp(46px,12vw,72px);background:linear-gradient(180deg,#fff2a8,var(--gold) 55%,#ff9f2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0005)}
 .sub{opacity:.85;margin:2px 0 0;font-size:15px}
 button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px;font-weight:800;color:#082530;background:var(--gold);box-shadow:0 5px 0 #0006;transition:transform .1s,box-shadow .1s}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #0006}
@@ -140,7 +140,7 @@ img.pimg.w{height:90px}
  body{font-size:clamp(17px,1.15vw,30px)}
  .wrap{max-width:min(97vw,1800px);padding:1.4vh 2vw 3vh}
  header{display:flex;align-items:center;justify-content:space-between;gap:2vw;margin-bottom:1.4vh;text-align:start}
- header h1{font-size:clamp(34px,3.4vw,76px)}.sub{font-size:clamp(14px,1vw,24px)}
+ header h1{font-size:clamp(52px,5vw,116px)}.sub{font-size:clamp(14px,1vw,24px)}
  .hbtn{margin:0}.hbtn button{min-height:clamp(42px,5vh,72px);font-size:clamp(16px,1.1vw,26px)}
  .tabs{max-width:min(70vw,1100px);margin:0 auto 1.6vh}
  .tabs button{font-size:clamp(19px,1.5vw,34px);min-height:clamp(46px,5.5vh,80px)}
@@ -430,7 +430,7 @@ body.tvnav .tabs button:focus,body.tvnav .w6t:focus{transform:scale(1.08)}
 </head>
 <body>
 <div class="wrap" id="app">
-  <header><div class="ttl"><h1>شو في ما في</h1><p class="sub">لعبة الكوزنز · لفّ الدولاب أو انزل عالفلور</p></div><div class="hbtn"><button class="ghost" id="phb">وصّل التلفونات</button><button class="ghost hidden" id="fsb">شاشة كاملة</button></div></header>
+  <header><div class="ttl"><h1>شوفي مافي</h1></div><div class="hbtn"><button class="ghost" id="phb">وصّل التلفونات</button><button class="ghost hidden" id="fsb">شاشة كاملة</button></div></header>
   <nav class="tabs"><button data-tab="wheelTab" class="sel">الدولاب</button><button data-tab="floorTab">ذا فلور</button><button data-tab="ffTab">فريقان وحكم</button><button data-tab="w6Tab">وحش الـ600</button><button data-tab="playersTab">اللاعبين</button></nav>
 
   <section id="playersTab" class="panel hidden">
@@ -3017,7 +3017,13 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
    const sec=['#ffTab','#w6Tab','#floorTab','#playersTab'].map(s=>$(s)).find(s=>s&&!s.classList.contains('hidden'));
    const inSec=sec?c.filter(e=>sec.contains(e)):[];return inSec.find(e=>e.tagName==='BUTTON'&&!e.classList.contains('ghost'))||inSec[0]||document.querySelector('.tabs button.sel')||c[0]}
   return c.find(e=>e.tagName==='BUTTON'&&!e.classList.contains('ghost'))||c[0]}
- const go=e=>{if(!e)return;e.focus({preventScroll:true});lastKey=keyOfEl(e);e.scrollIntoView({block:'nearest',inline:'nearest'})};
+ // محلّ الكتابة: الإطار بيوقف عليه بلا ما يفتح الكيبورد، وOK بتفتحه
+ const TXT=e=>e&&(e.tagName==='TEXTAREA'||e.tagName==='INPUT'&&!/^(button|checkbox|radio|range|file|color|submit|reset|image|hidden)$/.test(e.type));
+ const lk=new WeakMap(),typing=new WeakSet();
+ const lock=e=>{if(TXT(e)&&!e.readOnly&&!typing.has(e)){lk.set(e,e.getAttribute('inputmode'));e.readOnly=true;e.setAttribute('inputmode','none')}};
+ const unlk=e=>{if(lk.has(e)){const m=lk.get(e);lk.delete(e);e.readOnly=false;m==null?e.removeAttribute('inputmode'):e.setAttribute('inputmode',m)}};
+ const type=e=>{unlk(e);typing.add(e);e.blur();e.focus({preventScroll:true});e.click();try{const n=e.value.length;e.setSelectionRange(n,n)}catch(_){}};
+ const go=e=>{if(!e)return;lock(e);e.focus({preventScroll:true});lastKey=keyOfEl(e);e.scrollIntoView({block:'nearest',inline:'nearest'})};
  const ok=()=>{const ae=document.activeElement;return ae&&ae!==body&&layer().contains(ae)&&vis(ae)};
  // بعد ما الشاشة تتغيّر، رجّع الإطار عنفس الزرّ أو عالزرّ الرئيسي
  let pend=false;new MutationObserver(()=>{if(!on||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;if(ok())return;
@@ -3026,10 +3032,12 @@ function w6Render(fx){const el=$('#w6v');if(!el||!w6On())return;
   if(d){if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
    e.preventDefault();if(!on){on=true;body.classList.add('tvnav')}
    if(!ok()){go(def());return}const n=best(ae,d);if(n)go(n);return}
+  if((e.key==='Enter'||e.keyCode===23)&&ok()&&lk.has(ae)){e.preventDefault();e.stopPropagation();type(ae);return}
   if(e.keyCode===23&&ok()){e.preventDefault();ae.click();return}
   if((e.key==='Escape'||e.key==='GoBack'||e.key==='BrowserBack')&&$('#qrov').classList.contains('show')){e.preventDefault();$('#qrx').click()}},true);
- addEventListener('focusin',e=>{if(on&&e.target!==body)lastKey=keyOfEl(e.target)});
- addEventListener('pointerdown',e=>{if(on&&e.pointerType!==''){on=false;body.classList.remove('tvnav')}},true);
+ addEventListener('focusin',e=>{const t=e.target;if(on&&t!==body){lastKey=keyOfEl(t);if(TXT(t)&&!t.readOnly&&!typing.has(t)){lock(t);t.blur();t.focus({preventScroll:true})}}});
+ addEventListener('focusout',e=>{const t=e.target;setTimeout(()=>{if(document.activeElement!==t){unlk(t);typing.delete(t)}},0)});
+ addEventListener('pointerdown',e=>{if(on&&e.pointerType!==''){on=false;body.classList.remove('tvnav');const a=document.activeElement;if(a)unlk(a)}},true);
 })();
 
 // تابات
