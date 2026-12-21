@@ -345,7 +345,7 @@ img.pimg.w{height:90px}
 .pl .av{width:clamp(40px,4.6vw,96px);height:clamp(40px,4.6vw,96px);margin:0 auto 4px;display:flex;font-size:clamp(20px,2vw,44px)}
 .av.mid{width:34px;height:34px;font-size:18px;margin-inline-end:4px}
 .av.big{width:clamp(90px,16vh,190px);height:clamp(90px,16vh,190px);font-size:clamp(44px,8vh,96px);border-width:5px;box-shadow:0 0 30px var(--c)}
-.av.huge,.tav.huge{width:min(46vh,70vw);height:min(46vh,70vw);font-size:min(24vh,36vw);border-width:8px;box-shadow:0 0 60px var(--c)}
+.av.huge,.tav.huge{width:min(46vh,70vw);height:min(46vh,70vw);font-size:min(24vh,36vw);border-width:8px;box-shadow:0 0 26px var(--c)}
 .tav.huge{height:auto;aspect-ratio:3/2;width:min(70vh,80vw);border-radius:28px;border:6px solid #fff;object-fit:cover}
 .bigav{display:flex;justify-content:center;margin:-4px 0 8px}.bigav .av{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
@@ -369,13 +369,13 @@ body.edsc .adj{display:flex;gap:6px;justify-content:center;margin-top:4px}
 .adj button:first-child{background:#ffffffd0}
 button.edsc.on{background:var(--gold);color:#082530}
 /* ===== أنيميشن النقاط ===== */
-.boom{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:4vw;pointer-events:none;background:#04141de0;backdrop-filter:blur(3px);animation:bmIn .25s ease-out}
+.boom{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:4vw;pointer-events:none;background:#04141de8;animation:bmIn .25s ease-out}
 .boom.out{animation:bmOut .45s ease-in forwards}
 .bm{display:flex;flex-direction:column;align-items:center;gap:6px;animation:bmPop .6s cubic-bezier(.2,1.7,.4,1)}
-.bm img,.bm i{width:min(30vh,40vw);height:min(30vh,40vw);border-radius:50%;object-fit:cover;border:8px solid var(--c);box-shadow:0 0 50px var(--c);background:var(--c);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Baloo Bhaijaan 2";font-size:min(16vh,22vw);color:#082530}
+.bm img,.bm i{width:min(30vh,40vw);height:min(30vh,40vw);border-radius:50%;object-fit:cover;border:8px solid var(--c);box-shadow:0 0 24px var(--c);background:var(--c);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Baloo Bhaijaan 2";font-size:min(16vh,22vw);color:#082530}
 .boom.team .bm img{border-radius:26px;width:min(56vh,70vw);height:auto;aspect-ratio:3/2}.boom.team .bm i{display:none}
 .bm b{font-family:"Baloo Bhaijaan 2";font-size:clamp(26px,5vh,60px);color:var(--c);text-shadow:0 3px 0 #000a}
-.bm span{direction:ltr;unicode-bidi:isolate;font-family:"Baloo Bhaijaan 2";font-size:clamp(54px,13vh,160px);line-height:1;color:var(--gold);text-shadow:0 5px 0 #000a,0 0 30px #ffcf3f88;animation:bmUp 1.6s ease-out}
+.bm span{direction:ltr;unicode-bidi:isolate;font-family:"Baloo Bhaijaan 2";font-size:clamp(54px,13vh,160px);line-height:1;color:var(--gold);text-shadow:0 5px 0 #000a;animation:bmUp 1.2s ease-out}
 @keyframes bmIn{from{opacity:0}}@keyframes bmOut{to{opacity:0;transform:scale(1.15)}}
 @keyframes bmPop{0%{transform:scale(.2) rotate(-12deg)}100%{transform:none}}
 @keyframes bmUp{0%{transform:translateY(30px) scale(.6);opacity:0}25%{transform:none;opacity:1}}
@@ -1668,18 +1668,22 @@ function phMsg(pr,d){if(!d||!okImg(d.img))return;
 const phPub=()=>({p:S.names.map((_,i)=>PIC(i)?1:0),t:[TPIC(0)?1:0,TPIC(1)?1:0]});
 
 // ===== أنيميشن النقاط =====
+// طابور الأنيميشن: وحدة ورا التانية (النتيجة أوّل، بعدين دور مين)
+let fxQ=[],fxCur=null;
+function fxPush(kind,make,ms){if(kind==='splash')fxQ=fxQ.filter(x=>x.kind!=='splash');fxQ.push({kind,make,ms});fxRun()}
+function fxRun(){if(fxCur||!fxQ.length)return;const it=fxQ.shift(),o=it.make();fxCur=o;document.body.append(o);
+ setTimeout(()=>o.classList.add('out'),it.ms);setTimeout(()=>{o.remove();if(fxCur===o)fxCur=null;fxRun()},it.ms+380)}
 let GAIN=[],gainT=null;
 function gain(i,n){GAIN.push([i,n]);clearTimeout(gainT);gainT=setTimeout(fxFlush,60)}
 function fxFlush(){const m=new Map();GAIN.forEach(([i,n])=>m.set(i,(m.get(i)||0)+n));GAIN=[];
  const it=[...m].filter(([i,n])=>n>0&&i<NP()).map(([i,n])=>({img:PIC(i),n:S.names[i],c:COLORS[i],pts:n}));if(it.length)boom(it)}
-function boom(items,team){const o=document.createElement('div');o.className='boom'+(team?' team':'');
+function boom(items,team){fxPush('boom',()=>{const o=document.createElement('div');o.className='boom'+(team?' team':'');
  o.innerHTML=items.map(x=>`<div class="bm" style="--c:${x.c}">${x.img?`<img src="${x.img}" alt="">`:`<i></i>`}<b></b><span>+${x.pts}</span></div>`).join('');
  o.querySelectorAll('.bm').forEach((el,j)=>{el.querySelector('b').textContent=items[j].n;const i=el.querySelector('i');if(i)i.textContent=[...String(items[j].n)][0]||''});
- document.querySelectorAll('.boom').forEach(x=>x.remove());document.body.append(o);sparks(items.map(x=>x.c));
- try{SFX.ding()}catch(e){}setTimeout(()=>o.classList.add('out'),1800);setTimeout(()=>o.remove(),2300)}
+ sparks(items.map(x=>x.c));try{SFX.ding()}catch(e){}return o},1700)}
 function teamBoom(k,pts,name,c){if(pts>0)boom([{img:TPIC(k),n:name,c,pts}],1)}
 function sparks(cs){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- const cx=c.width/2,cy=c.height/2,ps=Array.from({length:90},()=>{const a=Math.random()*Math.PI*2,v=4+Math.random()*9;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:5+Math.random()*7,c:cs[rnd(0,cs.length-1)]||'#ffcf3f'}});
+ const cx=c.width/2,cy=c.height/2,ps=Array.from({length:50},()=>{const a=Math.random()*Math.PI*2,v=4+Math.random()*9;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:5+Math.random()*7,c:cs[rnd(0,cs.length-1)]||'#ffcf3f'}});
  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.98;x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-f/75);x.fillRect(p.x,p.y,p.s,p.s)});x.globalAlpha=1;if(++f<75)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
 
 // ===== تعديل النقاط بإيدك (+/−) =====
@@ -1692,9 +1696,8 @@ function adjBtns(attr,d){return `<span class="adj"><button ${attr} data-d="${-d}
 // زرّ صورة الفريق بالإعدادات
 function tphotoBox(k){const im=TPIC(k);return `<button class="tphoto ghost" data-k="${k}">${im?`<img src="${im}" alt="">`:'<span class="cam">📸</span>'}<small>${im?'غيّر صورة الفريق':'صورة الفريق (كلّكن سوا)'}</small></button>`}
 // شاشة كبيرة بالنص: "دور فلان" مع صورتو
-function splash(html,ms){ms=ms||1500;const go=()=>{const o=document.createElement('div');o.className='splash';o.innerHTML=`<div class="spi">${html}</div>`;
- document.querySelectorAll('.splash').forEach(x=>x.remove());document.body.append(o);setTimeout(()=>o.classList.add('out'),ms);setTimeout(()=>o.remove(),ms+450)};
- if(document.querySelector('.boom'))setTimeout(go,2100);else go()}
+function splash(html,ms){if(GAIN.length){clearTimeout(gainT);fxFlush()}
+ fxPush('splash',()=>{const o=document.createElement('div');o.className='splash';o.innerHTML=`<div class="spi">${html}</div>`;return o},ms||1300)}
 function turnSplash(i){if(i<0||i>=NP())return;splash(`${av(i,'huge')}<b style="color:${COLORS[i]}">دور ${N(i)}</b>`)}
 function teamSplash(k,txt,c){const im=TPIC(k);splash(`${im?`<img class="tav huge" src="${im}" alt="">`:''}<b style="color:${c}">${esc(txt)}</b>`)}
 function ffSplash(fx){if(fx==='go')splash('<b style="color:var(--gold)">🔔 يلّا! اضربوا الجرس</b>',900);
