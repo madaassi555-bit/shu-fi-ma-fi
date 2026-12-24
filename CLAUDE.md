@@ -64,6 +64,16 @@ One engine, eight games. `HZ.g='hid'` and `HZ.cg` is `hide`, `shad`, `wall`, `mi
 - المراية is two shots in one turn (`HZ.mp` 0 = inventor, 1 = copier). Clear timers between them (`hdStop`), or the first shot's fallback ends the second.
 - Face jokes stay light: captions about the moment, never about how somebody looks.
 
+## Word games (فرفطها، إنسان حيوان شي، حرفين وكلمة)
+
+One engine, three sections: `WD.g` is `kw`, `ih` or `hr` (tabs `kwTab`, `ihTab`, `hrTab`). The names are temporary, the owner may change them: they are in `WDN`, the tab buttons and `GMX`.
+
+- States: `pick` (hr only, letters chosen in secret) → `open` (show) → `play` → `rev` (review) → `show`. The clock starts in `wdPlay`, after the show.
+- The TV judges, never the phone. `wdN` makes similar letters equal, `wdK` looks a word up in `lib/words/ar.txt` (plain string search, no `Set`: fast enough and light on memory).
+- A word that is not in the list is never refused at once: it waits, then the others vote on their phones (`vt`), and the remote has the last word. In إنسان حيوان شي answers count by default and phones object (`no`).
+- Without phones: فرفطها gives every player their own word with letters on the screen (or a real keyboard), إنسان حيوان شي is on paper and the TV only counts, حرفين وكلمة asks who found it first.
+- New big words go in `KWB`; pick ones that hide at least 60 common words.
+
 ## Every release
 
 Bump the cache name in `sw.js`, and add new posters to its list.
