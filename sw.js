@@ -2,10 +2,10 @@
 // Page: network first, but if the network takes more than 2.5s the saved copy opens
 // (and the fresh one is saved for next time). Other files: saved copy first,
 // refreshed in the background.
-const C='shu-fi-ma-fi-v19';
+const C='shu-fi-ma-fi-v20';
 const PRE=['/','/manifest.json','/icon-192.png?v=2','/icon-512.png?v=2','/lib/peerjs.min.js','/lib/qrcode.min.js','/pics.json','/lib/fonts/baloo-ar.woff2','/lib/fonts/baloo-la.woff2','/lib/fonts/tajawal-400-ar.woff2','/lib/fonts/tajawal-400-la.woff2','/lib/fonts/tajawal-700-ar.woff2','/lib/fonts/tajawal-700-la.woff2','/lib/fonts/tajawal-800-ar.woff2','/lib/fonts/tajawal-800-la.woff2'];
 // بوسترات الهوم: كل واحد لحالو، إذا فشل واحد ما بيوقّف الباقيين
-const POST='abTab act chg clTab cnTab dare draw face ffTab floor floorTab fq frz hbTab hid shad wall fruit goal laser eat mirr hum hunt hzTab luck m13Tab mem mfTab num players q rkTab scr smart stop trTab w6 w6Tab wheelTab'.split(' ').map(k=>'/img/post/'+k+'.webp');
+const POST='abTab act chg clTab cnTab dare draw face ffTab floor floorTab fq frz hbTab hid shad wall fruit goal laser eat mirr hum hunt hzTab luck m13Tab mem mfTab num players q kwTab ihTab hrTab rkTab scr smart stop trTab w6 w6Tab wheelTab'.split(' ').map(k=>'/img/post/'+k+'.webp').concat('/lib/words/ar.txt');
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(PRE).then(()=>Promise.all(POST.map(u=>c.add(u).catch(()=>{}))))).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const put=(r,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res};
