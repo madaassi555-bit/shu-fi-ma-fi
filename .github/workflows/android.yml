@@ -1,4 +1,6 @@
-# Builds the Android app (TWA) and publishes it as a GitHub Release.
+# Builds the Android app (the game files are packed inside it) and publishes it as a GitHub Release.
+# On claude/** branches: runs it on an Android TV emulator and puts the APK, the pictures and the
+# report in the pre-release "apk-test" (never offered as an update).
 # Stable download link (always the newest build from main):
 #   https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk
 #
@@ -14,7 +16,7 @@ name: Android APK
 on:
   push:
     branches: [main, 'claude/**']   # other branches: build only, release only from main
-    paths: ['android/**', '.github/workflows/android.yml', 'manifest.json']
+    paths: ['android/**', '.github/workflows/android.yml', 'index.html', 'pics.json', 'manifest.json', 'img/**', 'lib/**']
   workflow_dispatch:
 
 permissions:
@@ -78,13 +80,47 @@ jobs:
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          ./gradlew --no-daemon assembleRelease ${{ github.ref != 'refs/heads/main' && 'assembleDebug' || '' }}
           cp app/build/outputs/apk/release/app-release.apk ../shu-fi-ma-fi.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../debug.apk || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: shu-fi-ma-fi-apk
           path: shu-fi-ma-fi.apk
+
+      - name: Allow the emulator to use KVM
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q websocket-client
+          curl -sfLo ../old.apk https://github.com/$GITHUB_REPOSITORY/releases/latest/download/shu-fi-ma-fi.apk || true
+
+      - name: Try it on an Android TV
+        if: github.ref != 'refs/heads/main'
+        timeout-minutes: 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 android/test/tv.py old.apk debug.apk shu-fi-ma-fi.apk shots
+
+      - name: Publish the test copy
+        if: always() && github.ref != 'refs/heads/main' && steps.key.outputs.kind == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: .
+        run: |
+          [ -f shu-fi-ma-fi.apk ] || exit 0
+          cp shu-fi-ma-fi.apk shu-fi-ma-fi-test.apk
+          gh release view apk-test >/dev/null 2>&1 || gh release create apk-test --prerelease --latest=false --target "$GITHUB_SHA" --title "نسخة تجريبية" --notes "."
+          gh release edit apk-test --prerelease --latest=false --title "شوفي مافي – نسخة تجريبية ${VERSION_NAME}" --notes "نسخة للتجربة بس (${VERSION_NAME}, ${GITHUB_SHA::7}). النسخة العادية بصفحة الـReleases."
+          gh release upload apk-test shu-fi-ma-fi-test.apk $(ls shots/* 2>/dev/null) --clobber
 
       - name: Publish release
         if: github.ref == 'refs/heads/main'

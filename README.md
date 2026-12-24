@@ -30,7 +30,9 @@
 ### للمطوّرين
 
 - اللعبة كلها بـ`index.html` (PWA)، والـdeploy عـVercel.
-- `android/` مشروع TWA (Bubblewrap). كل push عـ`main` بيغيّر `android/` بيعمل build عـGitHub Actions
-  (`.github/workflows/android.yml`) وبينشر Release جديد فيه `shu-fi-ma-fi.apk`.
+- `android/` تطبيق مستقلّ: ملفّات اللعبة بتنحطّ جوّا الـAPK وبتنفتح بشاشتو (WebView)، بلا كروم وبلا ما يفتح الموقع.
+  كل push عـ`main` بيغيّر اللعبة أو `android/` بيعمل build عـGitHub Actions (`.github/workflows/android.yml`) وبينشر Release جديد فيه `shu-fi-ma-fi.apk`،
+  والتطبيق عالتلفزيون بيطلّع زرّ «حدّث اللعبة».
+- على فروع `claude/**` بيتجرّب عـAndroid TV وهمي (`android/test/tv.py`)، والنسخة والصور بيطلعوا بالـpre-release `apk-test`.
 - التوقيع من GitHub secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
-  بصمة SHA-256 للمفتاح لازم تكون بـ`.well-known/assetlinks.json`.
+  ما تغيّروا المفتاح: بلاه ما بتركب نسخة جديدة فوق القديمة. (`.well-known/assetlinks.json` بعدو للنسخ القديمة، ≤ 2.11.)
