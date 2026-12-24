@@ -69,16 +69,24 @@ def start():
 
 
 print(adb('shell', 'getprop ro.build.version.release; dumpsys webviewupdate | grep -i "current webview"; pm list features | grep -i leanback'))
+# On a brand-new emulator Google Play services restarts itself once, about half a minute after boot, and Android
+# closes every app that uses its fonts (old versions of the game too). Wait for that first.
+gms = lambda: adb('shell', 'pidof', 'com.google.android.gms.persistent')
+g0, t0 = gms(), time.time()
+while time.time() - t0 < 80 and (gms() or g0) == g0:
+    time.sleep(2)
+time.sleep(8)
+print(f'Play services restarted: {gms() != g0}, waited {time.time() - t0:.0f}s', flush=True)
 # 1) فوق النسخة القديمة
 if os.path.exists(old):
     say('Success' in adb('install', '-r', old, t=180), 'old version installed')
 r = adb('install', '-r', rel, t=180)
 say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[-200:])
 start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
-say(front(), 'release version opens and stays open'); shot('2-home')
-if not front():  # مين أخد الشاشة، وليش؟
-    print(adb('shell', 'pidof', PKG), adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
-    print(adb('shell', 'logcat -d -b system,events,crash,main | grep -E "' + PKG + '|wm_|am_kill|am_proc_died|am_low_memory|lowmemorykiller|START u0|tvlauncher.*(resume|start)|chromium|DEBUG  " | tail -90')[:14000])
+ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
+if not ok:  # مين سكّرو، وليش؟
+    print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))
+    print(adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
     start(); time.sleep(12); say(front(), 'release version stays open the second time')
 say('FATAL EXCEPTION' not in adb('logcat', '-d'), 'no crash')
 tv = adb('shell', f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER {PKG}')
