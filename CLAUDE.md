@@ -48,11 +48,17 @@ Rules:
 - Games publish through `PG={tab,id,pub,on}`. `pub()` **must include `id`**, otherwise phone messages are dropped. Never use a field named `t`.
 - Pictures go as data URLs under 200,000 characters and stay in memory only.
 
-## اختفي (live camera)
+## Camera games: تخبّى، قلّد الخيال، الحيط الماشي
 
+One engine, three games. `HZ.g='hid'` and `HZ.cg` is `hide`, `shad` or `wall` (names and texts in `CGS`). To add a camera game, add an entry there plus what it shows and how it is judged; keep everything else.
+
+- **Flow of every round (the owner asked for this):** live view → 3-2-1 → flash, the picture becomes a printed photo → verdict stamp → sudden square zoom on each player's face (`hidFace`) → next. After the last round, a pile of the funniest faces (`hidMont`), then the winner.
+- **Orientation:** one player = phone upright, two players = phone sideways with the screen split in half. The TV layout follows (`.hdf.por`). If the phone's rotation lock is on, the phone reads gravity and sends `{c:'rot'}`; the picture is turned by us. There is also a manual button.
+- **Poses:** `POSES` holds limb angles, `poseFK` builds the body, `poseDraw` draws it on the TV and on the phone (same function, so what you see is what is judged), `poseSim` compares it with the player. The size comes from the player's own height (`cal`). الحيط needs both: body inside the hole *and* the right pose, otherwise standing still would pass.
 - The camera phone calls the TV over WebRTC; if no video arrives in about 6 s it sends small JPEG frames instead.
 - Body detection runs on the phone with `lib/pose/` (MediaPipe, Apache-2.0). Our copy is modified: it never sends usage metrics. Redo that change if you update it (`flush` in `vision_bundle.mjs`).
 - The width of the picture given to the detector must be a multiple of 4 or it crashes. We use multiples of 16.
+- Face jokes stay light: captions about the moment, never about how somebody looks.
 
 ## Every release
 
