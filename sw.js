@@ -2,8 +2,8 @@
 // Page: network first, but if the network takes more than 2.5s the saved copy opens
 // (and the fresh one is saved for next time). Other files: saved copy first,
 // refreshed in the background.
-const C='shu-fi-ma-fi-v17';
-const PRE=['/','/manifest.json','/icon-192.png','/icon-512.png','/lib/peerjs.min.js','/lib/qrcode.min.js','/pics.json'];
+const C='shu-fi-ma-fi-v18';
+const PRE=['/','/manifest.json','/icon-192.png?v=2','/icon-512.png?v=2','/lib/peerjs.min.js','/lib/qrcode.min.js','/pics.json'];
 // بوسترات الهوم: كل واحد لحالو، إذا فشل واحد ما بيوقّف الباقيين
 const POST='abTab act chg clTab cnTab dare draw face ffTab floor floorTab fq frz hbTab hid shad wall fruit goal laser eat mirr hum hunt hzTab luck m13Tab mem mfTab num players q rkTab scr smart stop trTab w6 w6Tab wheelTab'.split(' ').map(k=>'/img/post/'+k+'.webp');
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(PRE).then(()=>Promise.all(POST.map(u=>c.add(u).catch(()=>{}))))).catch(()=>{}))});
