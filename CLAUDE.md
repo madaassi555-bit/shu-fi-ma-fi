@@ -71,3 +71,13 @@ Bump the cache name in `sw.js`, and add new posters to its list.
 ## The logo
 
 The name on the wheel, purple to teal (master: `android/logo-1024.png`). It lives in `icon-*.png`, `apple-touch-icon.png`, `android/store_icon.png` and `android/app/src/main/res` (`ic_launcher`, `ic_maskable`, `splash`, and `banner` for the TV home screen). When it changes, replace all of them and raise the `?v=` on the icon links in `manifest.json`, `index.html` and `sw.js`, otherwise installed copies keep the old picture. The Android picture only changes with a new APK.
+
+## The Android app
+
+Standalone: the game files are packed into the APK (`copyGame` in `android/app/build.gradle`) and shown in the app's own WebView (`LauncherActivity.java`). It never loads the website; the site address is only the origin and what the QR shows, so phones join from their browser.
+
+- In the game, `APP` (`window.ShoofeeApp`, null in a browser) is the bridge: `ready exit say update version`. Java calls `appBack()` (Back button), `appNew(v)` and `appUp(text)` (update button).
+- WebView has no `wakeLock`, `speechSynthesis`, install prompt or service worker: anything like that needs a native answer in the bridge.
+- A change to the game reaches the TV only with a new APK. Every push to `main` that touches the game builds one, and the app shows «حدّث اللعبة». Phones always run the live site, so keep the messages between TV and phones compatible with the previous app version.
+- `lib/pose` is left out of the APK (phones only). Everything else the TV needs must be in `index.html`, `img/`, `lib/` or `pics.json`; nothing from other hosts.
+- Branch pushes run `android/test/tv.py` on an Android TV emulator. Read its report and pictures in the `apk-test` pre-release.
