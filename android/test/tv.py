@@ -69,54 +69,24 @@ def start():
 
 
 print(adb('shell', 'getprop ro.build.version.release; dumpsys webviewupdate | grep -i "current webview"; pm list features | grep -i leanback'))
-# DIAG (temporary): which version keeps a hold on Google's font provider, and when does Play services restart?
-def gms():
-    return adb('shell', 'cat /proc/uptime | cut -d" " -f1; pidof com.google.android.gms.persistent; pidof com.google.android.gms').replace('\n', ' ')
-
-
-def hold():
-    t = adb('shell', 'dumpsys activity providers').splitlines()
-    out_, on = [], False
-    for x in t:
-        if '* ContentProviderRecord' in x:
-            on = 'FontsProvider' in x
-        if on and ('->' in x or 'Connection' in x):
-            out_.append(x.strip())
-    return out_
-
-
-for v in ('2.15', '2.18', 'new', '2.15', '2.18', 'new'):
-    f = rel
-    if v != 'new':
-        f = f'/tmp/{v}.apk'
-        if not os.path.exists(f):
-            urllib.request.urlretrieve(f'https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/download/apk-v{v}/shu-fi-ma-fi.apk', f)
-    adb('uninstall', PKG); i = adb('install', '-r', f, t=180)
-    adb('logcat', '-c'); adb('shell', 'am', 'start', '-W', '-n', ACT)
-    for n in (3, 9, 12):
-        time.sleep(n); print('DIAG', v, i[-8:], 'front' if front() else 'GONE', '| gms', gms(), '| hold', [h for h in hold() if PKG in h or 'webview' in h], flush=True)
-    print('\n'.join('DIAG   ' + x[:260] for x in adb('shell', 'logcat -d -b main,system,events').splitlines() if ('am_kill' in x and PKG in x) or ('am_proc_died' in x and 'gms' in x) or 'cr_AndroidFont' in x or ('FontLookup' in x)), flush=True)
-adb('uninstall', PKG)
+# On a brand-new emulator Google Play services restarts itself once, about half a minute after boot, and Android
+# closes every app that uses its fonts (old versions of the game too). Wait for that first.
+gms = lambda: adb('shell', 'pidof', 'com.google.android.gms.persistent')
+g0, t0 = gms(), time.time()
+while time.time() - t0 < 80 and (gms() or g0) == g0:
+    time.sleep(2)
+time.sleep(8)
+print(f'Play services restarted: {gms() != g0}, waited {time.time() - t0:.0f}s', flush=True)
 # 1) فوق النسخة القديمة
 if os.path.exists(old):
     say('Success' in adb('install', '-r', old, t=180), 'old version installed')
 r = adb('install', '-r', rel, t=180)
 say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[-200:])
 start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
-ok = front(); shot('2-home')
-if not ok:
-    # Google Play services restarts itself while a new TV is being set up, and Android then closes every app
-    # that was using it. Only that exact reason, written by Android in its log, is not counted against the game.
-    why = [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and ('Killing' in x or 'am_kill' in x or 'am_crash' in x or 'am_anr' in x)]
-    print('WHY', '\n    '.join(why[:8]) or 'not in the log')
-    if why and all('in dying proc com.google.android.gms' in x for x in why):
-        lines.append('NOTE Google Play services restarted and Android closed the app with it; opened again')
-        print(lines[-1]); time.sleep(20); start(); time.sleep(14); ok = front(); shot('2-home')
-    else:
-        print(adb('shell', 'pidof', PKG), adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
-        print(adb('shell', 'logcat -d -b system,events,crash,main | grep -E "' + PKG + '|wm_|am_proc_died|am_low_memory|lowmemorykiller|START u0|DEBUG  " | tail -60')[-14000:])
-say(ok, 'release version opens and stays open')
-if not ok:
+ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
+if not ok:  # مين سكّرو، وليش؟
+    print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))
+    print(adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
     start(); time.sleep(12); say(front(), 'release version stays open the second time')
 say('FATAL EXCEPTION' not in adb('logcat', '-d'), 'no crash')
 tv = adb('shell', f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER {PKG}')
