@@ -24,8 +24,8 @@ def twaManifest = [
     applicationId: 'app.vercel.shu_fi_ma_fi.twa',
     hostName: 'shu-fi-ma-fi.vercel.app', // The domain being opened in the TWA.
     launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
-    name: 'شو في ما في', // The application name.
-    launcherName: 'شو في ما في', // The name shown on the Android Launcher.
+    name: 'شوفي مافي', // The application name.
+    launcherName: 'شوفي مافي', // The name shown on the Android Launcher.
     themeColor: '#0B3D52', // The color used for the status bar.
     themeColorDark: '#0B3D52', // The color used for the dark status bar.
     navigationColor: '#0B3D52', // The color used for the navigation bar.
