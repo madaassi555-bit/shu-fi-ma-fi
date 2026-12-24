@@ -1,0 +1,59 @@
+# شوفي مافي: notes for whoever edits this project
+
+Single-page game: everything is in `index.html` (one `<style>`, one `<script>`). It is played on an Android TV with the remote; phones join by QR (PeerJS). UI text is Lebanese Arabic.
+
+## The house animation style ("ستايل محطة 13")
+
+The owner loves the محطة 13 animations. **Every new game or moment uses the same style.** Do not invent another one: use the shared kit (search `fxShow` in `index.html`).
+
+The recipe, always in this order:
+
+1. **Fly** – the thing leaves its real place on the screen and flies to the middle (whoosh).
+2. **Suspense** – it shakes, slowly then fast, over a drum roll. Skip it (`ms:0`) for small moments.
+3. **Slam** – it opens with a slam, coloured rays and a small screen shake.
+4. **Verdict** – big short text, a funny line, a stamp, the right sound (good / bad / mid).
+5. **Back** – it flies back to where it came from, and the board changes with a pulse.
+
+| Function | Use it for |
+|---|---|
+| `fxShow({from,pre,html,tag,big,say,kind,c,ms,hold,stamp,snd,win,done})` | Any reveal. `from` = selector/element/rect it flies from, `pre` = closed look, `html` = opened look, `ms` = suspense, `hold` = time on screen |
+| `fxWin(players,{tag,say})` / `fxTWin(k,team)` | Winner of a game (crown) |
+| `fxVs(a,b,{tag,say})`, `fxPl(i)` | Two players or teams against each other |
+| `fxBanner(icon,big,small,{c,ms,snd})` | New phase or round, does not hide the screen |
+| `fxStamp(text,ok,ms)` | Quick yes/no |
+| `fxCard(title,small)`, `fxEm(emoji)`, `fxQM`, `fxAvs(list)` | Ready content for `pre`/`html` |
+| `fxClear()` | Drop everything (called on tab change; call it when the player already moved on) |
+| `M13S.*` | Sounds: `whoosh roll lid slam crash good bad mid cash horn gavel` |
+
+Rules:
+
+- Shows are queued, never block the game, and OK on the remote skips them. Start any clock *after* the show (`done`).
+- Timing: small moments 1–1.5 s, a reveal 2–3 s, a game winner up to 5 s. Longer suspense only for finals.
+- Funny lines come from a list through `pick('key',[...])`, so they do not repeat until all were used. Write at least 8.
+- In a table, points land row by row, then totals count up, then every overtake is shown one at a time (`trAnim`).
+
+## Speed on the TV (it is a weak device)
+
+- Animate only `transform` and `opacity`. No blur, no big masks, no endless animations outside a short show.
+- Never restyle the whole document on a key press. Check the remote stays under about 60 ms per press.
+- Must fit 1920×1080, 1280×720 and 960×540 without scrolling.
+
+## Remote and overlays
+
+- The main button of a screen gets one of the ids in the `best()` regex (`hzgo`, `abgo`, `trst`…). After a re-render, focus it again.
+- A full-screen overlay with buttons needs the class `m13ov` so the remote stays inside it.
+
+## Phones
+
+- Games publish through `PG={tab,id,pub,on}`. `pub()` **must include `id`**, otherwise phone messages are dropped. Never use a field named `t`.
+- Pictures go as data URLs under 200,000 characters and stay in memory only.
+
+## اختفي (live camera)
+
+- The camera phone calls the TV over WebRTC; if no video arrives in about 6 s it sends small JPEG frames instead.
+- Body detection runs on the phone with `lib/pose/` (MediaPipe, Apache-2.0). Our copy is modified: it never sends usage metrics. Redo that change if you update it (`flush` in `vision_bundle.mjs`).
+- The width of the picture given to the detector must be a multiple of 4 or it crashes. We use multiples of 16.
+
+## Every release
+
+Bump the cache name in `sw.js`, and add new posters to its list.
