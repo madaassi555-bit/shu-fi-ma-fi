@@ -69,6 +69,34 @@ def start():
 
 
 print(adb('shell', 'getprop ro.build.version.release; dumpsys webviewupdate | grep -i "current webview"; pm list features | grep -i leanback'))
+# DIAG (temporary): which version keeps a hold on Google's font provider, and when does Play services restart?
+def gms():
+    return adb('shell', 'cat /proc/uptime | cut -d" " -f1; pidof com.google.android.gms.persistent; pidof com.google.android.gms').replace('\n', ' ')
+
+
+def hold():
+    t = adb('shell', 'dumpsys activity providers').splitlines()
+    out_, on = [], False
+    for x in t:
+        if '* ContentProviderRecord' in x:
+            on = 'FontsProvider' in x
+        if on and ('->' in x or 'Connection' in x):
+            out_.append(x.strip())
+    return out_
+
+
+for v in ('2.15', '2.18', 'new', '2.15', '2.18', 'new'):
+    f = rel
+    if v != 'new':
+        f = f'/tmp/{v}.apk'
+        if not os.path.exists(f):
+            urllib.request.urlretrieve(f'https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/download/apk-v{v}/shu-fi-ma-fi.apk', f)
+    adb('uninstall', PKG); i = adb('install', '-r', f, t=180)
+    adb('logcat', '-c'); adb('shell', 'am', 'start', '-W', '-n', ACT)
+    for n in (3, 9, 12):
+        time.sleep(n); print('DIAG', v, i[-8:], 'front' if front() else 'GONE', '| gms', gms(), '| hold', [h for h in hold() if PKG in h or 'webview' in h], flush=True)
+    print('\n'.join('DIAG   ' + x[:260] for x in adb('shell', 'logcat -d -b main,system,events').splitlines() if ('am_kill' in x and PKG in x) or ('am_proc_died' in x and 'gms' in x) or 'cr_AndroidFont' in x or ('FontLookup' in x)), flush=True)
+adb('uninstall', PKG)
 # 1) فوق النسخة القديمة
 if os.path.exists(old):
     say('Success' in adb('install', '-r', old, t=180), 'old version installed')
