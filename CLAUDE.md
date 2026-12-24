@@ -32,6 +32,22 @@ Rules:
 - Funny lines come from a list through `pick('key',[...])`, so they do not repeat until all were used. Write at least 8.
 - In a table, points land row by row, then totals count up, then every overtake is shown one at a time (`trAnim`).
 
+## The look (grown-up: "ما تكون ولدية")
+
+The owner's family said the old look was childish. It was redone as a dark studio, like a film poster. Keep it that way:
+
+- **One deep colour per game** (the two colours in `GMX`/`BANX`, same as its poster), plus brass `--gold` and ivory `--ink`. No candy colours, no pastel, no bright purple or pink. Player colours are in `PAL` (old saved colours are changed by `PALO`).
+- **No toy faces or cute characters.** Posters (`img/post`, 480×720 for sections, 560×350 for small games) show one real object under one hard light: chess kings, a bell, a briefcase, a roulette wheel.
+- **Type:** Beiruti for titles and numbers, Tajawal for text. Both load `lib/fonts/icons.woff2` for emoji, so every emoji in the interface is a one-colour icon that takes the colour of the text. Write interface emoji **without** the variation selector U+FE0F, otherwise they come out coloured. A new emoji that is not in that font also comes out coloured: add it to the font or pick another.
+- **Coloured emoji only when they are the question** (flags, film and song puzzles, pictures, the camera games): the classes `cem emo pic hzface lvo`.
+- Small radius (6–12 px), soft shadows (never a hard `0 5px 0` edge), ivory main button, thin outline for the others, ivory letter tiles and cards, thin brass rays.
+
+## Question banks
+
+- `pick(key,list)` never repeats until the list is used up, and then keeps the most recent half out. Adding questions is the real fix for "we saw this already": keep every bank above 100.
+- `S.kid` («كبار / عيلة مع ولاد», players page) decides if the easy questions come (`KIDQ`, `KDRAW`). Default: grown-ups. Use `qList()` and `drawList()`, not `QALL` and `DRAW`.
+- «الأقرب» answers must be whole numbers: the TV pad has no decimal point.
+
 ## Speed on the TV (it is a weak device)
 
 - Animate only `transform` and `opacity`. No blur, no big masks, no endless animations outside a short show.
