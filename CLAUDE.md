@@ -32,15 +32,19 @@ Rules:
 - Funny lines come from a list through `pick('key',[...])`, so they do not repeat until all were used. Write at least 8.
 - In a table, points land row by row, then totals count up, then every overtake is shown one at a time (`trAnim`).
 
-## The look (grown-up: "ما تكون ولدية")
+## The look (ivory, walnut, brass)
 
-The owner's family said the old look was childish. It was redone as a dark studio, like a film poster. Keep it that way:
+The owner's family said an older look was childish ("ولدية"). Of the redesign that followed, the owner liked فرفطها and إنسان حيوان شي best ("mature") and asked for exactly that everywhere. So there is **one theme for posters and screens**:
 
-- **One deep colour per game** (the two colours in `GMX`/`BANX`, same as its poster), plus brass `--gold` and ivory `--ink`. No candy colours, no pastel, no bright purple or pink. Player colours are in `PAL` (old saved colours are changed by `PALO`).
-- **No toy faces or cute characters.** Posters (`img/post`, 480×720 for sections, 560×350 for small games) show one real object under one hard light: chess kings, a bell, a briefcase, a roulette wheel.
+- **One warm, evenly lit backdrop colour per game.** The poster, the screen background (`ambDraw`), the panels and the phones all use it. The colours are in `GMX`/`BANX` (first = light, second = deep). `ambTone(colour, luminance)` darkens any colour until text is readable on it: always go through it. No black screens, no neon, no candy colours, no pastel backgrounds.
+- **Three materials.** Walnut (`--tl`) = a normal tile. Ivory (`--ivory`) = what is chosen, letters, cards, the clock. Brass (`--brass`) = the main button. Red only as an accent.
+- **3D everywhere:** `img/post/<key>.webp` is the poster (480×720 for sections, 560×350 for small games), `img/post/w/<key>.webp` (1260×420, object on the left) is the banner inside the game (`ban`), `img/fx/` has the cube and the crown for the shows. A new game needs its poster and its banner, with ivory, walnut and brass objects on its own colour. No glossy black, no dark corners, no toy faces.
+- `banFit` gives the banner the free height of the screen, so the object is seen whole; it never makes the page scroll.
+- The TV sends its colour to the phones (`th` in `pushHost`); a phone without it stays on the default rust.
+- Player colours are in `PAL` (old saved colours are changed by `PALO`).
 - **Type:** Beiruti for titles and numbers, Tajawal for text. Both load `lib/fonts/icons.woff2` for emoji, so every emoji in the interface is a one-colour icon that takes the colour of the text. Write interface emoji **without** the variation selector U+FE0F, otherwise they come out coloured. A new emoji that is not in that font also comes out coloured: add it to the font or pick another.
 - **Coloured emoji only when they are the question** (flags, film and song puzzles, pictures, the camera games): the classes `cem emo pic hzface lvo`.
-- Small radius (6–12 px), soft shadows (never a hard `0 5px 0` edge), ivory main button, thin outline for the others, ivory letter tiles and cards, thin brass rays.
+- Small radius (6–14 px), soft shadows (`--lift`, never a hard `0 5px 0` edge), thin brass rays.
 
 ## Question banks
 
