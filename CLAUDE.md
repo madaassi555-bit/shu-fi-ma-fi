@@ -48,9 +48,9 @@ Rules:
 - Games publish through `PG={tab,id,pub,on}`. `pub()` **must include `id`**, otherwise phone messages are dropped. Never use a field named `t`.
 - Pictures go as data URLs under 200,000 characters and stay in memory only.
 
-## Camera games: تخبّى، قلّد الخيال، الحيط الماشي
+## Camera games (هزة, first group)
 
-One engine, three games. `HZ.g='hid'` and `HZ.cg` is `hide`, `shad` or `wall` (names and texts in `CGS`). To add a camera game, add an entry there plus what it shows and how it is judged; keep everything else.
+One engine, eight games. `HZ.g='hid'` and `HZ.cg` is `hide`, `shad`, `wall`, `mirr`, or one of the live ones `fruit`, `goal`, `laser`, `eat` (names and texts in `CGS`). To add a camera game, add an entry there plus what it shows and how it is judged; keep everything else.
 
 - **Flow of every round (the owner asked for this):** live view → 3-2-1 → flash, the picture becomes a printed photo → verdict stamp → sudden square zoom on each player's face (`hidFace`) → next. After the last round, a pile of the funniest faces (`hidMont`), then the winner.
 - **Orientation:** one player = phone upright, two players = phone sideways with the screen split in half. The TV layout follows (`.hdf.por`). If the phone's rotation lock is on, the phone reads gravity and sends `{c:'rot'}`; the picture is turned by us. There is also a manual button.
@@ -58,6 +58,10 @@ One engine, three games. `HZ.g='hid'` and `HZ.cg` is `hide`, `shad` or `wall` (n
 - The camera phone calls the TV over WebRTC; if no video arrives in about 6 s it sends small JPEG frames instead.
 - Body detection runs on the phone with `lib/pose/` (MediaPipe, Apache-2.0). Our copy is modified: it never sends usage metrics. Redo that change if you update it (`flush` in `vision_bundle.mjs`).
 - The width of the picture given to the detector must be a multiple of 4 or it crashes. We use multiples of 16.
+- **Live games** (`lv:1` in `CGS`, state `play`): the phone runs MediaPipe in video mode (`camLive`, one tracker per half of the screen) and sends `{c:'lm'}` about 15–25 times a second; the TV runs the game (`LVG[cg]`: `init`, `tick`, `lm`). Units: 1 = picture height, x from 0 to `ar`. Everything that moves is an element moved with `transform` (`lvEl`, `lvAt`), never canvas or layout. `lvShot` takes the funny picture once, at an exciting moment.
+- لقّط بتمّك uses the face model (`face_landmarker.task`, loaded only for that game). The other games use the pose model.
+- Any new live game must be checked with a good player and with somebody standing still: standing still should score about zero.
+- المراية is two shots in one turn (`HZ.mp` 0 = inventor, 1 = copier). Clear timers between them (`hdStop`), or the first shot's fallback ends the second.
 - Face jokes stay light: captions about the moment, never about how somebody looks.
 
 ## Every release
