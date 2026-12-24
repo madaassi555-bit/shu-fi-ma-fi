@@ -63,6 +63,13 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 - The main button of a screen gets one of the ids in the `best()` regex (`hzgo`, `abgo`, `trst`…). After a re-render, focus it again.
 - A full-screen overlay with buttons needs the class `m13ov` so the remote stays inside it.
 
+## Tournament (البطولة)
+
+- **The judge is one of the players.** They do not play, and they get exactly what the winning team gets (the owner's rule). It applies to فريقان وحكم, وحش الـ600 and مافيا (`trJk`); `trJd(k)` says who it is, `trRes` gives the points.
+- The TV asks «مين الحكم؟» before each of these games (`trJbar`) and forgets the answer after it (`trJ0`), so the same person does not judge every time. The judge does not count as a winner of the game, and a «رهان» card comes back to them.
+- The judge's phone gets a button «أنا الحكم بهاللعبة», and after it «رجّعني <name>» (`jg` in `pushHost`).
+- The winner of a game is decided on the points before the doubles and boosts.
+
 ## Phones
 
 - Games publish through `PG={tab,id,pub,on}`. `pub()` **must include `id`**, otherwise phone messages are dropped. Never use a field named `t`.
