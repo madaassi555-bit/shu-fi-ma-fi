@@ -67,3 +67,7 @@ One engine, eight games. `HZ.g='hid'` and `HZ.cg` is `hide`, `shad`, `wall`, `mi
 ## Every release
 
 Bump the cache name in `sw.js`, and add new posters to its list.
+
+## The logo
+
+The name on the wheel, purple to teal (master: `android/logo-1024.png`). It lives in `icon-*.png`, `apple-touch-icon.png`, `android/store_icon.png` and `android/app/src/main/res` (`ic_launcher`, `ic_maskable`, `splash`, and `banner` for the TV home screen). When it changes, replace all of them and raise the `?v=` on the icon links in `manifest.json`, `index.html` and `sw.js`, otherwise installed copies keep the old picture. The Android picture only changes with a new APK.
