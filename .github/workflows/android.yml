@@ -96,5 +96,5 @@ jobs:
         run: |
           TAG="apk-v${VERSION_NAME}"
           NOTE="APK للأندرويد – نزّلو وافتحو وركّبو. (version ${VERSION_NAME}, key: ${KIND}, SHA256 ${FP})"
-          gh release create "$TAG" shu-fi-ma-fi.apk --title "شو في ما في – Android ${VERSION_NAME}" \
+          gh release create "$TAG" shu-fi-ma-fi.apk --title "شوفي مافي – Android ${VERSION_NAME}" \
             --notes "$NOTE" --target "$GITHUB_SHA" --latest
