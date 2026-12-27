@@ -7964,7 +7964,8 @@ function ambSet(p,t){const [a,b0]=p,b=hexLum(b0)<.05?hexMix(b0,a,.6):b0;document
  clearInterval(ambF);const o=ambP;ambP=[a,b];if(!o||PPR){ambDraw(a,b);return}let n=0;ambF=setInterval(()=>{n++;ambDraw(hexMix(o[0],a,n/5),hexMix(o[1],b,n/5));if(n>=5)clearInterval(ambF)},50)}
 if(!phoneHash()){const o=document.createElement('canvas');o.className='amb';o.width=48;o.height=27;o.setAttribute('aria-hidden','true');ambC=o.getContext('2d',{alpha:false});document.body.prepend(o);
  // الكروم فيه يمحي الكانفس وقت تطلع من اللعبة، وبترجع الخلفية سودا: منرسمها من جديد
- {const re=()=>{if(ambP&&!document.hidden)try{ambDraw(...ambP)}catch(e){}};o.addEventListener('contextrestored',re);document.addEventListener('visibilitychange',()=>{re();setTimeout(re,600)})}
+ // (كانفس جديد: القديم بيضلّ ميّت حتّى لو رسمنا عليه)
+ {const re=()=>{if(!ambP||document.hidden)return;try{const c=ambC.canvas,n=c.cloneNode();ambC=n.getContext('2d',{alpha:false});ambDraw(...ambP);c.replaceWith(n)}catch(e){}};document.addEventListener('visibilitychange',()=>{re();setTimeout(re,700)})}
  $('#plban').innerHTML=ban('players',"Who's playing?","Pick how many players and type the names. They're saved.");document.body.classList.add('st');
  let w=0;new MutationObserver(()=>{if(w)return;w=1;setTimeout(()=>{w=0;ambSync()},100)}).observe($('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-k']})}
 // تابات
