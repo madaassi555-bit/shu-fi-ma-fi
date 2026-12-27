@@ -16,7 +16,7 @@ name: Android APK
 on:
   push:
     branches: [main, 'claude/**']   # other branches: build only, release only from main
-    paths: ['android/**', '.github/workflows/android.yml', 'index.html', 'pics.json', 'manifest.json', 'img/**', 'lib/**']
+    paths: ['android/**', '.github/workflows/android.yml', 'index.html', 'en.html', 'pics.json', 'manifest.json', 'img/**', 'lib/**']
   workflow_dispatch:
 
 permissions:
