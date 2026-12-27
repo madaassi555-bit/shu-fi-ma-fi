@@ -18,6 +18,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -77,10 +78,12 @@ class OldEngine extends LinearLayout {
         text(card, en
                 ? "The game is drawn by a part of Android called \"Android System WebView\": " + what
                         + ".\n\n1. Press the button and update it from Google Play.\n"
-                        + "2. Come back and open the game."
+                        + "2. Come back and open the game.\n"
+                        + "No update? Install the other version of the game, \"with Chrome\"."
                 : "اللعبة بتنعرض بقطعة من الأندرويد اسمها «Android System WebView»: " + what
                         + ".\n\n1. اكبسوا الزرّ وحدّثوها من Google Play.\n"
-                        + "2. ارجعوا افتحوا اللعبة.", 4, Typeface.DEFAULT);
+                        + "2. ارجعوا افتحوا اللعبة.\n"
+                        + "ما في تحديث؟ ركّبوا النسخة التانية من اللعبة: «شوفي مافي كروم».", 4, Typeface.DEFAULT);
 
         LinearLayout row = new LinearLayout(c);
         row.setGravity(Gravity.CENTER);
@@ -88,7 +91,10 @@ class OldEngine extends LinearLayout {
         card.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         Button up = button(row, en ? "Update it" : "حدّثوها", 0xFFE0A93B, 0xFF2A160B);
-        up.setOnClickListener(v -> store());
+        up.setOnClickListener(v -> {
+            if (!store()) Toast.makeText(c, en ? "Google Play is not on this TV"
+                    : "Google Play مش موجود عهالتلفزيون", Toast.LENGTH_LONG).show();
+        });
         button(row, en ? "Open in the browser" : "افتحوا بالمتصفّح", 0xFF40220F, 0xFFF3EAD3)
                 .setOnClickListener(v -> browser.run());
         up.setFocusableInTouchMode(true);
@@ -106,11 +112,14 @@ class OldEngine extends LinearLayout {
         return v.matches("\\d{1,4}") ? Integer.parseInt(v) : 0;
     }
 
-    private void store() {
+    private boolean store() {
         PackageInfo p = Build.VERSION.SDK_INT >= 26 ? WebView.getCurrentWebViewPackage() : null;
         // بأندرويد 7 لـ9 الكروم نفسو ممكن يكون هوي المحرّك
         String id = p != null && "com.android.chrome".equals(p.packageName) ? p.packageName : GOOGLE;
-        if (!go("market://details?id=" + id)) go("https://play.google.com/store/apps/details?id=" + id);
+        boolean ok = go("market://details?id=" + id)
+                || go("https://play.google.com/store/apps/details?id=" + id);
+        android.util.Log.i("ShuFiMaFi", "update button, store opened: " + ok);
+        return ok;
     }
 
     private boolean go(String url) {

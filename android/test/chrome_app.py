@@ -50,8 +50,8 @@ r = adb('install', '-r', apk, t=180); say('Success' in r, 'installs', '' if 'Suc
 adb('logcat', '-c'); start(); time.sleep(2); shot('chrome-1-start'); time.sleep(28); t = top()
 say(CH in t, 'opens straight in Chrome, no question', t[-110:]); shot('chrome-2-home')
 x = screen()
-say('url_bar' not in x and 'toolbar' not in x, 'no address bar', ' '.join(sorted(set(re.findall(CH + r':id/(\w+)', x))))[:200])
-say(re.search('شو|الدولاب|البطولة', x) is not None, 'the game is on the screen')
+say(CH in t and 'url_bar' not in x and 'toolbar' not in x, 'no address bar', ' '.join(sorted(set(re.findall(CH + r':id/(\w+)', x))))[:200])
+say(CH in t and re.search('الدولاب|البطولة', x) is not None, 'the game is on the screen')
 for k in ('DPAD_DOWN', 'DPAD_LEFT', 'DPAD_CENTER'):
     adb('shell', 'input', 'keyevent', 'KEYCODE_' + k); time.sleep(1)
 time.sleep(2); shot('chrome-3-remote')
