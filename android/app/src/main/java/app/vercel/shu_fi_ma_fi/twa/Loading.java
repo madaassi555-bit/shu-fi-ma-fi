@@ -223,7 +223,7 @@ class Loading extends ViewGroup {
     /** اللعبة جاهزة: منخلّص الخبطات، ومنفتح الورق. */
     void open(Runnable end) {
         long wait = Math.max(0, landed - SystemClock.uptimeMillis());
-        bar.to(1, wait + 150);
+        bar.to(1, wait + 100);
         postDelayed(() -> {
             if (over) return;
             over = true;
@@ -239,12 +239,12 @@ class Loading extends ViewGroup {
                         .setInterpolator(new DecelerateInterpolator()).withEndAction(null).start();
             }
             for (View v : side) v.animate().alpha(0).setDuration(180).withEndAction(null).start();
-            postDelayed(end, 640);
-        }, wait + 200);
+            postDelayed(end, 480);
+        }, wait + 60);
     }
 
     private static void leave(View v, float y) {
-        v.animate().translationY(y).setStartDelay(0).setDuration(600)
+        v.animate().translationY(y).setStartDelay(0).setDuration(450)
                 .setInterpolator(new AccelerateInterpolator(1.6f)).withEndAction(null).start();
     }
 

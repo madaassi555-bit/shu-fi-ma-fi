@@ -106,6 +106,15 @@ public class LauncherActivity extends Activity {
         }
 
         // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف الشاشة شي ثانية عالتلفزيونات الضعيفة
+        // تحميل المحرّك نفسه بيبلّش من هلّق على جنب، والورق عم ينرسم
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            try {
+                WebSettings.getDefaultUserAgent(app);
+            } catch (RuntimeException ignored) {
+                // ما في WebView: openGame بيفتح المتصفّح
+            }
+        }).start();
         keep = getPreferences(MODE_PRIVATE);
         loading = new Loading(this, keep);
         root.addView(loading, new FrameLayout.LayoutParams(

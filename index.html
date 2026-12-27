@@ -1494,9 +1494,9 @@ button:active{transform:scale(.96)}
 /* Loading screen: first thing on the page, opens like a curtain when the game is ready. The app opens with its own copy (Loading.java); this one is for reloads there. English lines: tools/en/patch.js */
 (function(){var d=document,t0=Date.now(),seen=0,mark=function(){try{sessionStorage.ldr=1}catch(e){}};try{seen=sessionStorage.ldr}catch(e){}
 /* fonts and every picture on the screen are ready (or ms passed) */
-window.ldW=function(ms){var U={},q=d.querySelectorAll('#gmTab *,#app>header *,body,#app');[].forEach.call(q,function(n){var r=n.getBoundingClientRect();if(!r.width||r.top>innerHeight||r.left>innerWidth||r.right<0)return;var c=getComputedStyle(n);if(n.currentSrc)U[n.currentSrc]=1;(c.backgroundImage.match(/url\("[^"]+/g)||[]).forEach(function(u){U[u.slice(5)]=1})});
+window.ldW=function(ms){var U={},T=[d.fonts?d.fonts.ready:0],q=d.querySelectorAll('#gmTab *,#app>header *,body,#app');[].forEach.call(q,function(n){var r=n.getBoundingClientRect();if(!r.width||r.top>innerHeight||r.left>innerWidth||r.right<0)return;var c=getComputedStyle(n);if(n.src&&r.top<innerHeight*.75)T.push(n.decode().catch(function(){}));(c.backgroundImage.match(/url\("[^"]+/g)||[]).forEach(function(u){U[u.slice(5)]=1})});
 if(d.body.classList.contains('ppr'))['tex','mid','home','iv'].forEach(function(k){U['/img/clg/'+k+'.webp']=1});
-return Promise.race([Promise.all([d.fonts?d.fonts.ready:0].concat(Object.keys(U).map(function(u){var i=new Image;i.src=u;return i.decode().catch(function(){})}))),new Promise(function(r){setTimeout(r,ms)})])};
+return Promise.race([Promise.all(T.concat(Object.keys(U).map(function(u){var i=new Image;i.src=u;return i.decode().catch(function(){})}))),new Promise(function(r){setTimeout(r,ms)})])};
 if(window.ShoofeeApp&&!seen){window.ldX=mark;return}
 var L=['عم منحمّي الدولاب…','عم منخبّي الأجوبة عن الغشّاشين…','عم مندوّر عالريموت تحت الكنباية…','القهوة عالنار، دقيقة وواصلة…','عم منذكّر الحكم يكون عادل…','عم منلمّع الكاس للفايز…','تيتا عم تراجع الأسئلة…','عم منقنع الخسران إنها مجرّد لعبة…','جيبوا البزورات، قرّبنا…','مين أخد محلّي عالكنباية؟','عم منعدّ اللاعبين… واحد بعدو بالمطبخ…','سامحونا يا جيران، رح يعلى الصوت…','خدوا نفس، رح نبلّش…','عم منجرّب الجرس… زابط!'],k=0;
 try{k=+localStorage.ldn||0;localStorage.ldn=(k+3)%L.length}catch(e){}
