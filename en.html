@@ -1389,6 +1389,7 @@ body.ppr,.ppr :is(.pp){--ink:#2a1a10;--mut:#5b4735;--gt:#96281f;--mt:#1d6548;--r
 .ppr .fft{border:0;border-radius:2px;background:url(/img/clg/tx.webp) 0 0/300px,color-mix(in srgb,var(--c) 72%,#3a0d08);box-shadow:var(--lift)}
 .ppr .fft:first-child{rotate:-.5deg}.ppr .fft:last-child{rotate:.5deg}
 .ppr .ffmid,.ppr .slot .f span{background:url(/img/clg/bst.webp) center/100% 100% no-repeat;box-shadow:none;border:0;color:#2a1a10}
+.ppr .trmn i{color:#8f2f22}.ppr .trr em.d,.ppr .trr s.neg{color:#a5323a}.ppr .trwarn{color:#8f2f22}
 .ppr .ffmid:has(.w6turn){background:none;border:0 solid transparent;border-image:url(/img/clg/br.webp) 40 fill/22px/6px}
 .ppr .w6pick h2{width:fit-content;margin-inline:auto;padding:1px 18px;color:#fbf1de;border:0 solid transparent;border-image:url(/img/clg/wa.webp) 40 fill/18px/6px}
 .ppr .slot .f{background:var(--wal);border:0;border-radius:2px;box-shadow:var(--lift)}.ppr .slot .b{background:var(--ivory);color:#2a1a10;border:0;border-radius:2px;box-shadow:var(--lift)}
@@ -1454,6 +1455,7 @@ button:active{transform:scale(.96)}
  #wheelTab .row button{min-height:32px;padding:2px 6px;font-size:14px;white-space:nowrap}#hbTab .pgset{padding-bottom:0}#hbTab .l{margin:2px 0 1px}#hbTab .row{margin-top:3px}.abset .abscn{padding:4px 12px}.abset .abscn p{line-height:1.25}
  #board .pl{padding-block:5px}#board .av{width:38px;height:38px;font-size:20px}.fqs{min-height:29px;padding-block:3px}.fqin input{padding-block:6px}
  .pgbd{gap:3px}.pgbd .av{width:22px;height:22px;font-size:12px;border-width:1px}.pgbd>span{gap:3px;padding:1px 7px 1px 2px;font-size:13px}.pgbd .pgrst{min-height:26px;padding:0 8px;font-size:12px}#hbTab .pgset .chips .chip{padding-inline:7px}#hbTab .pgset .chips{gap:4px}
+ .gmpl button{padding-inline:5px!important;font-size:12px}.gmpl .gmturn{padding:.1em .4em}#app .trmn{margin-top:3px;gap:2px 10px;font-size:13px}.trmn .av{width:18px;height:18px;font-size:10px}.gmpl>div{gap:3px}.gmpl .l{font-size:12.5px;padding-inline:6px}.trtms{gap:6px}.trtms>div{padding:3px 8px 4px}.trtms button{min-height:28px;padding-block:1px}
  .ffset{row-gap:3px;padding-block:3px}.ffset .ban,.ffset .ban[class]{min-height:0;padding-block:3px}.ffset .ban h2{font-size:23px}#app>section[data-bg] .ffset .ban .note,.ffset>.note:last-child{display:none}.ffset .ffteams{gap:8px}.ffset .ffteam{padding:3px 8px}.ffset .ffteam input{font-size:17px;padding-block:1px;margin-bottom:3px;min-height:0}.ffset .tphoto{padding:2px 8px;margin-bottom:3px}.ffset .tphoto small{font-size:12px}.ffset .tphoto .cam{font-size:17px}.ffset .chip{min-height:26px;font-size:13px;padding:0 9px}.ffset .chips{gap:4px}.ffset .seg button,.ffset>.row button{min-height:27px!important;padding-block:1px;font-size:14px!important}.ffset .l{font-size:14px}.ffset .jstat{margin-top:0;font-size:13px}.ffset .jstat button{min-height:26px!important;padding-block:0!important;font-size:12px}
  .pgset :is(.seg,.row) button{white-space:nowrap;padding-inline:6px}.pgset .chip{min-height:27px;padding:1px 9px;font-size:13px}.pgset .pgbd{margin:2px 0}
 }
@@ -6129,7 +6131,7 @@ function cnRender(){const el=$('#cnv');if(!el||!cnOn())return;
   <div class="cnhow">
    <div><b>🎯 The goal</b><p>There are 25 words on the screen. Each team has hidden words among them. The first team to reveal all its words wins.</p></div>
    <div><b>👑 The judge</b><p>Each team has one judge who knows the colour of every word. They give their team <b>one word + a number</b>, for example "sea 2" means two words have to do with the sea.</p></div>
-   <div><b>🙋 The team</b><p>talks it over and reveals one word at a time. Right? Keep going (up to the number +1). A neutral word or the other team's? The turn ends.</p></div>
+   <div><b>🙋 The team</b><p>Talks it over and reveals one word at a time. Right? Keep going (up to the number +1). A neutral word or the other team's? The turn ends.</p></div>
    <div><b>💣 Watch out!</b><p>One word is burnt. Whoever reveals it loses right away!</p></div>
    <div><b>📺 On the TV</b><p>The words, whose turn it is, the clue, and how many are left. With the remote: OK once to pick, OK again to reveal.</p></div>
    <div><b>📱 On the phone</b><p>The judge sees the colour key and sends the clue. The team marks words and reveals them from their phones. No phones? The judge looks at the key on the TV while the others close their eyes.</p></div>
@@ -7530,8 +7532,8 @@ function trChip(){const c=$('#trchip'),g=$('#trgo');if(!c)return;const here=trOn
 // ---- حكي ----
 const trB=i=>`<b style="--c:${COLORS[i]};color:var(--ct,${COLORS[i]})">${N(i)}</b>`,trR=a=>a[rnd(0,a.length-1)];
 function trTalk(){const {p,o}=trRank(),n=o.length,a=o[0],b=o[1],z=o[n-1],d=p[a]-p[b],L=[],lg=TR.log,left=TR.ls.length-lg.length;
- if(d===0)L.push(`${trB(a)} and ${trB(b)} are neck and neck! 🥵`);else if(d<=60)L.push(trR([`${trB(a)} is first, but ${trB(b)} is breathing down their neck: only ${d} points! 😰`,`${d} points between ${trB(a)} and ${trB(b)}. One game can flip it.`]));else L.push(trR([`${trB(a)} is relaxing at the top, ${d} ahead. Someone stop them! 😤`,`${trB(a)} is running away, ${d} points ahead of ${trB(b)}.`]));
- if(n>2){const dz=p[o[n-2]]-p[z];L.push(dz<=60?`It's hot at the bottom: ${trB(z)} needs ${dz+1} points to pass ${trB(o[n-2])}.`:trR([`${trB(z)} is exploring the bottom of the table 🤿`,`${trB(z)}, there's still hope… in theory 😅`,`${trB(z)} is saving the best for last 🤫`]))}
+ if(d===0)L.push(`${trB(a)} and ${trB(b)} are neck and neck! 🥵`);else if(d<=60)L.push(trR([`${trB(a)} is first, but ${trB(b)} is breathing down their neck, just ${d} behind! 😰`,`${d} points between ${trB(a)} and ${trB(b)}. One game can flip it.`]));else L.push(trR([`${trB(a)} is relaxing at the top, ${d} ahead. Someone stop them! 😤`,`${trB(a)} is running away, ${d} points ahead of ${trB(b)}.`]));
+ if(n>2){const dz=p[o[n-2]]-p[z];L.push(dz<=60?`It's hot at the bottom: ${trB(z)} needs just ${dz+1} more to pass ${trB(o[n-2])}.`:trR([`${trB(z)} is exploring the bottom of the table 🤿`,`${trB(z)}, there's still hope… in theory 😅`,`${trB(z)} is saving the best for last 🤫`]))}
  if(lg.length&&(lg[lg.length-1].cs||[]).length>1)L.push("🎁 The cards messed everything up!");
  if(lg.length>1){const w=pgAll().find(i=>lg.slice(-2).every(l=>l.w.includes(i)));if(w!==undefined)L.push(`🔥 ${trB(w)} won the last two games!`)}
  if(left>0&&left<=2)L.push(left===1&&TR.x2?`The last game, and all its points are doubled: even ${trB(z)} can flip it! 👀`:`${left===1?"One game":"Two games"} left, and there's no limit on points. ${trB(z)}, there's still time! 👀`);return L}
