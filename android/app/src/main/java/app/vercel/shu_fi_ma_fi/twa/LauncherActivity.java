@@ -143,7 +143,8 @@ public class LauncherActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setBackgroundColor(Color.TRANSPARENT);
-        // ما منرسم اللعبة وهيي عم تتحمّل: بيوقّف حركة شاشة التحميل عالأجهزة الضعيفة
+        // ما منرسم اللعبة قبل loaded(): بيوقّف طيران الكلمات عالأجهزة الضعيفة. وبعدها لازم تنرسم،
+        // لأنّو الصفحة يلّي ما بتنرسم بتنام وبتتأخّر
         if (loading != null) web.setAlpha(0);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
@@ -165,22 +166,22 @@ public class LauncherActivity extends Activity {
         return m.find() ? Integer.parseInt(m.group(1)) : 0;
     }
 
-    /** اللعبة جاهزة: منرسمها ورا الورق، وبس تكمل صورها منفتح. */
+    /** اللعبة وصورها جاهزين: بس تنرسم ورا الورق منفتح، وما مننطر كتير. */
     private void show() {
         if (loading == null) return;
         if (web == null) {
             hideLoading();
             return;
         }
-        loading.progress(90);
+        loading.progress(100);
         web.setAlpha(1);
         web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
             @Override
             public void onComplete(long id) {
-                ui.postDelayed(LauncherActivity.this::hideLoading, 450);
+                ui.postDelayed(LauncherActivity.this::hideLoading, 200);
             }
         });
-        ui.postDelayed(this::hideLoading, 3000);
+        ui.postDelayed(this::hideLoading, 1400);
     }
 
     private void hideLoading() {
@@ -361,6 +362,14 @@ public class LauncherActivity extends Activity {
         @JavascriptInterface
         public String version() {
             return BuildConfig.VERSION_NAME;
+        }
+
+        /** الكود خلص وصور الرئيسية عم تتحضّر: من هون منرسم الصفحة ورا الورق. */
+        @JavascriptInterface
+        public void loaded() {
+            ui.post(() -> {
+                if (web != null) web.setAlpha(1);
+            });
         }
 
         @JavascriptInterface
