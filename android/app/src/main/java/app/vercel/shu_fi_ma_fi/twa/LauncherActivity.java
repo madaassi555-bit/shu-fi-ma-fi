@@ -143,6 +143,8 @@ public class LauncherActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setBackgroundColor(Color.TRANSPARENT);
+        // ما منرسم اللعبة وهيي عم تتحمّل: بيوقّف حركة شاشة التحميل عالأجهزة الضعيفة
+        if (loading != null) web.setAlpha(0);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
@@ -163,10 +165,29 @@ public class LauncherActivity extends Activity {
         return m.find() ? Integer.parseInt(m.group(1)) : 0;
     }
 
+    /** اللعبة جاهزة: منرسمها ورا الورق، وبس تكمل صورها منفتح. */
+    private void show() {
+        if (loading == null) return;
+        if (web == null) {
+            hideLoading();
+            return;
+        }
+        loading.progress(90);
+        web.setAlpha(1);
+        web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
+            @Override
+            public void onComplete(long id) {
+                ui.postDelayed(LauncherActivity.this::hideLoading, 450);
+            }
+        });
+        ui.postDelayed(this::hideLoading, 3000);
+    }
+
     private void hideLoading() {
         final Loading l = loading;
         if (l == null) return;
         loading = null;
+        if (web != null) web.setAlpha(1);
         l.open(() -> root.removeView(l));
     }
 
@@ -344,7 +365,7 @@ public class LauncherActivity extends Activity {
 
         @JavascriptInterface
         public void ready() {
-            ui.postDelayed(LauncherActivity.this::hideLoading, 350);
+            ui.post(LauncherActivity.this::show);
             new Thread(LauncherActivity.this::lookForUpdate).start();
         }
 

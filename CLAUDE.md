@@ -138,7 +138,7 @@ Bump the cache name in `sw.js`, and add new posters to its list.
 
 ## The loading screen
 
-Red paper and a gold star, the four words fly in and slam, game objects pop at the sides, a funny line under a progress bar, then the paper opens like a curtain. It exists twice, keep both the same: `#ldr` in `index.html` (inline script right after `<body>`, closed by `ldX()` at the end of the main script) for browsers and phones, and `Loading.java` for the first start of the app (closed by `APP.ready()`). Pictures: `img/clg/ld/` (small on purpose, they load before everything). The funny lines are in three places: `index.html`, `Loading.java`, and the English ones in `tools/en/patch.js`. `APP.lang` tells the app which language to open with next time.
+Red paper and a gold star, the four words fly in and slam, game objects pop at the sides, a funny line under a progress bar, then the paper opens like a curtain. It exists twice, keep both the same: `#ldr` in `index.html` (inline script right after `<body>`, closed by `ldX()` at the end of the main script) for browsers and phones, and `Loading.java` for the first start of the app (closed by `APP.ready()`; the WebView is not drawn until then, otherwise the movement freezes, and the paper opens only after the pictures are painted, `ldW`). Pictures: `img/clg/ld/` (small on purpose, they load before everything). The funny lines are in three places: `index.html`, `Loading.java`, and the English ones in `tools/en/patch.js`. `APP.lang` tells the app which language to open with next time.
 
 ## The logo
 

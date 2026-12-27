@@ -207,7 +207,8 @@ class Loading extends ViewGroup {
         if (over) return;
         line.animate().alpha(0).translationY(-1.5f * u).setDuration(180).withEndAction(() -> {
             if (over) return;
-            line.setText(lines[said++ % lines.length]);
+            // النقط التلاتة بهالخطّ بتطلع نقطة وحدة
+            line.setText(lines[said++ % lines.length].replace("…", "..."));
             line.setTranslationY(2 * u);
             line.animate().alpha(1).translationY(0).setDuration(240).start();
         }).start();
