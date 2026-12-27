@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// نسخة الكروم: ما فيها اللعبة، بتفتح الموقع بكل الشاشة عن طريق الكروم (Trusted Web Activity).
+// للتلفزيونات يلّي محرّك عرضها قديم. دايماً عآخر نسخة من الموقع، فما بدها تحديث.
+android {
+    namespace 'app.vercel.shu_fi_ma_fi.chrome'
+    compileSdk 36
+    defaultConfig {
+        // Its own id, so both apps can be installed. It is also in /.well-known/assetlinks.json:
+        // without that Chrome shows its address bar.
+        applicationId 'app.vercel.shu_fi_ma_fi.chrome'
+        minSdk 24
+        targetSdk 36
+        versionCode((System.getenv('VERSION_CODE') ?: '2') as int)
+        versionName(System.getenv('VERSION_NAME') ?: '2.0')
+    }
+    // نفس الأيقونة وصورة التلفزيون
+    sourceSets.main.res.srcDirs = ['src/main/res', '../app/src/main/res']
+    signingConfigs {
+        release {
+            if (System.getenv('KEYSTORE_FILE')) {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD') ?: System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            if (System.getenv('KEYSTORE_FILE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}

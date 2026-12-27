@@ -147,6 +147,10 @@ Its sound (slams, pops, a darbuka beat while it loads, a hit when the curtain op
 
 The four words شو في ما في on torn paper pieces, red paper with a gold star above, cream paper below (master: `android/logo-1024.png`). It lives in `icon-*.png`, `apple-touch-icon.png`, `android/store_icon.png` and `android/app/src/main/res` (`ic_launcher`, `ic_maskable`, and `banner` for the TV home screen); its four words are also `img/clg/ld/t1..t4.webp`. When it changes, replace all of them and raise the `?v=` on the icon links in `manifest.json`, `index.html` and `sw.js`, otherwise installed copies keep the old picture. The Android picture only changes with a new APK.
 
+## The three versions (the owner asked for exactly these)
+
+1. The website. 2. `android/app` → `shu-fi-ma-fi.apk`, standalone, nothing to do with Chrome. 3. `android/chrome` → `shu-fi-ma-fi-chrome.apk`, opens the live site in full screen through Chrome (Trusted Web Activity), for TVs whose WebView is too old for the second. It has its own id (`app.vercel.shu_fi_ma_fi.chrome`), so both can be installed; the id and the signing key are in `.well-known/assetlinks.json`, without them Chrome shows its address bar. It has no `APP` bridge, needs internet, and is always on the newest site, so it needs no update. Every release publishes both APKs.
+
 ## The Android app
 
 Standalone: the game files are packed into the APK (`copyGame` in `android/app/build.gradle`) and shown in the app's own WebView (`LauncherActivity.java`). It never loads the website; the site address is only the origin and what the QR shows, so phones join from their browser.
@@ -154,5 +158,6 @@ Standalone: the game files are packed into the APK (`copyGame` in `android/app/b
 - In the game, `APP` (`window.ShoofeeApp`, null in a browser) is the bridge: `ready exit say update version lang`. Java calls `appBack()` (Back button), `appNew(v)` and `appUp(text)` (update button).
 - WebView has no `wakeLock`, `speechSynthesis`, install prompt or service worker: anything like that needs a native answer in the bridge.
 - A change to the game reaches the TV only with a new APK. Every push to `main` that touches the game builds one, and the app shows «حدّث اللعبة». Phones always run the live site, so keep the messages between TV and phones compatible with the previous app version.
+- The WebView is the TV's own (Android System WebView) and must be Chrome 88 or newer (`MIN_ENGINE`). On an older or missing one the app shows `OldEngine` (what is wrong, a button to update it in Google Play, the browser as second choice). It never jumps to a browser by itself: the owner took that for a broken app. `android/test/tv_old.py` checks it on an Android 9 TV.
 - `lib/pose` is left out of the APK (phones only). Everything else the TV needs must be in `index.html`, `img/`, `lib/` or `pics.json`; nothing from other hosts.
 - Branch pushes run `android/test/tv.py` on an Android TV emulator. Read its report and pictures in the `apk-test` pre-release.

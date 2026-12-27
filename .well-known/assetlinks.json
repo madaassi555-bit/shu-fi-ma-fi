@@ -11,5 +11,17 @@
         "2B:75:BD:2C:A8:FA:94:97:E4:58:BA:C1:35:53:01:7D:A5:B7:7E:BD:89:09:4A:1A:1F:B6:82:70:C7:5F:B0:82"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.shu_fi_ma_fi.chrome",
+      "sha256_cert_fingerprints": [
+        "2B:75:BD:2C:A8:FA:94:97:E4:58:BA:C1:35:53:01:7D:A5:B7:7E:BD:89:09:4A:1A:1F:B6:82:70:C7:5F:B0:82"
+      ]
+    }
   }
 ]

@@ -1553,7 +1553,7 @@ addEventListener('load',function(){setTimeout(ldX,3000)});addEventListener('erro
     <p class="note" style="margin:0 0 6px">اللعبة ما بتعيد أيّ سؤال لحتّى يخلصوا كلّن. الرقم الأخضر = قدّيش بعد في جديد.</p>
     <div class="bank" id="bank"></div>
     <div class="row"><button class="ghost" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
-    <div class="row" id="apkrow" hidden><a class="ghost" style="text-decoration:none;text-align:center;padding:12px 16px;border-radius:14px;display:block;flex:1" href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk">📲 نزّل تطبيق الأندرويد</a></div>
+    <div class="row" id="apkrow" hidden><a class="ghost" style="text-decoration:none;text-align:center;padding:12px 16px;border-radius:14px;display:block;flex:1" href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk">📲 نزّل تطبيق الأندرويد</a><a class="ghost" style="text-decoration:none;text-align:center;padding:12px 16px;border-radius:14px;display:block;flex:1" href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk">📺 نسخة الكروم (للتلفزيونات القديمة)</a></div>
   </section>
 
   <section id="wheelTab" class="hidden">
@@ -8100,7 +8100,11 @@ function ambSet(p,t){const [a,b0]=p,b=hexLum(b0)<.05?hexMix(b0,a,.6):b0;document
  // الألوان بس عاللي بيستعملها، مش عكل الصفحة
  const sec=$('#'+t);if(PPR){const e=document.body.style;e.setProperty('--a',a);e.setProperty('--wd','#efe4cd');e.setProperty('--tl','#d9c197');e.setProperty('--on','#fbf1de')}else [$('#app>header'),$('.tabs'),sec&&!sec.querySelector('#gmhero')?sec:null].forEach(e=>{if(!e)return;e.style.setProperty('--a',a);e.style.setProperty('--al',hexMix(a,'#fff3dc',.6));e.style.setProperty('--wd',wd);e.style.setProperty('--tl',tl);e.style.setProperty('--on',hexLum(a)>.2?'#0c0a07':'#ffffff')});
  clearInterval(ambF);const o=ambP;ambP=[a,b];if(!o||PPR){ambDraw(a,b);return}let n=0;ambF=setInterval(()=>{n++;ambDraw(hexMix(o[0],a,n/5),hexMix(o[1],b,n/5));if(n>=5)clearInterval(ambF)},50)}
-if(!phoneHash()){const o=document.createElement('canvas');o.className='amb';o.width=48;o.height=27;o.setAttribute('aria-hidden','true');ambC=o.getContext('2d',{alpha:false});document.body.prepend(o);$('#plban').innerHTML=ban('players','مين عم يلعب؟','نقّي كم لاعب واكتب الأسامي. بيضلّوا محفوظين.');document.body.classList.add('st');
+if(!phoneHash()){const o=document.createElement('canvas');o.className='amb';o.width=48;o.height=27;o.setAttribute('aria-hidden','true');ambC=o.getContext('2d',{alpha:false});document.body.prepend(o);
+ // الكروم فيه يمحي الكانفس وقت تطلع من اللعبة، وبترجع الخلفية سودا: منرسمها من جديد
+ // (كانفس جديد: القديم بيضلّ ميّت حتّى لو رسمنا عليه)
+ {const re=()=>{if(!ambP||document.hidden)return;try{const c=ambC.canvas,n=c.cloneNode();ambC=n.getContext('2d',{alpha:false});ambDraw(...ambP);c.replaceWith(n)}catch(e){}};document.addEventListener('visibilitychange',()=>{re();setTimeout(re,700)})}
+ $('#plban').innerHTML=ban('players','مين عم يلعب؟','نقّي كم لاعب واكتب الأسامي. بيضلّوا محفوظين.');document.body.classList.add('st');
  let w=0;new MutationObserver(()=>{if(w)return;w=1;setTimeout(()=>{w=0;ambSync()},100)}).observe($('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-k']})}
 // تابات
 function tab(id){scrollTo(0,0);const fc=document.querySelector('.tabs button.sel'),fx0=fc&&fc.dataset.tab!==id;if(fx0)requestAnimationFrame(()=>tabIn($('#'+id)));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===(id==='rcTab'?'gmTab':id)));{const n=$('.tabs'),b=n.querySelector('.sel');if(b&&n.scrollWidth>n.clientWidth+2)n.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-n.getBoundingClientRect().left-n.clientWidth/2}

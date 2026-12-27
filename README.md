@@ -4,20 +4,22 @@
 
 لعبة عيلة وكوزنز: عجلة، ذا فلور، أسئلة، تمثيل ورسم – بتلعبوها عالتلفزيون أو اللابتوب، وكل واحد بيفوت من تليفونو.
 
-## 📲 نزّل تطبيق الأندرويد
+## نقّي نسختك
 
-### 👉 [**اكبس هون لتنزّل الـAPK**](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk) 👈
+<a href="https://shu-fi-ma-fi.vercel.app"><img src="tools/readme/web.png" width="100%" alt="1. الموقع: افتحوه من أي متصفّح"></a>
+<a href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk"><img src="tools/readme/app.png" width="100%" alt="2. التطبيق لحالو: للتلفزيون، ما خصّو بالكروم"></a>
+<a href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk"><img src="tools/readme/chrome.png" width="100%" alt="3. التطبيق مع كروم: للتلفزيون يلّي ما مشي عليه رقم 2"></a>
 
-1. افتح الرابط من التليفون (Android) وبيبلّش ينزل `shu-fi-ma-fi.apk`.
-2. افتح الملف. إذا سألك، اسمح بـ«تثبيت من مصادر غير معروفة» للمتصفّح.
-3. ركّب – وخلص، بتلاقي «شوفي مافي» بين التطبيقات.
+| | 1. الموقع | 2. التطبيق لحالو | 3. التطبيق مع كروم |
+|---|---|---|---|
+| **الرابط** | [shu-fi-ma-fi.vercel.app](https://shu-fi-ma-fi.vercel.app) | [shu-fi-ma-fi.apk](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk) | [shu-fi-ma-fi-chrome.apk](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk) |
+| **بدّو كروم** | أي متصفّح | لأ | إيه |
+| **التحديث** | لحالو | زرّ «حدّث اللعبة» | لحالو |
 
-كل النسخ القديمة: [صفحة الـReleases](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases)
+**كيف بتركّب الـAPK:** نزّل الملف وافتحو. إذا سألك الجهاز، اسمح بـ«تثبيت من مصادر غير معروفة».
+الاتنين بيركبوا حدّ بعض، واسم التالت «شوفي مافي كروم».
 
-## 🌐 العب من المتصفّح
-
-**https://shu-fi-ma-fi.vercel.app** – بيشتغل عالتلفزيون، اللابتوب، الآيباد والتليفون.
-على الآيفون: افتحو بـSafari ← Share ← Add to Home Screen.
+**عالآيفون:** افتح الموقع بـSafari ← Share ← Add to Home Screen.
 
 ## 📺 عالتلفزيون
 
@@ -33,6 +35,7 @@
 - `android/` تطبيق مستقلّ: ملفّات اللعبة بتنحطّ جوّا الـAPK وبتنفتح بشاشتو (WebView)، بلا كروم وبلا ما يفتح الموقع.
   كل push عـ`main` بيغيّر اللعبة أو `android/` بيعمل build عـGitHub Actions (`.github/workflows/android.yml`) وبينشر Release جديد فيه `shu-fi-ma-fi.apk`،
   والتطبيق عالتلفزيون بيطلّع زرّ «حدّث اللعبة».
-- على فروع `claude/**` بيتجرّب عـAndroid TV وهمي (`android/test/tv.py`)، والنسخة والصور بيطلعوا بالـpre-release `apk-test`.
+- `android/app` هوي التطبيق لحالو، و`android/chrome` هوي نسخة الكروم (Trusted Web Activity). الاتنين بينزلوا بكل Release.
+- على فروع `claude/**` بيتجرّبوا عـأجهزة وهمية (`android/test/`)، والنسخ والصور بيطلعوا بالـpre-release `apk-test`.
 - التوقيع من GitHub secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
-  ما تغيّروا المفتاح: بلاه ما بتركب نسخة جديدة فوق القديمة. (`.well-known/assetlinks.json` بعدو للنسخ القديمة، ≤ 2.11.)
+  ما تغيّروا المفتاح: بلاه ما بتركب نسخة جديدة فوق القديمة. (`.well-known/assetlinks.json` لنسخة الكروم: بلاه بيبيّن شريط العنوان.)
