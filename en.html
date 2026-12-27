@@ -1502,6 +1502,7 @@ button:active{transform:scale(.96)}
 (function(){var d=document,t0=Date.now(),seen=0,mark=function(){try{sessionStorage.ldr=1}catch(e){}};try{seen=sessionStorage.ldr}catch(e){}
 /* fonts and every picture on the screen are ready (or ms passed) */
 window.ldW=function(ms){var U={},q=d.querySelectorAll('#gmTab *,#app>header *,body,#app');[].forEach.call(q,function(n){var r=n.getBoundingClientRect();if(!r.width||r.top>innerHeight||r.left>innerWidth||r.right<0)return;var c=getComputedStyle(n);if(n.currentSrc)U[n.currentSrc]=1;(c.backgroundImage.match(/url\("[^"]+/g)||[]).forEach(function(u){U[u.slice(5)]=1})});
+if(d.body.classList.contains('ppr'))['tex','mid','home','iv'].forEach(function(k){U['/img/clg/'+k+'.webp']=1});
 return Promise.race([Promise.all([d.fonts?d.fonts.ready:0].concat(Object.keys(U).map(function(u){var i=new Image;i.src=u;return i.decode().catch(function(){})}))),new Promise(function(r){setTimeout(r,ms)})])};
 if(window.ShoofeeApp&&!seen){window.ldX=mark;return}
 var L=["Warming up the wheel…", "Hiding the answers from the cheaters…", "Looking for the remote under the couch…", "The coffee is on the stove, one minute…", "Reminding the judge to be fair…", "Polishing the cup for the winner…", "Teta is checking the questions…", "Telling the loser it is only a game…", "Bring the bzourat, almost there…", "Who took my place on the couch?", "Counting players… one is still in the kitchen…", "Sorry neighbours, it is about to get loud…", "Take a deep breath, here we go…", "Testing the buzzer… it works!"],k=0;
@@ -1511,8 +1512,8 @@ h+='<i class="ob"></i><i class="ob"></i><i class="tl">'+P.map(function(p,i){retu
 for(var i=0;i<4;i++)h+='<p style="--i:'+i+'">'+L[(k+i)%L.length]+'</p>';
 var e=d.createElement('div');e.id='ldr';e.setAttribute('aria-hidden','true');e.innerHTML=h+'<div class="br"><s></s></div></div>';d.body.appendChild(e);
 var b=e.querySelector('s'),go=0,ob=function(){if(go)return;if(e.querySelectorAll('.tl .on').length<4)return setTimeout(ob,150);[].forEach.call(e.querySelectorAll('.ob'),function(o,j){if(j&&innerWidth<=innerHeight)return;for(var i=0;i<4;i++)o.insertAdjacentHTML('beforeend','<img alt="" fetchpriority="low" src="/img/clg/ld/o'+(i*2+j+1)+'.webp" style="--i:'+i+'">')})};setTimeout(ob,700);window.ldP=function(v,ms){b.style.transition='transform '+ms+'ms cubic-bezier(.2,.6,.4,1)';b.style.transform='scaleX('+v+')'};setTimeout(function(){go||ldP(.7,9000)},60);
-window.ldX=function(){if(go)return;go=1;mark();ldP(.9,300);var w=function(ms){return new Promise(function(r){setTimeout(r,ms)})},quick=seen||/^#(join|judge)-/.test(location.hash);
-ldW(900).then(function(){return w(Math.max(60,(quick?0:1700)-(Date.now()-t0)))}).then(function(){ldP(1,180);return w(200)}).then(function(){e.className='x';return w(640)}).then(function(){e.remove()})};
+window.ldX=function(){if(go)return;go=1;mark();ldP(.97,4000);var w=function(ms){return new Promise(function(r){setTimeout(r,ms)})},join=/^#(join|judge)-/.test(location.hash),quick=seen||join;
+ldW(join?900:4000).then(function(){return w(Math.max(60,(quick?0:1700)-(Date.now()-t0)))}).then(function(){ldP(1,180);return w(200)}).then(function(){e.className='x';return w(640)}).then(function(){e.remove()})};
 /* never stay here after an error */
 addEventListener('load',function(){setTimeout(ldX,3000)});addEventListener('error',function(v){if(v.message)setTimeout(ldX,1500)})})();
 </script>
@@ -7791,7 +7792,7 @@ const ppI={};let ppY=0;
 function ppLoad(){if(ppI.n)return;ppI.n=1;for(const k of['tex','mid','home','iv']){const i=new Image();i.onload=()=>{ppI[k]=i;if(ppI.tex&&ppI.mid&&ppI.home&&ppI.iv&&PPR){ambK='';ambSync()}};i.src='/img/clg/'+k+'.webp'}}
 // صفحة أطول من الشاشة: الورقة بتنزل لآخرها حتى ما يطلع الحكي فوق الحفّة المشقوقة
 let ppT=false,ppA=null;const ppTall=()=>document.scrollingElement.scrollHeight>innerHeight+6;
-function ppDraw(a,t){ppA=[a,t];const c=ambC.canvas,W=innerWidth>1300?1920:1280,H=Math.round(W*innerHeight/innerWidth)||720;if(!ppI.tex||!ppI.mid||!ppI.home||!ppI.iv)return;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=ambC,pg=ambTone(a,.075);x.globalAlpha=1;x.fillStyle=pg;x.fillRect(0,0,W,H);x.drawImage(ppI.tex,0,0,W,H);
+function ppDraw(a,t){ppA=[a,t];const c=ambC.canvas,W=innerWidth>1300?1920:1280,H=Math.round(W*innerHeight/innerWidth)||720;if(!ppI.tex||!ppI.mid||!ppI.home||!ppI.iv){ambC.globalAlpha=1;ambC.fillStyle='#ebe1ca';ambC.fillRect(0,0,c.width,c.height);return}if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=ambC,pg=ambTone(a,.075);x.globalAlpha=1;x.fillStyle=pg;x.fillRect(0,0,W,H);x.drawImage(ppI.tex,0,0,W,H);
  const n=$('.tabs').getBoundingClientRect(),y=t==='gmTab'?0:Math.max(0,Math.min(.3,(n.bottom+scrollY-innerHeight*.045)/innerHeight))*H;const tl=t!=='gmTab'&&ppTall();ppT=tl;x.drawImage(t==='gmTab'?ppI.home:ppI.mid,0,y,W,(H-y)*(tl?1.06:1));ppY=n.bottom;
  const s=document.createElement('canvas'),i=ppI.iv;s.width=i.width;s.height=i.height;const g=s.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle=pg;g.fillRect(0,0,s.width,s.height);g.globalCompositeOperation='destination-in';g.drawImage(i,0,0);const st=document.body.style;st.setProperty('--pg',pg);st.setProperty('--sg','url('+s.toDataURL('image/webp',.8)+')')}
 const postImg=(k,c='')=>`<img src="${thPic(`/img/post/${k}.webp`)}" alt="" decoding="async"${c}>`;
