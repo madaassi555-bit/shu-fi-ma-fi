@@ -19,6 +19,33 @@
 <link rel="preload" href="/lib/peerjs.min.js" as="script">
 <link rel="preload" href="/lib/fonts/lalezar-ar.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* شاشة التحميل (بالتطبيق: Loading.java، نفس المشهد). بس transform و opacity، لتضلّ ماشية والصفحة عم تنقرا */
+#ldr{--u:min(1vh,1.25vw);--y:41vh;position:fixed;inset:0;z-index:9999;overflow:hidden;background:#a32528;direction:ltr;contain:strict;font-family:Lalezar,Beiruti,sans-serif;user-select:none}
+.ldh #app{visibility:hidden}
+#ldr *{position:absolute}#ldr img{display:block;opacity:0}
+#ldr .rd{inset:-1px;background:url(/img/clg/ld/red.webp) center/cover}
+#ldr .cb{left:0;right:0;top:68vh;bottom:0;background:#e9dfc6}
+#ldr .st{left:50%;top:var(--y);width:0;height:0}#ldr .st img{width:calc(150*var(--u));height:calc(150*var(--u));left:calc(-75*var(--u));top:calc(-75*var(--u));animation:ldS .5s cubic-bezier(.2,1.5,.4,1) both paused,ldR 60s linear infinite}
+#ldr .cr{left:50%;top:57vh;width:max(104vw,137vh);margin-left:calc(max(104vw,137vh)/-2)}#ldr .cr img{width:100%;position:static;animation:ldC .45s ease-out both paused}
+#ldr .tl{left:50%;top:var(--y);animation:ldK 1.3s .1s}#ldr .tl span{width:calc(36.6*var(--u));height:calc(36.6*var(--u));margin:calc(-18.3*var(--u));animation:ldH 3.6s calc(1.8s + var(--i)*.16s) infinite}
+#ldr .tl img{width:100%;height:100%;animation:ldT .46s calc(.12s + var(--i)*.22s) cubic-bezier(.3,0,.5,1) both paused}
+#ldr img.on{animation-play-state:running}
+#ldr .ob{width:calc(38*var(--u));height:calc(38*var(--u));margin:calc(-19*var(--u));top:40vh;left:calc(25vw - 16*var(--u))}#ldr .ob+.ob{left:calc(75vw + 16*var(--u))}
+#ldr .ob img{width:100%;height:100%;animation:ldO 8.8s calc(.5s + var(--i)*2.2s) infinite}#ldr .ob+.ob img{animation-delay:calc(1.5s + var(--i)*2.2s)}
+#ldr .tx{left:0;right:0;top:78.5vh;height:20vh;text-align:center;color:#2a160b}#ldr .tx p{left:4vw;right:4vw;top:calc(5.4*var(--u));margin:0;font-size:calc(5.6*var(--u));line-height:1.25;word-spacing:.1em;opacity:0;animation:ldP 10.4s calc(.5s + var(--i)*2.6s) infinite}
+#ldr .br{left:50%;top:0;width:calc(52*var(--u));margin-left:calc(-26*var(--u));height:calc(2.8*var(--u));background:#40220f;border-radius:calc(.5*var(--u));transform:rotate(-.6deg);overflow:hidden}
+#ldr .br s{inset:calc(.5*var(--u));background:#e0a93b;transform:scaleX(.04);transform-origin:right}html[lang=en] #ldr .br s{transform-origin:left}
+#ldr.x{pointer-events:none;background:none}#ldr.x .rd,#ldr.x .st{transform:translateY(-115vh);transition:transform .6s cubic-bezier(.6,0,.8,.4)}#ldr.x :is(.cb,.cr,.tx){transform:translateY(60vh);transition:transform .55s cubic-bezier(.6,0,.8,.4)}
+#ldr.x .tl{transform:scale(1.25);opacity:0;transition:transform .35s,opacity .3s}#ldr.x .ob{opacity:0;transition:opacity .2s}
+@keyframes ldS{from{opacity:0}to{opacity:1}}@keyframes ldR{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes ldC{from{opacity:1;transform:translateY(45vh)}to{opacity:1;transform:none}}
+@keyframes ldT{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.9)}35%{opacity:1}72%{opacity:1;transform:scale(.9)}100%{opacity:1;transform:none}}
+@keyframes ldH{0%,12%,100%{transform:none}4%{transform:translateY(calc(-2.4*var(--u))) rotate(-3deg)}8%{transform:rotate(1.5deg)}}
+@keyframes ldK{0%,30%,40%,47%,57%,64%,74%,81%,100%{transform:none}34%,51%,68%,85%{transform:translateY(calc(1.1*var(--u)))}}
+@keyframes ldO{0%{opacity:0;transform:translateY(30%) scale(.5) rotate(-14deg)}4%{opacity:1;transform:scale(1.1) rotate(5deg)}7%,22%{opacity:1;transform:rotate(-2deg)}26%,100%{opacity:0;transform:scale(.7) rotate(8deg)}}
+@keyframes ldP{0%{opacity:0;transform:translateY(40%)}3%,23%{opacity:1;transform:none}25.5%,100%{opacity:0;transform:translateY(-30%)}}
+@media(max-aspect-ratio:1/1){#ldr{--y:35vh}#ldr .cr{top:50vh}#ldr .cb{top:60vh}#ldr .ob{left:50%;--o:min(32*var(--u),17.5vh);top:66.5vh;width:var(--o);height:var(--o);margin:calc(var(--o)/-2)}#ldr .ob+.ob{display:none}#ldr .tx p{font-size:calc(6.4*var(--u))}}
+@media(prefers-reduced-motion:reduce){#ldr img,#ldr .tl,#ldr .tl span{animation-duration:.01s;animation-delay:0s;animation-iteration-count:1}#ldr .ob{display:none}}
+
 /* الخطوط عنّا (OFL)، بلا إنترنت وبلا غوغل */
 @font-face{font-family:"Beiruti";font-weight:600 900;font-display:swap;size-adjust:112%;src:url(/lib/fonts/beiruti-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Beiruti";font-weight:600 900;font-display:swap;size-adjust:112%;src:url(/lib/fonts/beiruti-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+200F-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1462,6 +1489,27 @@ button:active{transform:scale(.96)}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('ldh')</script>
+<script>
+/* Loading screen: first thing on the page, opens like a curtain when the game is ready. The app opens with its own copy (Loading.java); this one is for reloads there. English lines: tools/en/patch.js */
+(function(){var d=document,t0=Date.now(),seen=0,mark=function(){try{sessionStorage.ldr=1}catch(e){}};try{seen=sessionStorage.ldr}catch(e){}
+/* fonts and every picture on the screen are ready (or ms passed) */
+window.ldW=function(ms){var U={},T=[d.fonts?d.fonts.ready:0],q=d.querySelectorAll('#gmTab *,#app>header *,body,#app');[].forEach.call(q,function(n){var r=n.getBoundingClientRect();if(!r.width||r.top>innerHeight||r.left>innerWidth||r.right<0)return;var c=getComputedStyle(n);if(n.src&&r.top<innerHeight*.75)T.push(n.decode().catch(function(){}));(c.backgroundImage.match(/url\("[^"]+/g)||[]).forEach(function(u){U[u.slice(5)]=1})});
+if(d.body.classList.contains('ppr'))['tex','mid','home','iv'].forEach(function(k){U['/img/clg/'+k+'.webp']=1});
+return Promise.race([Promise.all(T.concat(Object.keys(U).map(function(u){var i=new Image;i.src=u;return i.decode().catch(function(){})}))),new Promise(function(r){setTimeout(r,ms)})])};
+if(window.ShoofeeApp&&!seen){window.ldX=mark;return}
+var L=['عم منحمّي الدولاب…','عم منخبّي الأجوبة عن الغشّاشين…','عم مندوّر عالريموت تحت الكنباية…','القهوة عالنار، دقيقة وواصلة…','عم منذكّر الحكم يكون عادل…','عم منلمّع الكاس للفايز…','تيتا عم تراجع الأسئلة…','عم منقنع الخسران إنها مجرّد لعبة…','جيبوا البزورات، قرّبنا…','مين أخد محلّي عالكنباية؟','عم منعدّ اللاعبين… واحد بعدو بالمطبخ…','سامحونا يا جيران، رح يعلى الصوت…','خدوا نفس، رح نبلّش…','عم منجرّب الجرس… زابط!'],k=0;
+try{k=+localStorage.ldn||0;localStorage.ldn=(k+3)%L.length}catch(e){}
+var I=function(n,a){return'<img alt="" src="/img/clg/ld/'+n+'.webp" fetchpriority="high" onload="this.className=\'on\'" '+(a||'')+'>'},P=[[15.6,-14,'60vw','-60vh','30deg'],[-15.4,-14.5,'-60vw','-50vh','-30deg'],[15.3,14.5,'60vw','60vh','-25deg'],[-15.6,15.3,'-60vw','60vh','25deg']],h='<i class="rd"></i><i class="cb"></i><i class="st">'+I('star')+'</i><i class="cr">'+I('cream')+'</i>';
+h+='<i class="ob"></i><i class="ob"></i><i class="tl">'+P.map(function(p,i){return'<span style="--i:'+i+';left:calc('+p[0]+'*var(--u));top:calc('+p[1]+'*var(--u))">'+I('t'+(i+1),'style="--dx:'+p[2]+';--dy:'+p[3]+';--r:'+p[4]+'"')+'</span>'}).join('')+'</i><div class="tx" dir="auto">';
+for(var i=0;i<4;i++)h+='<p style="--i:'+i+'">'+L[(k+i)%L.length]+'</p>';
+var e=d.createElement('div');e.id='ldr';e.setAttribute('aria-hidden','true');e.innerHTML=h+'<div class="br"><s></s></div></div>';d.body.appendChild(e);
+var b=e.querySelector('s'),go=0,ob=function(){if(go)return;if(e.querySelectorAll('.tl .on').length<4)return setTimeout(ob,150);[].forEach.call(e.querySelectorAll('.ob'),function(o,j){if(j&&innerWidth<=innerHeight)return;for(var i=0;i<4;i++)o.insertAdjacentHTML('beforeend','<img alt="" fetchpriority="low" src="/img/clg/ld/o'+(i*2+j+1)+'.webp" style="--i:'+i+'">')})};setTimeout(ob,700);window.ldP=function(v,ms){b.style.transition='transform '+ms+'ms cubic-bezier(.2,.6,.4,1)';b.style.transform='scaleX('+v+')'};setTimeout(function(){go||ldP(.7,9000)},60);
+window.ldX=function(){if(go)return;go=1;mark();ldP(.97,4000);var w=function(ms){return new Promise(function(r){setTimeout(r,ms)})},join=/^#(join|judge)-/.test(location.hash),quick=seen||join;
+ldW(join?900:4000).then(function(){return w(Math.max(60,(quick?0:1700)-(Date.now()-t0)))}).then(function(){ldP(1,180);return w(200)}).then(function(){e.className='x';return w(640)}).then(function(){e.remove()})};
+/* never stay here after an error */
+addEventListener('load',function(){setTimeout(ldX,3000)});addEventListener('error',function(v){if(v.message)setTimeout(ldX,1500)})})();
+</script>
 <div class="wrap" id="app">
   <header><div class="ttl"><h1>شوفي مافي</h1></div><div class="hbtn"><button class="ghost" id="lgb"></button><button id="trchip" class="hidden"></button><button id="upb" class="hidden"></button><button class="ghost" id="phb">وصّل التلفونات</button><button class="ghost hidden" id="fsb">شاشة كاملة</button></div></header>
   <nav class="tabs"><button data-tab="gmTab" class="sel">الرئيسية</button><button data-tab="trTab">البطولة</button><button data-tab="wheelTab">الدولاب</button><button data-tab="floorTab">ذا فلور</button><button data-tab="ffTab">فريقان وحكم</button><button data-tab="w6Tab">وحش الـ600</button><button data-tab="hbTab">حربوق</button><button data-tab="mfTab">مافيا</button><button data-tab="hzTab">هزة</button><button data-tab="cnTab">فريقان وحكمان</button><button data-tab="m13Tab">محطة 13</button><button data-tab="abTab">أبجد هوز</button><button data-tab="rkTab">رتّبها</button><button data-tab="clTab">الأقرب</button><button data-tab="kwTab">فرفطها</button><button data-tab="ihTab">إنسان حيوان</button><button data-tab="hrTab">حرفين</button><button data-tab="playersTab">اللاعبين</button></nav>
@@ -1525,6 +1573,7 @@ button:active{transform:scale(.96)}
 <canvas id="confetti"></canvas>
 
 <script>
+document.documentElement.classList.remove('ldh'); // الصفحة فاضية لحدّ ما يجي الكود: ما بتنرسم مرّتين ورا شاشة التحميل
 // تطبيق الأندرويد: اللعبة جوّاه، وهيدا الجسر بينها وبينو (android/…/LauncherActivity.java). بالمتصفّح = null
 const APP=window.ShoofeeApp||null;
 {
@@ -7884,7 +7933,7 @@ const ppI={};let ppY=0;
 function ppLoad(){if(ppI.n)return;ppI.n=1;for(const k of['tex','mid','home','iv']){const i=new Image();i.onload=()=>{ppI[k]=i;if(ppI.tex&&ppI.mid&&ppI.home&&ppI.iv&&PPR){ambK='';ambSync()}};i.src='/img/clg/'+k+'.webp'}}
 // صفحة أطول من الشاشة: الورقة بتنزل لآخرها حتى ما يطلع الحكي فوق الحفّة المشقوقة
 let ppT=false,ppA=null;const ppTall=()=>document.scrollingElement.scrollHeight>innerHeight+6;
-function ppDraw(a,t){ppA=[a,t];const c=ambC.canvas,W=innerWidth>1300?1920:1280,H=Math.round(W*innerHeight/innerWidth)||720;if(!ppI.tex||!ppI.mid||!ppI.home||!ppI.iv)return;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=ambC,pg=ambTone(a,.075);x.globalAlpha=1;x.fillStyle=pg;x.fillRect(0,0,W,H);x.drawImage(ppI.tex,0,0,W,H);
+function ppDraw(a,t){ppA=[a,t];const c=ambC.canvas,W=innerWidth>1300?1920:1280,H=Math.round(W*innerHeight/innerWidth)||720;if(!ppI.tex||!ppI.mid||!ppI.home||!ppI.iv){ambC.globalAlpha=1;ambC.fillStyle='#ebe1ca';ambC.fillRect(0,0,c.width,c.height);return}if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=ambC,pg=ambTone(a,.075);x.globalAlpha=1;x.fillStyle=pg;x.fillRect(0,0,W,H);x.drawImage(ppI.tex,0,0,W,H);
  const n=$('.tabs').getBoundingClientRect(),y=t==='gmTab'?0:Math.max(0,Math.min(.3,(n.bottom+scrollY-innerHeight*.045)/innerHeight))*H;const tl=t!=='gmTab'&&ppTall();ppT=tl;x.drawImage(t==='gmTab'?ppI.home:ppI.mid,0,y,W,(H-y)*(tl?1.06:1));ppY=n.bottom;
  const s=document.createElement('canvas'),i=ppI.iv;s.width=i.width;s.height=i.height;const g=s.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle=pg;g.fillRect(0,0,s.width,s.height);g.globalCompositeOperation='destination-in';g.drawImage(i,0,0);const st=document.body.style;st.setProperty('--pg',pg);st.setProperty('--sg','url('+s.toDataURL('image/webp',.8)+')')}
 const postImg=(k,c='')=>`<img src="${thPic(`/img/post/${k}.webp`)}" alt="" decoding="async"${c}>`;
@@ -7984,7 +8033,7 @@ if(!phoneHash())tab('gmTab');
 if(!phoneHash()&&!APP&&Math.min(innerWidth,innerHeight)<560&&matchMedia('(pointer:coarse)').matches){const d=document.createElement('div');d.id='jcod';d.innerHTML='<b>📱 بدّك تفوت على لعبة عالشاشة الكبيرة؟</b><div><input id="jci" maxlength="5" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="الكود"><button id="jcg">فوت</button></div>';$('#app').insertBefore(d,$('#app').children[1]);
  const go=()=>{const v=$('#jci').value.trim().toLowerCase();if(/^[a-z0-9]{5}$/.test(v)){location.hash='join-'+v;location.reload()}else tell('الكود ٥ أحرف وأرقام، بتلاقوه تحت الـQR.')};$('#jcg').onclick=go;$('#jci').onkeydown=e=>{if(e.key==='Enter')go()}}
 // تحديث التطبيق: بيسأل GitHub إذا في نسخة أجدد، والزرّ بينزّلها وبيركّبها
-if(APP){const b=$('#upb');window.appNew=v=>{b.textContent='🆕 حدّث اللعبة';b.title=v;b.classList.remove('hidden')};window.appUp=t=>{b.textContent=t};b.onclick=()=>APP.update();APP.ready()}
+if(APP){const b=$('#upb');window.appNew=v=>{b.textContent='🆕 حدّث اللعبة';b.title=v;b.classList.remove('hidden')};window.appUp=t=>{b.textContent=t};b.onclick=()=>APP.update();if(APP.lang)APP.lang(EN?'en':'ar');setTimeout(()=>{performance.mark('ld0');ldW(1200).then(()=>{performance.mark('ld1');APP.ready()})},0)}
 // اللغة: index.html بالعربي و en.html بالإنجليزي (بتنعمل بـ tools/en). التلفونات بتلحق الشاشة
 {const b=$('#lgb');b.textContent=EN?'عربي':'English';const go=()=>{lgN=!EN;pushHost();setTimeout(()=>lgGo(!EN,1),phones.size?350:0)};b.onclick=()=>{SFX.ctl();if(PG||TR.st==='play'||(T.st&&T.st!=='setup'))ask('نغيّر لغة اللعبة؟ اللعبة الماشية هلّق بتوقف.',go);else go()}}
 $('#phb').onclick=qrOpen;$('#trchip').onclick=$('#trgo').onclick=trGo;trChip();
@@ -7995,6 +8044,7 @@ if(phoneHash()){$('#app').classList.add('hidden');$('#judge').classList.remove('
 (async()=>{let room=null;const ph=phoneHash();if(!ph)setTimeout(()=>loadJS('/lib/qrcode.min.js'),1500);try{if(!window.Peer)await withTimeout(loadJS('/lib/peerjs.min.js'),15000);if(window.Peer)room=ph?await makePhone(ph.code):await withTimeout(makeHost(),15000)}catch(e){room=null}
  R=room;if(ph)phoneView(room);else if(R)hostRoom();})();
 addEventListener('hashchange',()=>location.reload());
+window.ldX&&ldX();
 }
 </script>
 <script>if(!window.ShoofeeApp&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>

@@ -78,23 +78,51 @@ while time.time() - t0 < 80 and (gms() or g0) == g0:
 time.sleep(8)
 print(f'Play services restarted: {gms() != g0}, waited {time.time() - t0:.0f}s', flush=True)
 # 1) فوق النسخة القديمة
+def full(n):
+    """seconds from the start until the main page is seen complete (screen = how it looks at the end)"""
+    res = []
+    for _ in range(n):
+        adb('shell', 'am', 'force-stop', PKG); time.sleep(3); start(); t0 = time.time(); seen = []
+        while time.time() - t0 < 15:
+            seen.append((time.time() - t0, adb('exec-out', 'screencap', raw=True)[16::4001]))
+        end = seen[-1][1]
+        same = lambda b: sum(abs(x - y) < 12 for x, y in zip(b, end)) / max(1, len(end))
+        k = len(seen)
+        while k and same(seen[k - 1][1]) > .9:
+            k -= 1
+        res.append(round(seen[min(k, len(seen) - 1)][0], 1))
+    return res
+
+
 if os.path.exists(old):
     say('Success' in adb('install', '-r', old, t=180), 'old version installed')
+    start(); time.sleep(20); lines.append(f'old version, seconds to the full main page: {full(3)}'); print(lines[-1], flush=True)
 r = adb('install', '-r', rel, t=180)
 say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[-200:])
-start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
+# فيديو لشاشة التحميل من أوّل لحظة
+rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--size', '1280x720', '--time-limit', '20', '/sdcard/load.mp4'])
+time.sleep(1.5); start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
+time.sleep(4); rec.wait(timeout=30); adb('pull', '/sdcard/load.mp4', f'{out}/load.mp4')
+def opened():
+    return (re.findall(r'opened after (\d+) ms', adb('logcat', '-d', '-s', 'ShuFiMaFi')) or ['-'])[0]
+
+
+times = [opened()]
 ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
 if not ok:  # مين سكّرو، وليش؟
     print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))
     print(adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
     start(); time.sleep(12); say(front(), 'release version stays open the second time')
 say('FATAL EXCEPTION' not in adb('logcat', '-d'), 'no crash')
+lines.append(f'new version, seconds to the full main page: {full(3)}'); print(lines[-1], flush=True)
+lines.append(f'first start after the install: {times[0]} ms, last one: {opened()} ms'); print(lines[-1], flush=True)
 tv = adb('shell', f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER {PKG}')
 say('LauncherActivity' in tv, 'listed on the TV home screen')
 # 2) من جوّا (نسخة الفحص، نفس الكود)
 r = adb('install', '-r', dbg, t=180); say('Success' in r, 'test copy installed', '' if 'Success' in r else r[-200:])
 start(); time.sleep(12)
 p = Page()
+lines.append('loading ms: ' + str(p.js('''JSON.stringify({html:performance.timing.responseEnd-performance.timing.navigationStart,script:Math.round(performance.getEntriesByName("ld0")[0].startTime),pictures:Math.round(performance.getEntriesByName("ld1")[0].startTime)})''')))
 info = json.loads(p.js('''(async()=>{await document.fonts.ready;return JSON.stringify({url:location.href,ua:navigator.userAgent.match(/Chrome.[0-9]+/)[0],w:innerWidth+"x"+innerHeight,
  app:!!window.ShoofeeApp,ver:window.ShoofeeApp&&ShoofeeApp.version(),font:[...document.fonts].filter(f=>f.status=="loaded").length,sw:(await (navigator.serviceWorker?navigator.serviceWorker.getRegistrations():[])).length,
  fs:!document.querySelector("#fsb").classList.contains("hidden"),apk:!document.querySelector("#apkrow").hidden,imgs:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length+"/"+document.images.length,

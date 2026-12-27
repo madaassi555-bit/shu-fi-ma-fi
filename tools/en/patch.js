@@ -2,6 +2,7 @@
 const B=require('./banks.js'),J=JSON.stringify;
 // [القديم، الجديد، كم مرّة]
 exports.patch=[
+["var L=['عم منحمّي الدولاب…','عم منخبّي الأجوبة عن الغشّاشين…','عم مندوّر عالريموت تحت الكنباية…','القهوة عالنار، دقيقة وواصلة…','عم منذكّر الحكم يكون عادل…','عم منلمّع الكاس للفايز…','تيتا عم تراجع الأسئلة…','عم منقنع الخسران إنها مجرّد لعبة…','جيبوا البزورات، قرّبنا…','مين أخد محلّي عالكنباية؟','عم منعدّ اللاعبين… واحد بعدو بالمطبخ…','سامحونا يا جيران، رح يعلى الصوت…','خدوا نفس، رح نبلّش…','عم منجرّب الجرس… زابط!'],k=0;", "var L=[\"Warming up the wheel…\", \"Hiding the answers from the cheaters…\", \"Looking for the remote under the couch…\", \"The coffee is on the stove, one minute…\", \"Reminding the judge to be fair…\", \"Polishing the cup for the winner…\", \"Teta is checking the questions…\", \"Telling the loser it is only a game…\", \"Bring the bzourat, almost there…\", \"Who took my place on the couch?\", \"Counting players… one is still in the kitchen…\", \"Sorry neighbours, it is about to get loud…\", \"Take a deep breath, here we go…\", \"Testing the buzzer… it works!\"],k=0;"],
 ['<html lang="ar" dir="rtl">','<html lang="en" dir="ltr">'],
 ['"RKQ_LETTERS"','',0],
 ['[["ج","5"],["ر","10"],["ط","16"],["ل","23"],["ن","25"]]','[["C","3"],["H","8"],["M","13"],["S","19"],["Y","25"]]'],
