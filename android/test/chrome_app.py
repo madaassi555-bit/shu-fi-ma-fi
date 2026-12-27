@@ -39,7 +39,9 @@ def screen():
 
 
 print(adb('shell', f'getprop ro.build.version.release; dumpsys package {CH} | grep -m1 versionName'), flush=True)
-adb('shell', 'settings put system accelerometer_rotation 0; settings put system user_rotation 1')
+# The size of most Android TVs (960x540), and no «Viewing full screen» message from Android over the game.
+adb('shell', 'settings put system accelerometer_rotation 0; wm size 1920x1080; wm density 320; '
+             'settings put secure immersive_mode_confirmations confirmed')
 # The link between the app and the site is read from the live site, which knows the app only after the release:
 # this flag skips that one check. The welcome pages of a brand-new Chrome are skipped too.
 adb('shell', "echo '_ --disable-fre --no-default-browser-check --no-first-run "
@@ -49,14 +51,18 @@ time.sleep(25)
 r = adb('install', '-r', apk, t=180); say('Success' in r, 'installs', '' if 'Success' in r else r[-200:])
 adb('logcat', '-c'); start(); time.sleep(2); shot('chrome-1-start'); time.sleep(28); t = top()
 say(CH in t, 'opens straight in Chrome, no question', t[-110:]); shot('chrome-2-home')
-x = screen()
+for _ in range(8):  # Chrome gives the texts of the page only from the second question on
+    x = screen()
+    if re.search('الدولاب|البطولة', x):
+        break
+    time.sleep(3)
 say(CH in t and 'url_bar' not in x and 'toolbar' not in x, 'no address bar', ' '.join(sorted(set(re.findall(CH + r':id/(\w+)', x))))[:200])
-say(CH in t and re.search('الدولاب|البطولة', x) is not None, 'the game is on the screen')
+say(CH in t and re.search('الدولاب|البطولة', x) is not None, 'the game is on the screen', '' if re.search('الدولاب|البطولة', x) else str(re.findall('text="([^"]+)', x))[:300])
 for k in ('DPAD_DOWN', 'DPAD_LEFT', 'DPAD_CENTER'):
     adb('shell', 'input', 'keyevent', 'KEYCODE_' + k); time.sleep(1)
 time.sleep(2); shot('chrome-3-remote')
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2); start(); time.sleep(6)
-say(CH in top(), 'opens again after Home'); shot('chrome-4-again')
+say(CH in top(), 'opens again after Home'); shot('chrome-4-again'); time.sleep(12); shot('chrome-4b-again-later')
 adb('shell', f'am force-stop {CH}; pm disable-user --user 0 {CH}'); time.sleep(2); start(); time.sleep(6)
 shot('chrome-5-no-chrome'); lines.append('without Chrome: ' + top()[-110:]); print(lines[-1])
 log = adb('logcat', '-d'); i = log.find('FATAL EXCEPTION')
