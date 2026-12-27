@@ -55,7 +55,6 @@ class Loading extends ViewGroup {
     private static final float[][] TILE = {
             {15.6f, -14f, .6f, -.6f, 30}, {-15.4f, -14.5f, -.6f, -.5f, -30},
             {15.3f, 14.5f, .6f, .6f, -25}, {-15.6f, 15.3f, -.6f, .6f, 25}};
-    static int vr;
     private static final int CREAM = 0xFFE9DFC6;
 
     private final ImageView red = pic(), star = pic(), cream = pic();
@@ -105,8 +104,8 @@ class Loading extends ViewGroup {
         ObjectAnimator turn = ObjectAnimator.ofFloat(star, ROTATION, 0, 360);
         turn.setDuration(60000);
         turn.setRepeatCount(ValueAnimator.INFINITE);
-        turn.setInterpolator(vr == 0 ? new LinearInterpolator() : x -> (float) Math.floor(x * 600) / 600);
-        if (vr != 4) turn.start();
+        turn.setInterpolator(new LinearInterpolator());
+        turn.start();
         bar.to(.1f, 700);
     }
 
