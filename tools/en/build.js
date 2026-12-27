@@ -21,6 +21,7 @@ s=X.walk(s,ast,tr);
 const out=t=>{let o='',l=0;for(const[a,b]of X.segs(t)){const c=t.slice(a,b),r=one(c,'HTML');if(r===null&&!miss.has(c))miss.set(c,'HTML');o+=t.slice(l,a)+(r===null?c:r);l=b}return o+t.slice(l)};
 const A=h.slice(0,m.index),B=h.slice(m.index+m[0].length),st=A.match(/<style[\s\S]*<\/style>/);
 let r=out(A.slice(0,st.index))+P.css(st[0])+out(A.slice(st.index+st[0].length))+m[0].slice(0,m[0].indexOf('>')+1)+s+'</script>'+out(B);
+r=r.replace(/ and<b>/g,' and <b>');
 fs.writeFileSync(path.join(R,'en.html'),r);
 const g={};for(const[t,k]of miss)(g[k]=g[k]||[]).push(t);
 console.log('en.html',(r.length/1e6).toFixed(2)+'MB','missing',miss.size,Object.entries(g).map(([k,v])=>k+':'+v.length).join(' '));

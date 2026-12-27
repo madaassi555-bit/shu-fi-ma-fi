@@ -25,7 +25,7 @@ HRL:"[...'abcdefghijklmnopqrstuvwxyz']",
 DEFO:J(['لاعب ١','لاعب ٢','لاعب ٣','لاعب ٤','لاعب ٥','لاعب ٦','لاعب ٧','لاعب ٨']),
 KIDQ:`/^(What's the opposite of "|What does ".+" mean in English|What is this|What's this|What dish is this|What animal is this|What sport is this|What job or character|Which animal: |What's a baby |What's the bees' home|What's an? [a-z]+'s (home|sound)|How do you say|How many letters are)/`,
 KDRAW:`/snowman|dinosaur|rainbow|\\bkite\\b|cake|penguin|moon and stars|teta's house|ice cream|snail|elephant|school bus|giraffe|rabbit|frog|\\bbee\\b|banana|gift with|\\bcat sleep|dog chas|\\\\bwitch|santa|starfish|carrot|her chicks|turtle|\\bant carry/i`,
-ffNorm:pl(`.replace(/['’]s\\b/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/(^| )(the|a|an|my|your|their|his|her|some|to)(?= )/g,' ').replace(/\\s+/g,' ').trim()`),
+ffNorm:pl(`.replace(/['’]s\\b/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/(^| )(the|a|an|my|your|their|his|her|some|to)(?= )/g,' ').replace(/\\b([a-z]{3,}?)(ing|es|ed|s)\\b/g,'$1').replace(/\\s+/g,' ').trim()`),
 fqNorm:pl(`.replace(/['’]s\\b/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\\s+/).filter(w=>w&&!/^(the|a|an|my|your|their|some|to)$/.test(w)).map(w=>w.length>3?w.replace(/(ie|e)?s$/,''):w).join('')`),
 wdN:"w=>String(w??'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')",wdT:'c=>wdN(c)',wdAl:'()=>false',
 ihLt:"a=>{const n=wdN(a);return n.length>1&&(n[0]===WD.L||n.startsWith('the')&&n.length>4&&n[3]===WD.L)}",ihK:"a=>wdN(a).replace(/^the(?=...)/,'')"};
@@ -35,7 +35,7 @@ exports.css=s=>s.replace('</style>',`
 .ban .bt{padding-inline-end:0;padding-inline-start:calc(max(21vh,var(--bh,0px) + 3vh)*1.2)}
 .ppr .ban .bt{padding-inline-start:0;padding-inline-end:calc(max(21vh,var(--bh,0px) + 3vh)*1.2)}
 .ppr .banimg{left:auto;right:1.2vw}
-.cnbar{white-space:nowrap}.cnph button{font-size:11px;overflow-wrap:normal;letter-spacing:-.02em}
+.cnbar{white-space:nowrap}@media (orientation:landscape) and (min-width:900px) and (max-height:1100px){#legend{display:none}}.cnph button{font-size:11px;overflow-wrap:normal;letter-spacing:-.02em}
 @keyframes hbarr{50%{transform:translateX(12px)}}
 @media (orientation:landscape) and (min-width:900px) and (max-height:800px){.cnhow p{font-size:.76em;line-height:1.28}.cnhow>div{padding:4px 9px}.hdset .hdpl{gap:4px}.hdset .hdpl button{padding-inline:7px;font-size:13px}.hdset .l{margin-top:.3vh}}
 </style>`);

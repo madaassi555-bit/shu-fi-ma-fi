@@ -1435,6 +1435,12 @@ button:active{transform:scale(.96)}
 @media (orientation:portrait){.acbg{width:92vw;grid-template-columns:1fr;justify-items:center;text-align:center}}
 @media (prefers-reduced-motion:reduce){.acbg,.acbg *,.trbn{animation:none!important}}
 .ppr .acbg{background:url(/img/clg/tx.webp) 0 0/300px,var(--pg);border:0;outline:6px solid #f8f1e1;border-radius:2px;rotate:-1deg}.ppr .acbg .rays{-webkit-mask:none;mask:none}
+/* صفحة الفرق عالتلفزيون: زرّ الصورة سطر واحد، والعنوان حدّ خياراتو، والخلط والحكم حدّ بعض */
+@media (orientation:landscape) and (min-width:900px) and (max-height:1100px){.ffset .tphoto{flex-direction:row;justify-content:center;gap:10px;padding:5px 8px;min-height:0;height:auto}.ffset .tphoto .cam{font-size:22px;line-height:1}.ffset .tphoto img{width:auto;height:44px}
+ .ffset{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;row-gap:8px}.ffset>*{grid-column:1/-1;margin-block:0!important}.ffset>.l:has(+.seg){grid-column:1}.ffset>.l+.seg{grid-column:2}
+ .ffset>.jstat{grid-column:1}.ffset>.jstat+.ffneed{grid-column:2;text-align:start}.ffset>.note:last-child{display:none}.cnset .cnhow{gap:6px;margin:6px 0}.cnset .cnhow>div{padding-block:5px}.cnset .cntm{padding-block:5px}.cnset .cntm button{min-height:30px}
+ .ffset .ffteam{padding:8px 10px}.ffset .ffteam input{padding-block:4px;margin-bottom:6px}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:760px){.ffset{row-gap:5px}.ffset .jstat{margin-top:0}.ffset .jstat button{min-height:30px!important;padding-block:1px!important}.cnset .cnhow p{font-size:12px;line-height:1.3;margin:0}.cnset .cntm button{min-height:26px;padding-block:0}#mfTab .pgset .row{margin-top:4px}#mfTab .pgset .l{margin-block:3px}#hbTab .pgset .l{margin-block:4px 3px}.ffset .chip{min-height:30px;padding:2px 10px;font-size:14px}.ffset .seg button,.ffset>.row button{min-height:32px!important;padding-block:3px;font-size:15px!important}.ffset .note{font-size:12px}.ffset .ffteam{padding:5px 8px}}
 /* تلفزيون ٩٦٠×٥٤٠ (أغلب الأندرويد): كل صفحة إعدادات بتوسع بلا سكرول */
 @media (orientation:landscape) and (min-width:900px) and (max-height:620px){
  #app>header h1{font-size:25px;margin:0}#app>header .hbtn button{min-height:28px;font-size:13px;padding:1px 12px}
@@ -1445,6 +1451,8 @@ button:active{transform:scale(.96)}
  #app>section[data-bg="1"] .ban .note{display:block}#hbTab .pgset>.note:last-child{display:none}.cnset .cnhow{gap:4px;margin:3px 0 5px}.cnset .cnhow>div{padding:2px 8px}.cnset .cnhow p{font-size:11px;line-height:1.24;margin:0}.cnset .cntm{padding:4px 10px}.cnset .cntm button{min-height:25px;padding-block:0;font-size:12px}
  #wheelTab .row button{min-height:32px;padding:2px 6px;font-size:14px;white-space:nowrap}#hbTab .pgset{padding-bottom:0}#hbTab .l{margin:2px 0 1px}#hbTab .row{margin-top:3px}.abset .abscn{padding:4px 12px}.abset .abscn p{line-height:1.25}
  #board .pl{padding-block:5px}#board .av{width:38px;height:38px;font-size:20px}.fqs{min-height:29px;padding-block:3px}.fqin input{padding-block:6px}
+ .pgbd{gap:3px}.pgbd .av{width:22px;height:22px;font-size:12px;border-width:1px}.pgbd>span{gap:3px;padding:1px 7px 1px 2px;font-size:13px}.pgbd .pgrst{min-height:26px;padding:0 8px;font-size:12px}#hbTab .pgset .chips .chip{padding-inline:7px}#hbTab .pgset .chips{gap:4px}
+ .ffset{row-gap:3px;padding-block:3px}.ffset .ban,.ffset .ban[class]{min-height:0;padding-block:3px}.ffset .ban h2{font-size:23px}#app>section[data-bg] .ffset .ban .note,.ffset>.note:last-child{display:none}.ffset .ffteams{gap:8px}.ffset .ffteam{padding:3px 8px}.ffset .ffteam input{font-size:17px;padding-block:1px;margin-bottom:3px;min-height:0}.ffset .tphoto{padding:2px 8px;margin-bottom:3px}.ffset .tphoto small{font-size:12px}.ffset .tphoto .cam{font-size:17px}.ffset .chip{min-height:26px;font-size:13px;padding:0 9px}.ffset .chips{gap:4px}.ffset .seg button,.ffset>.row button{min-height:27px!important;padding-block:1px;font-size:14px!important}.ffset .l{font-size:14px}.ffset .jstat{margin-top:0;font-size:13px}.ffset .jstat button{min-height:26px!important;padding-block:0!important;font-size:12px}
  .pgset :is(.seg,.row) button{white-space:nowrap;padding-inline:6px}.pgset .chip{min-height:27px;padding:1px 9px;font-size:13px}.pgset .pgbd{margin:2px 0}
 }
 </style>
@@ -4309,14 +4317,14 @@ function hidRender(el){const st=HZ.st;if(st==='hset')return hidSet(el);
 // ===== التلفونات (room) =====
 let R=null,judges=0,phones=new Set();const seen={};
 let code=store.get('ttRoom');if(!code||!/^[a-z0-9]{5}$/.test(code)){code=Math.random().toString(36).slice(2,7).padEnd(5,'x');store.set('ttRoom',code)}
-const lgGo=(en,sv)=>{if(sv)store.set('ttLang',en?'en':'ar');location.replace((en?'/en.html':'/')+location.hash)};
+let lgN=EN;const lgGo=(en,sv)=>{if(sv)store.set('ttLang',en?'en':'ar');location.replace((en?'/en.html':'/')+location.hash)};
 const phoneHash=()=>{const m=location.hash.match(/^#(join|judge)-([a-z0-9]{5})$/);return m?{kind:m[1],code:m[2]}:null};
 function hostState(){
  if(F&&F.stage==='duel'&&D&&D.q)return{m:'duel',pic:String(D.q[0]),fl:D.q[2]?String(D.q[2]):'',a:String(D.q[1]),big:CATS[D.cat].pic?1:0,cat:CATS[D.cat].t,who:D.who,act:D.act,t:D.t.map(x=>Math.max(0,Math.round(x*10)/10)),lock:D.lock?1:0};
  return{m:'idle'};
 }
 function thPub(){try{return ambNow()[0]}catch(e){return ''}}
-function pushHost(){if(R&&!phoneHash())R.presence({r:'host',v:2,ln:EN?1:0,pp:PPR?1:0,lk:idLock()?1:0,on:[...phones],oj:judges?1:0,qa:qAns,rc:rcI,rf:rcF,names:S.names,colors:COLORS.slice(0,NP()),st:hostState(),sec:hostSec,emo:hostEmo,ff:ffPub(),w6:w6Pub(),mg:mgPub(),ph:phPub(),pg:pgPub(),th:thPub(),jg:jgNow()}).catch(()=>{})}
+function pushHost(){if(R&&!phoneHash())R.presence({r:'host',v:2,ln:lgN?1:0,pp:PPR?1:0,lk:idLock()?1:0,on:[...phones],oj:judges?1:0,qa:qAns,rc:rcI,rf:rcF,names:S.names,colors:COLORS.slice(0,NP()),st:hostState(),sec:hostSec,emo:hostEmo,ff:ffPub(),w6:w6Pub(),mg:mgPub(),ph:phPub(),pg:pgPub(),th:thPub(),jg:jgNow()}).catch(()=>{})}
 function judgeBar(){return `<div class="jstat"><span><i class="${judges?'on':''}"></i> ${judges?'تلفون الحكم موصول':'ما في تلفون حكم'}</span><button class="ghost qrb" style="min-height:40px;padding:4px 14px">وصّل التلفونات</button></div>`}
 function bindJudgeBar(){document.querySelectorAll('.qrb').forEach(b=>b.onclick=qrOpen)}
 const qrov=$('#qrov');
@@ -4384,7 +4392,7 @@ function rcMsg(pr,d){if(!d||pr.r!=='player'||pr.me!==rcI)return;const k={u:'Arro
 addEventListener('focusin',()=>{if(rcI>=0&&!phoneHash())rcFoc()});
 // ===== شاشة التلفون =====
 let jn=0;
-function phoneView(room){
+function phoneView(room){let tries=0;
  $('#app').classList.add('hidden');$('#judge').classList.remove('hidden');
  const jv=$('#jv');jv.innerHTML=`<p class="note" style="text-align:center" id="js">عم نوصل…</p><div id="jout" class="note"></div><div id="jb"></div><div class="row phbar" id="phbar"></div><div class="row"><button class="ghost" id="who" style="flex:0 1 auto;min-height:40px;padding:4px 16px">غيّر مين أنا</button><button id="jsw" class="hidden" style="flex:1 1 auto;min-height:46px;padding:4px 16px"></button></div>`;
  if(!room){$('#js').textContent='ما قدرنا نوصل. تأكّد إنّو في إنترنت، وإنّو اللعبة مفتوحة عالشاشة الكبيرة.';$('#who').classList.add('hidden');$('#jb').innerHTML='<div class="row"><button id="jre">🔄 جرّب كمان مرّة</button></div>';$('#jre').onclick=()=>location.reload();setTimeout(()=>location.reload(),12000);return}
@@ -4949,7 +4957,7 @@ function phoneView(room){
    jb.querySelector('.kind').textContent='إيموجي · '+String(H.emo.k||'');setPic($('#jpic'),[String(H.emo.pic||'')],1);jb.querySelector('.ans').textContent=String(H.emo.a);return}
   if(sig==='idle')return;sig='idle';jb.innerHTML=`<div class="phonecard"><div class="ans" style="font-size:30px">ناطرين…</div><p class="note">أجوبة الفلور والإيموجي بيطلعوا هون.</p></div>`;
  }
- let tries=0;room.onPeers(ch=>{tries=ch.tries|0;const h=ch.peers.find(p=>!p.sameTab&&p.presence&&p.presence.r==='host');H=h?h.presence:null;if(H&&H.ln!==undefined&&!!+H.ln!==EN){lgGo(+H.ln);return}const c=H&&H.th;if(H&&H.pp!==undefined&&!!+H.pp!==!!PPR)thSet(+H.pp);if(typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)){const s=document.body.style;s.setProperty('--pg',ambTone(c,.075));s.setProperty('--pa',ambTone(c,.085));s.setProperty('--pb',ambTone(c,.022));s.setProperty('--tl',hexMix(ambTone(c,.045),'#4a2b19',.35))}draw()},()=>{$('#js').textContent='انقطع الوصل.'});
+ room.onPeers(ch=>{tries=ch.tries|0;const h=ch.peers.find(p=>!p.sameTab&&p.presence&&p.presence.r==='host');H=h?h.presence:null;if(H&&H.ln!==undefined&&!!+H.ln!==EN){lgGo(+H.ln);return}const c=H&&H.th;if(H&&H.pp!==undefined&&!!+H.pp!==!!PPR)thSet(+H.pp);if(typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)){const s=document.body.style;s.setProperty('--pg',ambTone(c,.075));s.setProperty('--pa',ambTone(c,.085));s.setProperty('--pb',ambTone(c,.022));s.setProperty('--tl',hexMix(ambTone(c,.045),'#4a2b19',.35))}draw()},()=>{$('#js').textContent='انقطع الوصل.'});
 }
 
 // ===== وصل التلفونات بلا Claude (PeerJS) =====
@@ -4971,6 +4979,8 @@ function makeHost(tries=0){return new Promise(res=>{
   c.on('close',()=>{const e=conns.get(c.peer);if(!e||e.c!==c)return;conns.delete(c.peer);fire({left:[e.info]})});
  });
  peer.on('call',k=>{const e=conns.get(k.peer);if(!caH||!e){try{k.close()}catch(_){}return}k.answer();k.on('stream',s=>{if(k._s)return;k._s=1;caH(e.info.presence||{},s,k)})});
+ // الشاشة عم تتسكّر أو تتحدّث: منودّع التلفونات ليرجعوا يوصلوا دغري (بلاها بينطرو ١٠ ثواني)، والرمز بيضلّ هو ذاتو
+ addEventListener('pagehide',()=>{for(const {c} of conns.values())try{c.close()}catch(_){}try{peer.destroy()}catch(_){}});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  const api={presence(patch){Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];for(const {c} of conns.values())if(c.open)try{c.send({t:'p',p:mine})}catch(_){}return Promise.resolve()},
   onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}},onDraw(fn){drawH=fn},onFF(fn){ffH=fn},onW6(fn){w6H=fn},onMG(fn){mgH=fn},onPH(fn){phH=fn},onPG(fn){pgH=fn},onQ(fn){quH=fn},onRC(fn){rcH=fn},onCall(fn){caH=fn}};
 })}
@@ -7861,8 +7871,8 @@ const GMX=[
 const GMR=[['w','لعبة وحدة من الدولاب'],['x','مواجهات سريعة'],['m','ميني جيمز']];
 // ===== الثيم: ppr = ورق (كولاج)، وبلاه الكلاسيك (جوز وعاج ونحاس) =====
 let PPR=!phoneHash()&&store.get('ttTheme')!=='classic';
-const ENP=/(kwTab|ihTab|hrTab|abTab|wheelTab|scr|q|num)\.webp$/; // بوسترات عليها حرف: إلها نسخة بالإنجليزي
-const thPic=u=>{u=u.replace('-en.webp','.webp');return PPR?(EN?u.replace(ENP,'$1-en.webp'):u).replace('/img/post/w/','/img/clg/o/').replace('/img/post/','/img/clg/p/'):u.replace('/img/clg/o/','/img/post/w/').replace('/img/clg/p/','/img/post/')};
+const ENP=/\/(kwTab|ihTab|hrTab|abTab|wheelTab|scr|q|num)\.webp$/; // بوسترات عليها حرف: إلها نسخة بالإنجليزي
+const thPic=u=>{u=u.replace('-en.webp','.webp');return PPR?(EN?u.replace(ENP,'/$1-en.webp'):u).replace('/img/post/w/','/img/clg/o/').replace('/img/post/','/img/clg/p/'):u.replace('/img/clg/o/','/img/post/w/').replace('/img/clg/p/','/img/post/')};
 const cutW=(t,s=0)=>{const C=[['var(--ivory)',0],['url(/img/clg/tx.webp) 0 0/300px,#a32a24',1],['var(--brass)',0],['var(--wal)',1],['var(--kr)',0]];return String(t).split(/\s+/).map((w,i)=>{const [b,l]=C[(s+i*2+(i>1?1:0))%5];return `<span class="cw${l?' w':''}" style="--cb:${b};--r:${[-2.5,2,-1.5,3][(s+i)%4]}deg">${w}</span>`}).join(' ')};
 function thSet(on){PPR=on?1:0;if(!phoneHash())store.set('ttTheme',on?'paper':'classic');document.body.classList.toggle('ppr',!!on);document.querySelectorAll('img[src*="/img/post/"],img[src*="/img/clg/"]').forEach(i=>{const u=i.getAttribute('src');i.src=thPic(u)});const h=$('#app h1');if(h)h.innerHTML=on?[['شو','var(--ivory)',-4,1,0],['في','url(/img/clg/tx.webp) 0 0/300px,#a32a24',3,.92,1],['ما','var(--ivory)',-3,1.22,0],['في','var(--brass)',4,.96,0]].map(([w,b,r,z,l])=>`<span class="${l?'w':''}" style="--cb:${b};--r:${r}deg;font-size:${z}em">${w}</span>`).join(''):'شوفي مافي';document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('sel',(b.dataset.th==='1')===!!on));if(!phoneHash()){ambK='';ambP=null;if(on)ppLoad();else{ambC.canvas.width=48;ambC.canvas.height=27}ambSync();if(typeof gmRender==='function'&&$('#gmv').innerHTML)gmRender();pushHost()}}
 // ورق الخلفية: لون اللعبة، قماشة الورق، وفوقن ورقة العاج المشقوقة. رسمة وحدة كل ما يتغيّر اللون
@@ -7972,7 +7982,7 @@ if(!phoneHash()&&!APP&&Math.min(innerWidth,innerHeight)<560&&matchMedia('(pointe
 // تحديث التطبيق: بيسأل GitHub إذا في نسخة أجدد، والزرّ بينزّلها وبيركّبها
 if(APP){const b=$('#upb');window.appNew=v=>{b.textContent='🆕 حدّث اللعبة';b.title=v;b.classList.remove('hidden')};window.appUp=t=>{b.textContent=t};b.onclick=()=>APP.update();APP.ready()}
 // اللغة: index.html بالعربي و en.html بالإنجليزي (بتنعمل بـ tools/en). التلفونات بتلحق الشاشة
-{const b=$('#lgb');b.textContent=EN?'عربي':'English';b.onclick=()=>{SFX.ctl();if(PG||TR.st==='play'||(T.st&&T.st!=='setup'))ask('نغيّر لغة اللعبة؟ اللعبة الماشية هلّق بتوقف.',()=>lgGo(!EN,1));else lgGo(!EN,1)}}
+{const b=$('#lgb');b.textContent=EN?'عربي':'English';const go=()=>{lgN=!EN;pushHost();setTimeout(()=>lgGo(!EN,1),phones.size?350:0)};b.onclick=()=>{SFX.ctl();if(PG||TR.st==='play'||(T.st&&T.st!=='setup'))ask('نغيّر لغة اللعبة؟ اللعبة الماشية هلّق بتوقف.',go);else go()}}
 $('#phb').onclick=qrOpen;$('#trchip').onclick=$('#trgo').onclick=trGo;trChip();
 {const d=document,fb=$('#fsb'),can=!APP&&(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!matchMedia('(display-mode: standalone)').matches;
  const lbl=()=>fb.textContent=(d.fullscreenElement||d.webkitFullscreenElement)?'طلاع من الشاشة الكاملة':'شاشة كاملة';

@@ -1,6 +1,6 @@
 # شوفي مافي: notes for whoever edits this project
 
-Single-page game: everything is in `index.html` (one `<style>`, one `<script>`). It is played on an Android TV with the remote; phones join by QR (PeerJS). UI text is Lebanese Arabic.
+Single-page game: everything is in `index.html` (one `<style>`, one `<script>`). `en.html` is the English version: it is **generated**, never edit it (see "Two languages"). It is played on an Android TV with the remote; phones join by QR (PeerJS). UI text is Lebanese Arabic.
 
 ## The house animation style ("ستايل محطة 13")
 
@@ -32,7 +32,29 @@ Rules:
 - Funny lines come from a list through `pick('key',[...])`, so they do not repeat until all were used. Write at least 8.
 - In a table, points land row by row, then totals count up, then every overtake is shown one at a time (`trAnim`).
 
-## The look (ivory, walnut, brass)
+## The look: paper collage (default) and classic
+
+The owner chose the paper collage («ورق») for everything, and wants to be able to go back: players page → «شكل اللعبة» switches between `paper` and `classic` (`thSet`, store `ttTheme`, body class `ppr`, constant `PPR`). The phones follow the TV (`pp`).
+
+- Paper: torn cream paper, coloured paper on the top and bottom edges **in the colour of the open game** (dynamic, same `GMX`/`BANX` colours through `--pg --pa --pb --tl`), cut-out letters in the logo. Textures in `img/clg/`, posters `img/clg/p/<key>.webp`, banner objects `img/clg/o/<key>.webp`. `thPic(u)` turns a classic picture path into the paper one.
+- A new game needs both: `img/post/` (classic) and `img/clg/` (paper).
+- **No chess and no gambling** in pictures or texts (no pawns, dice, chips, cards for money, casino, lottery). The picture must explain the game. Never use a picture that can be read as something rude or silly.
+- Buttons whose colour means something (team, player, right/wrong) keep their colour in the paper theme.
+- Entry motion is `tabIn` / `lively`; both are short and off for `m13Calm()`.
+
+## Two languages
+
+The «English / عربي» button is in the top corner (`#lgb`, store `ttLang`). English is a second page, `en.html`, left to right, on the same address, so names, points and used questions are shared.
+
+- After **every** change to `index.html`: `npm i acorn` anywhere, then `NODE_PATH=<that>/node_modules node tools/en/build.js` and commit both files. It prints every text without a translation (`-v` shows them) and exits with 1.
+- `tools/en/dict.json`: `all` = translation of a text everywhere, `sect` = translation only inside one declaration (`GMX`, `phoneView`, `HTML`, `CSS`…). `patch.js`: code that differs in English (`patch` = exact replacements with their count, `ov` = whole declarations replaced, `css`). `banks.js`: banks that are written for English, not translated (big words, word grid, letters).
+- Ordinary things are in plain English. **Lebanese things stay Lebanese, in chat Arabic** (Shu Fi Ma Fi, Teta, man2oushe, proverbs, songs).
+- Put a number and its unit in one text with `${}`, so the translation can order them. Do not glue «و» to a tag.
+- `EN` is true in the English page. Pictures with letters have an English copy `-en.webp` (list in `ENP`).
+- The phones follow the TV (`ln` in `pushHost`), also in the middle of a session.
+- Word games use `lib/words/en.txt`. Android speaks Arabic or English depending on the text (`sayNow`).
+
+## The classic look (ivory, walnut, brass)
 
 The owner's family said an older look was childish ("ولدية"). Of the redesign that followed, the owner liked فرفطها and إنسان حيوان شي best ("mature") and asked for exactly that everywhere. So there is **one theme for posters and screens**:
 
@@ -56,7 +78,7 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 
 - Animate only `transform` and `opacity`. No blur, no big masks, no endless animations outside a short show.
 - Never restyle the whole document on a key press. Check the remote stays under about 60 ms per press.
-- Must fit 1920×1080, 1280×720 and 960×540 without scrolling.
+- Must fit 1920×1080, 1280×720 and 960×540 without scrolling. **Most Android TVs are 960×540** (`@media … max-height:620px` at the end of the CSS). Check with 6 and 8 players (8 is the most), both themes, both languages. Only the players page and the topics of ذا فلور scroll.
 
 ## Remote and overlays
 
@@ -65,13 +87,22 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 
 ## Tournament (البطولة)
 
-- **The judge is one of the players.** They do not play, and they get exactly what the winning team gets (the owner's rule). It applies to فريقان وحكم, وحش الـ600 and مافيا (`trJk`); `trJd(k)` says who it is, `trRes` gives the points.
+- **Points are real, never scaled** (the owner's rule): 700 in the game is 700 in the table. «✏ تعديل» lets them correct a mistake by hand.
+- Every game with teams lets you choose them, every game that has a judge asks who it is. Shared pieces: `tmChips`, `tmJdg`, `tmBind`, and `trTms` in the tournament.
+- The awards at the end (`AWS`) give bonus points and may change the winner. They vary: different awards and different sentences every time. Big achievements get a full show (`acBig`).
+- The winner's real photo is shown at the end.
+- **The judge is one of the players.** They do not play, and they get exactly what the winning team gets (the owner's rule). It applies to every game with a judge: فريقان وحكم, وحش الـ600, ذا فلور and مافيا (`trJk`); `trJd(k)` says who it is, `trRes` gives the points.
 - The TV asks «مين الحكم؟» before each of these games (`trJbar`) and forgets the answer after it (`trJ0`), so the same person does not judge every time. The judge does not count as a winner of the game, and a «رهان» card comes back to them.
 - The judge's phone gets a button «أنا الحكم بهاللعبة», and after it «رجّعني <name>» (`jg` in `pushHost`).
 - The winner of a game is decided on the points before the doubles and boosts.
 
 ## Phones
 
+- **Identity lock:** while a game is running nobody can take another player's place (`idLock`, `lk`); a change has to be approved on the TV (`askTv`).
+- **Remote on a phone** is optional: «🎮 بدّي الريموت», approved on the TV (`rc…`).
+- Photos are sent again until the TV says it got them (outbox); a phone reconnects by itself, and the TV says goodbye on `pagehide` so it is quick.
+- Never use `confirm`/`alert`: they freeze the TV. Use `ask`, `tell`, `noGo`.
+- In `phoneView` declare variables before `setMe` runs: a phone that is already known draws at once.
 - Games publish through `PG={tab,id,pub,on}`. `pub()` **must include `id`**, otherwise phone messages are dropped. Never use a field named `t`.
 - Pictures go as data URLs under 200,000 characters and stay in memory only.
 

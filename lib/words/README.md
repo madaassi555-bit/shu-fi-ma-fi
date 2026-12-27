@@ -15,7 +15,7 @@ This list is shared under CC BY-SA 4.0 too.
 
 # English word list
 
-`en.txt` is the same thing for the English version (`en.html`): about 106,000 known words, `#`, then about 10,500 common words. Lower case, letters only.
+`en.txt` is the same thing for the English version (`en.html`): about 114,000 known words, `#`, then about 10,500 common words. Lower case, letters only.
 
 - Source: [SCOWL](http://wordlist.aspell.net/) by Kevin Atkinson, through the npm package [wordlist-english](https://github.com/jacksonrayhamilton/wordlist-english) 1.2.1 (MIT). The licence is in `SCOWL-Copyright.txt`.
-- Changed here: levels 10–70 merged, accents and apostrophes removed, rude words left out.
+- Changed here: levels 10–70 merged, American and British spellings both kept, accents and apostrophes removed, rude words left out.
