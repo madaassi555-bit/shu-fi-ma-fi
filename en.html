@@ -1096,7 +1096,7 @@ body.m13quake .m13main,body.m13quake .m13fx,body.m13quake .m13call{animation:m13
 .trr s{text-decoration:none;color:var(--mt,var(--mint));font-family:var(--fd,"Beiruti");opacity:0;transform:translateY(14px);transition:transform .3s,opacity .3s;direction:ltr;min-width:2.4em;text-align:center}.trr s.on{opacity:1;transform:none}.trr s.neg{color:#d57d82}.trr s.pop,.trr em.pop,.trsay.pop{animation:trPop .42s cubic-bezier(.2,1.7,.4,1)}@keyframes trPop{from{transform:scale(2.4);opacity:0}}.trsay.pop{animation-name:trPop2}@keyframes trPop2{from{transform:translateY(20px) scale(.92);opacity:0}}
 .trr.hit{animation:trHit .5s}.trr.hitw{animation:trHitW .6s}.trr.hitc{animation:trHitC .7s}.trr.pas{animation:trPas .7s}@keyframes trHit{25%{background:#ffffff3d}}@keyframes trHitW{0%,40%{background:var(--gold)}20%,60%{background:#725d32}}@keyframes trHitC{0%,40%{background:#756b9e}20%,60%{background:#25221f}}@keyframes trPas{0%,40%{background:#793436}20%,60%{background:#261317}}
 .trr.lift{animation:trLift .12s linear infinite}@keyframes trLift{0%,100%{rotate:-.5deg;scale:1.03}50%{rotate:.5deg;scale:1.045}}.trt.trq{animation:m13Quake .5s}
-.supz{display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0}.supz span{display:inline-flex;align-items:center;gap:8px;background:var(--sh,#0005);border-inline-start:6px solid var(--c);border-radius:8px;padding:4px 14px;font-size:clamp(16px,2.6vh,30px)}.supz b{color:var(--ct,var(--c))}.supz i{font-style:normal;font-family:var(--fd,"Beiruti");font-size:1.25em;color:var(--gt,var(--gold))}
+.supz{display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0}.supz>span{display:inline-flex;align-items:center;gap:8px;background:var(--sh,#0005);border-inline-start:6px solid var(--c);border-radius:8px;padding:4px 14px;font-size:clamp(16px,2.6vh,30px)}.supz b{color:var(--ct,var(--c))}.supz i{font-style:normal;font-family:var(--fd,"Beiruti");font-size:1.25em;color:var(--gt,var(--gold))}
 .trr q{quotes:none;font-size:.75em;margin-inline-start:.4em;letter-spacing:.05em}
 /* ===== ألعاب الكاميرا ===== */
 .hdst{--ar:1.778;position:relative;aspect-ratio:var(--ar);background:#0a0806;border-radius:8px;overflow:hidden;contain:strict}.hdvid,.hdph,.hdob,.hdnm,.hdfl{position:absolute;inset:0}.hdfr,.hdph img{width:100%;height:100%;object-fit:fill;display:block}.hdfr{transform:scaleX(-1)}.hdvid{container-type:size}.hdlv{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:fill;transform:translate(-50%,-50%) scaleX(-1) rotate(var(--rot,0deg))}.hdlv.sw{width:100cqh;height:100cqw}.hdfr:not([src]){display:none}
@@ -1497,7 +1497,7 @@ button:active{transform:scale(.96)}
 .ban .bt{padding-inline-end:0;padding-inline-start:calc(max(21vh,var(--bh,0px) + 3vh)*1.2)}
 .ppr .ban .bt{padding-inline-start:0;padding-inline-end:calc(max(21vh,var(--bh,0px) + 3vh)*1.2)}
 .ppr .banimg{left:auto;right:1.2vw}
-.mgletters span{text-transform:uppercase}.cnbar{white-space:nowrap}@media (orientation:landscape) and (min-width:900px) and (max-height:1100px){#legend{display:none}}.cnph button{font-size:11px;overflow-wrap:normal;letter-spacing:-.02em}
+.mgletters span{text-transform:uppercase}#trv .trset{padding-block:9px}#trv .trset .trgs{margin:3px 0}.cnbar{white-space:nowrap}@media (orientation:landscape) and (min-width:900px) and (max-height:1100px){#legend{display:none}}.cnph button{font-size:11px;overflow-wrap:normal;letter-spacing:-.02em}
 @keyframes hbarr{50%{transform:translateX(12px)}}
 @media (orientation:landscape) and (min-width:900px) and (max-height:800px){.cnhow p{font-size:.76em;line-height:1.28}.cnhow>div{padding:4px 9px}.hdset .hdpl{gap:4px}.hdset .hdpl button{padding-inline:7px;font-size:13px}.hdset .l{margin-top:.3vh}}
 </style>
@@ -3330,7 +3330,7 @@ const MGINFO={stop:["⏱ Stop at 10","When STOP appears on your phones, everyone
  mem:["🧠 Remember the colours","Colours light up on the screen in order. Repeat the order on your phones. One more colour every round, and a mistake puts you out. The last one standing wins."],
  scr:["🔤 Unscramble the word","The letters are mixed up! The first to shout the right word wins."],
  chg:["👀 What changed?","Look carefully at the shapes… they disappear and come back with one thing changed. The first to spot it wins."],
- ftc:["🏃 First one who…","A task shows up on the screen. Get up and run! The first to do it wins."],
+ ftc:["🏃 First one who...","A task shows up on the screen. Get up and run! The first to do it wins."],
  cnt:["👁 Quick Count","Shapes show for a few seconds, then disappear, and then we ask how many there were. The first to say the right number wins."],
  bz:["⚡ Fastest Tap","Wait for it… the moment the button on your phone turns green, tap! The fastest wins, and too early means you're out."]};
 // «أوّل واحد…»: مهمّات بالبيت، بلا سكاكين ولا قزاز ولا شي بيخوّف
@@ -3449,7 +3449,7 @@ function mgFtc(p,g){const q=pick('mgf',FTC);
  mgOpen(p,g,`<div class="mgbig" id="mgs">Ready? Feet on the floor!</div><div class="mgq mgtask hidden" id="mgq">${q}</div><div class="timer hidden" id="t"></div><div class="row" id="mgb"><button id="mggo">Go!</button></div><div id="mgwb" class="hidden">${mgWhoBtns("Who did it first?")}</div>`);
  $('#mggo').onclick=()=>{$('#mgb').classList.add('hidden');let n=3;$('#mgs').textContent=n;tone(520,.12,'square',.08);
   mgI=setInterval(()=>{n--;if(n>0){$('#mgs').textContent=n;tone(520,.12,'square',.08);return}clearInterval(mgI);MG.ph='go';pushHost();M13S.slam();SFX.ding();
-   $('#mgs').textContent="The first one who…";['#mgq','#t','#mgwb'].forEach(x=>$(x).classList.remove('hidden'));countdown($('#t'),60,()=>{$('#t').textContent="Time's up!"})},750)};
+   $('#mgs').textContent="The first one who...";['#mgq','#t','#mgwb'].forEach(x=>$(x).classList.remove('hidden'));countdown($('#t'),60,()=>{$('#t').textContent="Time's up!"})},750)};
  mgBindWho(p)}
 // 👁 عدّوا: كم شكل كان في؟
 function mgCnt(p,g){const shp=Object.keys(MGSH),SN={c:"circles",s:"squares",t:"triangles",d:"diamonds",st:"stars",h:"hearts"},CNM=["Red","Blue","Yellow","Green","Purple","Orange"],
@@ -4539,7 +4539,7 @@ function phoneView(room){let tries=0;
   if(m.g==='mem'&&mgL.n!==m.n){mgL.n=m.n;mgL.seq=[]}
   const s='mg'+JSON.stringify([id,m.ph,m.n,done,alive,mgL.mine,mgL.seq.length]);if(s===sig)return;sig=s;
   const msend=o=>room.send&&room.send(Object.assign({t:'m',id},o));
-  const T={stop:"⏱ Stop at 10",num:"🔢 Closest number",mem:"🧠 Remember the colours",scr:"🔤 Unscramble the word",chg:"👀 What changed?",ftc:"🏃 First one who…",cnt:"👁 Quick Count",bz:"⚡ Fastest Tap"}[m.g]||"Mini game",out=Array.isArray(m.pl)&&!m.pl.map(Number).includes(me.i);
+  const T={stop:"⏱ Stop at 10",num:"🔢 Closest number",mem:"🧠 Remember the colours",scr:"🔤 Unscramble the word",chg:"👀 What changed?",ftc:"🏃 First one who...",cnt:"👁 Quick Count",bz:"⚡ Fastest Tap"}[m.g]||"Mini game",out=Array.isArray(m.pl)&&!m.pl.map(Number).includes(me.i);
   let h=`<div class="phonecard mgph"><div class="kind">Mini game · ${T}</div>`;
   if(m.ph==='done')h+=`<div class="ans" style="font-size:28px">It's over! 🏁</div><p class="note">See who won on the big screen.</p>`;
   else if(out)h+=`<div class="ans" style="font-size:26px">📣 This surprise isn't for you</div><p class="note">You're comfy up there in the table. Cheer for the others!</p>`;

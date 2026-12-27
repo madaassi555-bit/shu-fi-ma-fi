@@ -37,7 +37,7 @@ exports.css=s=>s.replace('</style>',`
 .ban .bt{padding-inline-end:0;padding-inline-start:calc(max(21vh,var(--bh,0px) + 3vh)*1.2)}
 .ppr .ban .bt{padding-inline-start:0;padding-inline-end:calc(max(21vh,var(--bh,0px) + 3vh)*1.2)}
 .ppr .banimg{left:auto;right:1.2vw}
-.mgletters span{text-transform:uppercase}.cnbar{white-space:nowrap}@media (orientation:landscape) and (min-width:900px) and (max-height:1100px){#legend{display:none}}.cnph button{font-size:11px;overflow-wrap:normal;letter-spacing:-.02em}
+.mgletters span{text-transform:uppercase}#trv .trset{padding-block:9px}#trv .trset .trgs{margin:3px 0}.cnbar{white-space:nowrap}@media (orientation:landscape) and (min-width:900px) and (max-height:1100px){#legend{display:none}}.cnph button{font-size:11px;overflow-wrap:normal;letter-spacing:-.02em}
 @keyframes hbarr{50%{transform:translateX(12px)}}
 @media (orientation:landscape) and (min-width:900px) and (max-height:800px){.cnhow p{font-size:.76em;line-height:1.28}.cnhow>div{padding:4px 9px}.hdset .hdpl{gap:4px}.hdset .hdpl button{padding-inline:7px;font-size:13px}.hdset .l{margin-top:.3vh}}
 </style>`);
