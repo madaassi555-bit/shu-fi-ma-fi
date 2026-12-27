@@ -110,6 +110,19 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 android/test/tv.py old.apk debug.apk shu-fi-ma-fi.apk shots
 
+      - name: Try it on an old Android TV
+        if: always() && github.ref != 'refs/heads/main'
+        timeout-minutes: 10
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 android/test/tv_old.py shu-fi-ma-fi.apk shots
+
       - name: Publish the test copy
         if: always() && github.ref != 'refs/heads/main' && steps.key.outputs.kind == 'release'
         env:

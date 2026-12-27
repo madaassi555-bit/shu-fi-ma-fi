@@ -69,6 +69,7 @@ public class LauncherActivity extends Activity {
     private FrameLayout root;
     private WebView web;
     private Loading loading;
+    private OldEngine old;
     private final long born = SystemClock.uptimeMillis();
     private SharedPreferences keep;
     private TextToSpeech tts;
@@ -112,7 +113,7 @@ public class LauncherActivity extends Activity {
             try {
                 WebSettings.getDefaultUserAgent(app);
             } catch (RuntimeException ignored) {
-                // ما في WebView: openGame بيفتح المتصفّح
+                // ما في WebView: openGame بيقول شو العمل
             }
         }).start();
         keep = getPreferences(MODE_PRIVATE);
@@ -126,20 +127,22 @@ public class LauncherActivity extends Activity {
         }));
     }
 
-    /** @return false إذا محرّك العرض بالجهاز قديم وفتحنا المتصفّح بدالو. */
+    /** @return false إذا محرّك العرض بالجهاز قديم: منطلّع شاشة بتقول شو العمل. */
     @SuppressLint("SetJavaScriptEnabled")
     private boolean openGame() {
         try {
             web = new WebView(this);
         } catch (RuntimeException e) { // ما في WebView بالجهاز
-            openInBrowser(HOME);
-            finish();
+            web = null;
+            oldEngine(0);
             return false;
         }
         WebSettings s = web.getSettings();
-        if (engine(s.getUserAgentString()) < MIN_ENGINE) {
-            openInBrowser(HOME);
-            finish();
+        int have = engine(s.getUserAgentString());
+        if (have < MIN_ENGINE) {
+            web.destroy();
+            web = null;
+            oldEngine(have);
             return false;
         }
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
@@ -168,6 +171,20 @@ public class LauncherActivity extends Activity {
         web.loadUrl(keep.getBoolean("en", false) ? HOME + "en.html" : HOME);
         web.requestFocus();
         return true;
+    }
+
+    private void oldEngine(int have) {
+        Log.i("ShuFiMaFi", "old engine: " + have);
+        if (loading != null) {
+            root.removeView(loading);
+            loading = null;
+        }
+        old = new OldEngine(this, keep.getBoolean("en", false), have, MIN_ENGINE, () -> {
+            openInBrowser(HOME);
+            finish();
+        });
+        root.addView(old, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     private static int engine(String ua) {
@@ -267,6 +284,11 @@ public class LauncherActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (old != null && OldEngine.installed() >= MIN_ENGINE) { // رجعوا من بعد التحديث
+            old = null;
+            recreate();
+            return;
+        }
         if (web != null) web.onResume();
     }
 

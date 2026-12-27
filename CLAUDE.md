@@ -154,5 +154,6 @@ Standalone: the game files are packed into the APK (`copyGame` in `android/app/b
 - In the game, `APP` (`window.ShoofeeApp`, null in a browser) is the bridge: `ready exit say update version lang`. Java calls `appBack()` (Back button), `appNew(v)` and `appUp(text)` (update button).
 - WebView has no `wakeLock`, `speechSynthesis`, install prompt or service worker: anything like that needs a native answer in the bridge.
 - A change to the game reaches the TV only with a new APK. Every push to `main` that touches the game builds one, and the app shows «حدّث اللعبة». Phones always run the live site, so keep the messages between TV and phones compatible with the previous app version.
+- The WebView is the TV's own (Android System WebView) and must be Chrome 88 or newer (`MIN_ENGINE`). On an older or missing one the app shows `OldEngine` (what is wrong, a button to update it in Google Play, the browser as second choice). It never jumps to a browser by itself: the owner took that for a broken app. `android/test/tv_old.py` checks it on an Android 9 TV.
 - `lib/pose` is left out of the APK (phones only). Everything else the TV needs must be in `index.html`, `img/`, `lib/` or `pics.json`; nothing from other hosts.
 - Branch pushes run `android/test/tv.py` on an Android TV emulator. Read its report and pictures in the `apk-test` pre-release.
