@@ -12,6 +12,10 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.media.AudioAttributes;
+import android.media.SoundPool;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -68,6 +72,13 @@ class Loading extends ViewGroup {
     private long landed;
     private boolean over;
     private float u;
+    /** الأصوات: خبطة، طلعة، إيقاع، فتحة. انعملوا من نفس كود الموقع (android/tools/ld-sound.js). */
+    private static final int[] RAW = {R.raw.ld_slam, R.raw.ld_pop, R.raw.ld_loop, R.raw.ld_open};
+    private static final int SLAM = 0, POP = 1, LOOP = 2, OPEN = 3;
+    private final int[] snd = new int[4];
+    private SoundPool pool;
+    private int beat;
+    private int heard;
 
     Loading(Context c, SharedPreferences keep) {
         super(c);
@@ -107,6 +118,25 @@ class Loading extends ViewGroup {
         turn.setInterpolator(new LinearInterpolator());
         turn.start();
         bar.to(.1f, 700);
+        if (keep.getBoolean("sound", true)) {
+            pool = new SoundPool.Builder().setMaxStreams(6).setAudioAttributes(
+                    new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build();
+        }
+    }
+
+    /** @return رقم الصوت الشغّال، أو 0 إذا ما في صوت أو بعدو ما تحضّر. */
+    private int sound(int k, int loop) {
+        int id = pool == null || snd[k] == 0 ? 0 : pool.play(snd[k], 1, 1, 1, loop, 1);
+        if (id != 0) heard++;
+        if (k == OPEN) android.util.Log.i("ShuFiMaFi", "loading sounds played: " + heard);
+        return id;
+    }
+
+    /** التطبيق راح لورا أو خلصت الشاشة. */
+    void quiet() {
+        if (pool != null) pool.release();
+        pool = null;
     }
 
     private ImageView pic() {
@@ -124,7 +154,11 @@ class Loading extends ViewGroup {
     /** محرّك العرض جاهز: من هون ورايح الشاشة فاضية للحركة. */
     void play() {
         progress(5);
+        final SoundPool sp = pool;
         new Thread(() -> {
+            if (sp != null) {
+                for (int i = 0; i < 4; i++) snd[i] = sp.load(getContext(), RAW[i], 1);
+            }
             final Bitmap[] t = new Bitmap[4];
             for (int i = 0; i < 4; i++) t[i] = load("t" + (i + 1));
             post(() -> fly(t));
@@ -149,6 +183,9 @@ class Loading extends ViewGroup {
             a.setStartDelay(100 + i * 220);
             a.setInterpolator(new AccelerateInterpolator(.8f));
             a.start();
+            postDelayed(() -> {
+                if (!over) sound(SLAM, 0);
+            }, 100 + i * 220 + 130);
             // خبطة صغيرة وقت توصل
             postDelayed(() -> {
                 if (over) return;
@@ -157,6 +194,9 @@ class Loading extends ViewGroup {
             }, 100 + i * 220 + 360);
         }
         landed = SystemClock.uptimeMillis() + 1500;
+        postDelayed(() -> {
+            if (!over) beat = sound(LOOP, -1);
+        }, 1550);
         postDelayed(this::talk, 300);
         postDelayed(this::hop, 2600);
         postDelayed(this::pop, 1500);
@@ -190,6 +230,7 @@ class Loading extends ViewGroup {
             v.animate().alpha(0).scaleX(.7f).scaleY(.7f).setInterpolator(null).setDuration(160)
                     .withEndAction(() -> {
                         if (over) return;
+                        sound(POP, 0);
                         v.setImageBitmap(b);
                         v.setScaleX(.5f);
                         v.setScaleY(.5f);
@@ -227,6 +268,8 @@ class Loading extends ViewGroup {
         postDelayed(() -> {
             if (over) return;
             over = true;
+            if (pool != null && beat != 0) pool.stop(beat);
+            sound(OPEN, 0);
             float h = getHeight();
             leave(red, -1.2f * h);
             leave(star, -1.2f * h);
@@ -252,6 +295,8 @@ class Loading extends ViewGroup {
     protected void onDetachedFromWindow() {
         over = true;
         super.onDetachedFromWindow();
+        // منترك آخر رنّة تكمّل
+        new Handler(Looper.getMainLooper()).postDelayed(this::quiet, 1600);
     }
 
     @Override

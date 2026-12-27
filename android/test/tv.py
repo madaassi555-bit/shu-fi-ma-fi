@@ -108,6 +108,8 @@ def opened():
 
 
 times = [opened()]
+snd = (re.findall(r'loading sounds played: (\d+)', adb('logcat', '-d', '-s', 'ShuFiMaFi')) or ['0'])[0]
+say(int(snd) >= 5, 'loading screen plays its sounds', snd)
 ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
 if not ok:  # مين سكّرو، وليش؟
     print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))
