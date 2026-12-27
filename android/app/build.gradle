@@ -7,7 +7,7 @@ plugins {
 def gameDir = layout.buildDirectory.dir('generated/game')
 def copyGame = tasks.register('copyGame', Sync) {
     from(rootProject.file('..')) {
-        include 'index.html', 'pics.json', 'manifest.json', '*.png', 'img/**', 'lib/**'
+        include 'index.html', 'en.html', 'pics.json', 'manifest.json', '*.png', 'img/**', 'lib/**'
         exclude 'lib/pose/**'
     }
     into gameDir.map { it.dir('game') }

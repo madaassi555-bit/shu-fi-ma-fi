@@ -69,7 +69,7 @@ public class LauncherActivity extends Activity {
     private WebView web;
     private View splash;
     private TextToSpeech tts;
-    private boolean ttsArabic;
+    private boolean ttsReady;
     private boolean updating;
     private BroadcastReceiver installResult;
 
@@ -368,15 +368,24 @@ public class LauncherActivity extends Activity {
 
     private void speak(String text) {
         if (tts != null) {
-            if (ttsArabic) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "m");
+            sayNow(text);
             return;
         }
         tts = new TextToSpeech(this, st -> ui.post(() -> {
-            if (st != TextToSpeech.SUCCESS || tts == null) return;
-            ttsArabic = tts.setLanguage(new Locale("ar")) >= TextToSpeech.LANG_AVAILABLE;
+            if (tts == null) return;
+            ttsReady = st == TextToSpeech.SUCCESS;
+            if (!ttsReady) return;
             tts.setSpeechRate(.92f);
-            if (ttsArabic) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "m");
+            sayNow(text);
         }));
+    }
+
+    /** اللعبة بالعربي أو بالإنجليزي: اللغة من النصّ نفسو. */
+    private void sayNow(String text) {
+        if (!ttsReady) return;
+        boolean ar = text.codePoints().anyMatch(c -> c >= 0x0600 && c <= 0x06FF);
+        if (tts.setLanguage(ar ? new Locale("ar") : Locale.US) < TextToSpeech.LANG_AVAILABLE) return;
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "m");
     }
 
     // ---------- التحديث ----------
