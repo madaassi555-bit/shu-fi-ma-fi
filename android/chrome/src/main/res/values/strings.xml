@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chrome_name">شوفي مافي كروم</string>
+    <string name="need_chrome">هالنسخة بتفتح عن طريق Google Chrome. نزّلوه أوّل، وارجعوا افتحوا اللعبة.</string>
+    <string name="asset_statements" translatable="false">
+        [{
+            \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+            \"target\": {
+                \"namespace\": \"web\",
+                \"site\": \"https://shu-fi-ma-fi.vercel.app\"
+            }
+        }]
+    </string>
+</resources>
