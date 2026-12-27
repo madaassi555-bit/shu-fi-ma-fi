@@ -13,12 +13,13 @@ exports.patch=[
 ["WD.lt.join(' و ')","WD.lt.map(c=>c.toUpperCase()).join(' و ')"],
 ["fetch('/lib/words/ar.txt')","fetch('/lib/words/en.txt')"],
 ["'abj','أبجد هوز'","'abj','A → Z'"],["'alf','أ ب ت ث'","'alf','Z → A'"],
-["join(' و')","join(' و ')"],['href="/lib/fonts/lalezar-ar.woff2"','href="/lib/fonts/lalezar-la.woff2"'],['<span class="hbarr">←</span>','<span class="hbarr">→</span>'],["من <b>${m13Fmt(1)}</b> لـ <b>","من <b>${m13Fmt(1)}</b> to <b>"],["CLOSE","",0]
+["join(' و')","join(' و ')"],['href="/lib/fonts/lalezar-ar.woff2"','href="/lib/fonts/lalezar-la.woff2"'],["d:pick('aw'+k,X).replace('#',f(c.v))","d:pick('aw'+k,X).replace('#',f(c.v)).replace(/^[a-z]/,x=>x.toUpperCase())"],['<span class="hbarr">←</span>','<span class="hbarr">→</span>'],["من <b>${m13Fmt(1)}</b> لـ <b>","من <b>${m13Fmt(1)}</b> to <b>"],["CLOSE","",0]
 ].filter(p=>p[2]!==0);
 exports.keep=[];
 // تعريفات كاملة بتتبدّل: {الاسم: الكود الجديد}
 const pl=f=>`s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')${f}`;
 exports.ov={
+cntAr:"(v,o,t,p)=>v+' '+(v===1?p.replace(/s$/,''):p)",awG:"v=>v+(v===1?' game':' games')",awM:"v=>v===1?'once':v===2?'twice':v+' times'",awP:"v=>v+(v===1?' place':' places')",
 MGW:J(B.MGW.map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase())),KWB:J(B.KWB),CNW:J([...new Set(B.CNW)]),ABL:J(B.ABL),IHX:J(B.IHX),
 ABG:J(['ABCDE','FGHIJ','KLMNO','PQRST','UVWXYZ']),ABA:J('ZYXWVUTSRQPONMLKJIHGFEDCBA'),ABHARD:J('QVXZ'),
 HRL:"[...'abcdefghijklmnopqrstuvwxyz']",
