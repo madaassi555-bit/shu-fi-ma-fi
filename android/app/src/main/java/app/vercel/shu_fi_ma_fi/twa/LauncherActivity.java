@@ -67,6 +67,10 @@ public class LauncherActivity extends Activity {
     private FrameLayout root;
     private WebView web;
     private Loading loading;
+    static int vr, gone;
+    static long T0;
+    static boolean rd;
+    static void lg(String m) { android.util.Log.i("LDX", vr + " " + (android.os.SystemClock.uptimeMillis() - T0) + " " + m); }
     private SharedPreferences keep;
     private TextToSpeech tts;
     private boolean ttsReady;
@@ -104,6 +108,23 @@ public class LauncherActivity extends Activity {
 
         // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف الشاشة شي ثانية عالتلفزيونات الضعيفة
         keep = getPreferences(MODE_PRIVATE);
+        vr = getIntent().getIntExtra("ldv", 1);
+        T0 = android.os.SystemClock.uptimeMillis();
+        final long[] fr = {T0, 0, 0, 0};
+        android.view.Choreographer.getInstance().postFrameCallback(new android.view.Choreographer.FrameCallback() {
+            @Override
+            public void doFrame(long n) {
+                long t = android.os.SystemClock.uptimeMillis();
+                fr[1] = Math.max(fr[1], t - fr[0]);
+                if (t - fr[0] > 150) { fr[2] += t - fr[0]; lg("gap " + (t - fr[0])); }
+                fr[0] = t;
+                fr[3]++;
+                if (vr == 2 && web != null && loading != null && !rd) web.setAlpha(fr[3] % 12 == 0 ? 1 : 0);
+                if (gone < 8) android.view.Choreographer.getInstance().postFrameCallback(this);
+                else lg("END frames " + fr[3] + " maxgap " + fr[1] + " sumgaps " + fr[2]);
+                if (loading == null) gone++;
+            }
+        });
         loading = new Loading(this, keep);
         root.addView(loading, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -144,7 +165,8 @@ public class LauncherActivity extends Activity {
         s.setAllowContentAccess(false);
         web.setBackgroundColor(Color.TRANSPARENT);
         // ما منرسم اللعبة وهيي عم تتحمّل: بيوقّف حركة شاشة التحميل عالأجهزة الضعيفة
-        if (loading != null) web.setAlpha(0);
+        if (loading != null && vr != 0) web.setAlpha(0);
+        lg("webview");
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
@@ -172,11 +194,14 @@ public class LauncherActivity extends Activity {
             hideLoading();
             return;
         }
+        lg("ready");
+        rd = true;
         loading.progress(90);
         web.setAlpha(1);
         web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
             @Override
             public void onComplete(long id) {
+                lg("visual");
                 ui.postDelayed(LauncherActivity.this::hideLoading, 450);
             }
         });
@@ -186,6 +211,7 @@ public class LauncherActivity extends Activity {
     private void hideLoading() {
         final Loading l = loading;
         if (l == null) return;
+        lg("open");
         loading = null;
         if (web != null) web.setAlpha(1);
         l.open(() -> root.removeView(l));
@@ -372,6 +398,8 @@ public class LauncherActivity extends Activity {
         /** لغة اللعبة، لشاشة التحميل المرّة الجاي. */
         @JavascriptInterface
         public void lang(String l) {
+            lg("loaded");
+            ui.post(() -> { if (vr != 3) { rd = true; if (web != null) web.setAlpha(1); } });
             keep.edit().putBoolean("en", "en".equals(l)).apply();
         }
 
