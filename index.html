@@ -1287,6 +1287,15 @@ body:not(.st) .phonecard{background:#1f0f074d}
 .exitov .exitc{background:linear-gradient(170deg,#5a3520,#341c10);border-color:#d6a05066;box-shadow:var(--lift)}
 .st .exitov{background:#1a0c06d9}
 .banimg[src*="/floorTab."]{-webkit-mask:linear-gradient(90deg,#000 32%,#0000 46%);mask:linear-gradient(90deg,#000 32%,#0000 46%)}
+#jcod{margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--tl,#4a2c1a);box-shadow:var(--lift);display:grid;gap:8px;text-align:center}#jcod div{display:flex;gap:8px}#jcod input{flex:1;min-width:0;direction:ltr;text-align:center;font-size:24px;letter-spacing:.2em}#jcod button{min-height:50px;padding:4px 22px}
+.qrcd{text-align:center;margin:6px 0}.qrcd .cd{font-size:1.5em;letter-spacing:.14em;color:var(--gold);user-select:all}
+@media (min-width:900px) and (orientation:landscape){#qrcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:36px;align-content:center;width:min(94vw,1500px);max-width:none}#qrcard>*{grid-column:1}#qrcard .qrl{grid-column:2;grid-row:1/span 9;align-self:center;max-width:38vw}#qrcard .qrl .link{font-size:clamp(11px,.9vw,16px)}}
+/* الريموت عالتلفون */
+#rcpad{position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,var(--pa,#5a3520),var(--pb,#1c0f08));display:flex;flex-direction:column;gap:14px;padding:max(16px,env(safe-area-inset-top)) 18px 22px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.rctop{display:flex;justify-content:space-between;align-items:center;font-size:20px}.rctop button{min-height:40px;padding:4px 16px}.rcfo{margin:0;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Beiruti";font-size:24px;color:var(--gold);background:#0003;border-radius:10px;padding:6px 14px}
+.rctx{display:flex;gap:8px}.rctx input{flex:1;min-height:50px;font-size:20px}.rctx button{width:64px}
+.rcgr{direction:ltr;flex:1;display:grid;grid-template:"a u b" 1fr "l o r" 1.15fr "c d e" 1fr/1fr 1.15fr 1fr;gap:12px;max-height:440px;width:100%;max-width:440px;margin:auto}.rcgr button{font-size:34px;min-height:0;padding:0;touch-action:none}.rcgr [data-k=u]{grid-area:u}.rcgr [data-k=d]{grid-area:d}.rcgr [data-k=l]{grid-area:l}.rcgr [data-k=r]{grid-area:r}.rcgr [data-k=ok]{grid-area:o;border-radius:50%;background:var(--brass,#d2a24c);color:#1f1108;font-size:40px;font-family:"Beiruti"}
+.rcbt{display:flex;gap:12px}.rcbt button{flex:1;min-height:60px;font-size:19px}#jout{text-align:center;font-weight:800;min-height:0}.qrhlp{font-size:.85em;opacity:.85}#rcl .chips{justify-content:center}.trrs button{direction:ltr}button.pgcam{width:100%;border:0}
 </style>
 </head>
 <body>
@@ -2943,19 +2952,26 @@ const ini=n=>esc([...String(n||'?').trim()][0]||'?');
 function av(i,cls){const im=PIC(i);return im?`<img class="av ${cls||''}" src="${im}" alt="" style="--c:${COLORS[i]}">`:`<span class="av ini ${cls||''}" style="--c:${COLORS[i]}">${ini(S.names[i])}</span>`}
 function tav(k,name,c,cls){const im=TPIC(k);return im?`<img class="tav ${cls||''}" src="${im}" alt="" style="--c:${c}">`:''}
 // صورة من الكاميرا أو المعرض، منصغّرها قبل ما نبعتها
-function shrinkImg(file,w,h){return new Promise(res=>{if(!file){res(null);return}const u=URL.createObjectURL(file),im=new Image();
- im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;
-  c.getContext('2d').drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,h);URL.revokeObjectURL(u);let d=c.toDataURL('image/jpeg',.8);if(d.length>150000)d=c.toDataURL('image/jpeg',.55);res(okImg(d)?d:null)};
- im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
-function pickPhoto(team,cb){const f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';document.body.append(f);
- f.onchange=()=>{shrinkImg(f.files&&f.files[0],team?360:220,team?240:220).then(d=>{f.remove();if(d)cb(d)})};f.click()}
+// صور ٢٠٠ ميغابيكسل (متل S26 Ultra) كانت تخلّص ذاكرة المتصفّح: منطلب منّو يفتحها صغيرة من الأوّل
+async function shrinkImg(file,w,h){if(!file)return null;let im=null,u='';
+ for(const o of [{resizeWidth:1100,resizeQuality:'medium'},undefined]){if(im||!window.createImageBitmap)break;try{im=await createImageBitmap(file,o)}catch(e){}}
+ if(!im)im=await new Promise(res=>{const i=new Image();try{u=URL.createObjectURL(file)}catch(e){res(null);return}i.onload=()=>res(i);i.onerror=()=>res(null);i.src=u});
+ try{const W0=im&&(im.naturalWidth||im.width),H0=im&&(im.naturalHeight||im.height);if(!W0||!H0)return null;const c=document.createElement('canvas');c.width=w;c.height=h;const r=Math.max(w/W0,h/H0),sw=w/r,sh=h/r;
+  c.getContext('2d').drawImage(im,(W0-sw)/2,(H0-sh)/2,sw,sh,0,0,w,h);let d='';for(const q of [.8,.55,.35,.2]){d=c.toDataURL('image/jpeg',q);if(d.length<=150000)break}return okImg(d)?d:null}catch(e){return null}finally{if(u)URL.revokeObjectURL(u);if(im&&im.close)im.close()}}
+// محلّ اختيار الصورة بيضلّ موجود برّا الشاشة: كان ينمحى لمّا تنرسم الشاشة والكاميرا بعدها مفتوحة، فالصورة تضيع
+let picIn=null;const picBad=()=>tell('هالصورة ما انفتحت معنا 😕<br>جرّب صورة تانية، أو خود سكرين شوت للصورة وابعتو.');
+function pickFile(cap,cb){if(picIn)picIn.remove();const f=picIn=document.createElement('input');f.type='file';f.accept='image/*';if(cap)f.setAttribute('capture',cap);f.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0';document.body.append(f);
+ f.onchange=()=>{const x=f.files&&f.files[0];if(x)cb(x)};f.click()}
+function pickPhoto(team,cb,wait){pickFile('',x=>{if(wait)wait();shrinkImg(x,team?360:220,team?240:220).then(d=>{if(d)cb(d);else{if(wait)wait(1);picBad()}})})}
 function phRefresh(){render();if(typeof ffOn==='function'&&ffOn())ffRender();if(typeof w6On==='function'&&w6On())w6Render();pushHost()}
 function setPPic(i,d){if(i<0||i>=NP()||!okImg(d))return;PH.p[S.names[i]]=d;phSave();phRefresh()}
 function setTPic(k,d){if((k!==0&&k!==1)||!okImg(d))return;PH.t[k]=d;phSave();phRefresh()}
 function phMsg(pr,d){if(!d||!okImg(d.img))return;
  if(d.k==='p'&&pr.r==='player'&&Number.isInteger(pr.me))setPPic(pr.me,d.img);
  else if(d.k==='t'&&(pr.r==='player'||pr.r==='judge'))setTPic(+d.team,d.img)}
-const phPub=()=>({p:S.names.map((_,i)=>PIC(i)?1:0),t:[TPIC(0)?1:0,TPIC(1)?1:0]});
+// بصمة زغيرة لكل صورة: هيك التلفون بيعرف إنّو صورتو وصلت فعلاً
+const picH=d=>d?d.length+d.slice(-9,-2):0;
+const phPub=()=>({p:S.names.map((_,i)=>picH(PIC(i))),t:[picH(TPIC(0)),picH(TPIC(1))]});
 
 // ===== أنيميشن النقاط =====
 // طابور الأنيميشن: وحدة ورا التانية (النتيجة أوّل، بعدين دور مين)
@@ -3796,13 +3812,14 @@ function hzPicSet(kind){hzClear();Object.assign(HZ,{st:'pset',g:'pic',kind,id:Da
 function picPub(){const mine={};(HZ.order||[]).forEach((i,k)=>mine[i]=k+1);
  return{g:'pic',id:HZ.id,st:HZ.st,kind:HZ.kind,fun:HZ.fun?1:0,pr:HZ.pr||'',face:HZ.face||'',r:HZ.r,rt:HZ.kind==='face'?HZ.rounds+1:0,
   left:HZ.st==='go'?Math.max(0,HZ.end-Date.now()):0,lk:HZ.r,sent:Object.keys(HZ.pics||{}).map(Number),n:(HZ.order||[]).length,mine,voted:Object.keys(HZ.votes||{}).map(Number)}}
-function picRound(){clearInterval(hzI);HZ.r++;HZ.pics={};HZ.votes={};HZ.order=[];
+function picRound(){clearInterval(hzI);HZ.r++;HZ.wt={};HZ.gr=0;HZ.pics={};HZ.votes={};HZ.order=[];
  const isFace=HZ.kind==='face';HZ.fun=isFace&&HZ.r>HZ.rounds;
  HZ.pr=isFace?(HZ.fun?'أهضم وجّ بتقدر تعملو! 🤣':'قلّدوا هالوجّ!'):pick('hzhunt',HZHUNT);HZ.face=isFace&&!HZ.fun?pick('hzface',HZFACES):'';
  const dur=isFace?40:HZ.dur,XT=m13Calm()?0:1700;HZ.end=Date.now()+dur*1000+XT;HZ.st='go';pushHost();hzRender();fxShow({pre:fxEm('📸'),html:HZ.face?fxEm(esc(HZ.face)):HZ.fun?fxEm('🤣'):fxCard(esc(HZ.pr)),tag:HZ.fun?'🔥 الجولة الأخيرة!':`جولة ${HZ.r}`,big:isFace?esc(HZ.pr):'',say:isFace?'':'ركضوا صوّروا!',c:HZ.fun?'#c47186':'#dcb568',ms:600,hold:1500});
- hzI=setInterval(()=>{const t=$('#hzt'),l=Math.max(0,Math.ceil((HZ.end-Date.now())/1000));if(t)t.textContent=l;if(l<=0){clearInterval(hzI);picVote()}},500)}
+ hzI=setInterval(()=>{const t=$('#hzt'),l=Math.max(0,Math.ceil((HZ.end-Date.now())/1000));if(t)t.textContent=l;if(l<=0){const w=Object.keys(HZ.wt||{}).map(Number).filter(i=>!HZ.pics[i]&&phones.has(i));if(w.length&&!HZ.gr){HZ.gr=1;HZ.end=Date.now()+12000;pushHost();fxBanner('⏳','وقت زيادة!',`ناطرين صورة ${w.map(N).join(' و ')}`,{c:'#cf8347'});return}clearInterval(hzI);picVote()}},500)}
 function picMsg(i,d){
- if(d.c==='pic'&&HZ.st==='go'&&okImg(d.img)){HZ.pics[i]=d.img;SFX.ctl();pushHost();picChips();
+ if(d.c==='cam'){if(HZ.st==='go')(HZ.wt||(HZ.wt={}))[i]=1;return}
+ if(d.c==='pic'&&HZ.st==='go'&&okImg(d.img)&&(d.r===undefined||+d.r===HZ.r)){HZ.pics[i]=d.img;SFX.ctl();pushHost();picChips();
   if(pgAll().filter(j=>phones.has(j)).every(j=>HZ.pics[j]))hzLater(()=>{if(HZ.st==='go'){clearInterval(hzI);picVote()}},900);return}
  if(d.c==='vote'&&HZ.st==='vote'&&HZ.votes[i]===undefined){const v=+d.v;if(!Number.isInteger(v)||v<1||v>HZ.order.length||HZ.order[v-1]===i)return;HZ.votes[i]=v;SFX.ctl();pushHost();picChips();
   const can=pgAll().filter(j=>phones.has(j)&&HZ.order.some(o=>o!==j));if(can.every(j=>HZ.votes[j]!==undefined))hzLater(picRes,800)}}
@@ -4142,22 +4159,22 @@ function hostState(){
  return{m:'idle'};
 }
 function thPub(){try{return ambNow()[0]}catch(e){return ''}}
-function pushHost(){if(R&&!phoneHash())R.presence({r:'host',names:S.names,colors:COLORS.slice(0,NP()),st:hostState(),sec:hostSec,emo:hostEmo,ff:ffPub(),w6:w6Pub(),mg:mgPub(),ph:phPub(),pg:pgPub(),th:thPub(),jg:jgNow()}).catch(()=>{})}
+function pushHost(){if(R&&!phoneHash())R.presence({r:'host',v:2,lk:idLock()?1:0,on:[...phones],oj:judges?1:0,qa:qAns,rc:rcI,rf:rcF,names:S.names,colors:COLORS.slice(0,NP()),st:hostState(),sec:hostSec,emo:hostEmo,ff:ffPub(),w6:w6Pub(),mg:mgPub(),ph:phPub(),pg:pgPub(),th:thPub(),jg:jgNow()}).catch(()=>{})}
 function judgeBar(){return `<div class="jstat"><span><i class="${judges?'on':''}"></i> ${judges?'تلفون الحكم موصول':'ما في تلفون حكم'}</span><button class="ghost qrb" style="min-height:40px;padding:4px 14px">وصّل التلفونات</button></div>`}
 function bindJudgeBar(){document.querySelectorAll('.qrb').forEach(b=>b.onclick=qrOpen)}
 const qrov=$('#qrov');
 function qrOpen(){
  const url=location.href.split('#')[0]+'#join-'+code;
- $('#qrcard').innerHTML=`<span class="tag">التلفونات</span><h2>كل واحد يعمل سكان بتلفونه</h2><div class="qr" id="qrc"></div><p class="link"></p>
+ $('#qrcard').innerHTML=`<span class="tag">التلفونات</span><h2>كل واحد يعمل سكان بتلفونه</h2><div class="qrl"><div class="qr" id="qrc"></div><p class="link"></p><p class="qrcd"></p></div>
  <p class="note">بعد السكان، كل واحد بينقّي اسمه أو "أنا الحكم". لمّا يجي دورك بـ مثّل أو ارسم أو دندن، الكلمة بتطلع على تلفونك بس. والحكم بيشوف أجوبة الفلور والإيموجي وبيكبس صح أو باص.<br>بس لازم يكون في إنترنت عالتلفونات وعالشاشة الكبيرة.${R?'':'<br><b>الوصل مش شغّال هلّق (شوفوا الإنترنت). اللعبة بتمشي من هالجهاز.</b>'}</p>
- <div class="phlist" id="phl"></div><div class="row"><button id="qrx">تمام</button></div>`;
- $('#qrcard .link').textContent=url;
+ <div class="phlist" id="phl"></div><div id="rcl"></div><p class="note qrhlp">تلفون ما فتح معو؟ يكتب هالعنوان بكروم، ويطفّي الـVPN، أو يجرّب عالداتا بدل الواي فاي.</p><div class="row"><button id="qrx">تمام</button></div>`;
+ $('#qrcard .link').textContent=url;$('#qrcard .qrcd').innerHTML='أو افتحوا <b dir="ltr">'+esc(location.host)+'</b> واكتبوا الكود <b dir="ltr" class="cd">'+esc(url.slice(-5))+'</b>';
  const drawQR=()=>{const q=$('#qrc');if(!q||q.childNodes.length)return;try{new QRCode(q,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}catch(e){q.textContent='ما زبط الـ QR، استعمل الرابط'}};
  if(window.QRCode)drawQR();else{$('#qrc').innerHTML='<span class="note">لحظة…</span>';loadJS('/lib/qrcode.min.js').then(()=>{const q=$('#qrc');if(q){q.innerHTML='';drawQR()}})}
  phList();qrov.classList.add('show');
  $('#qrx').onclick=()=>{qrov.classList.remove('show');if(!$('#floorTab').classList.contains('hidden')&&F.stage!=='duel')fl()};
 }
-function phList(){const el=$('#phl');if(!el)return;el.innerHTML=S.names.map((n,i)=>`<span style="--c:${COLORS[i]}" class="${phones.has(i)?'on':''}">${esc(n)}</span>`).join('')+`<span style="--c:#fff" class="${judges?'on':''}">الحكم</span>`}
+function phList(){const el=$('#phl');if(!el)return;{const r=$('#rcl'),on=[...phones].filter(i=>i<NP());if(r){r.innerHTML=on.length?`<label class="l">🎮 مين بيتحكّم باللعبة من تلفونو؟ <small>(اختياري)</small></label><div class="chips">${on.map(i=>`<button class="chip ${i===rcI?'sel':''}" data-rc="${i}" style="--c:${COLORS[i]};--pc:${COLORS[i]}">${N(i)}</button>`).join('')}<button class="chip ${rcI<0?'sel':''}" data-rc="-1">ولا حدا</button></div>`:'';r.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>rcSet(+b.dataset.rc))}}el.innerHTML=S.names.map((n,i)=>`<span style="--c:${COLORS[i]}" class="${phones.has(i)?'on':''}">${esc(n)}</span>`).join('')+`<span style="--c:#fff" class="${judges?'on':''}">الحكم</span>`}
 function phCount(){const n=phones.size+(judges?1:0);$('#phb').textContent=n?`التلفونات (${n})`:'وصّل التلفونات'}
 function hostRoom(){
  R.onPeers(ch=>{
@@ -4186,23 +4203,53 @@ function hostRoom(){
  if(R.onW6)R.onW6(w6Msg);if(R.onCall)R.onCall(hidCall);
  if(R.onMG)R.onMG(mgMsg);
  if(R.onPH)R.onPH(phMsg);
- if(R.onPG)R.onPG(pgMsg);
+ if(R.onPG)R.onPG(pgMsg);if(R.onQ)R.onQ(quMsg);if(R.onRC)R.onRC(rcMsg);
  if(R.onDraw)R.onDraw((pr,d)=>{if(cur&&cur.painter&&pr.r==='player'&&pr.me===cur.p&&d.id===cur.sid)cur.painter.apply(d)});
  pushHost();
 }
+// ===== «غيّر مين أنا» وقت اللعب: بدها موافقة عالشاشة =====
+let qAns=null,rcI=-1,rcF=null,rcT=0;
+function idLock(){if(TR.on||cur||F&&F.stage==='duel')return true;if(ffOn()&&!['setup','over'].includes(T.st)||w6On()&&['board','q'].includes(V.st))return true;const p=pgPub();return !!(p&&p.id&&p.g!=='tr'&&p.st&&!['setup','over','menu','hset','pset','arm','done'].includes(p.st))}
+const qWho=pr=>pr.r==='judge'?'تلفون الحكم':pr.r==='player'&&S.names[pr.me]!==undefined?trB(pr.me):'تلفون جديد';
+function quMsg(pr,d){if(!d||typeof d.n!=='string')return;if(document.querySelector('.uiov')){setTimeout(()=>quMsg(pr,d),1500);return}const an=ok=>{qAns=[d.n,ok?1:0];if(ok&&d.k==='rc'){rcI=pr.me;rcSay()}pushHost()};SFX.round&&SFX.round();
+ if(d.k==='id'){const i=+d.i;if(i>=0&&S.names[i]===undefined)return;uiBox(`${qWho(pr)} بدّو يصير ${i>=0?trB(i):'الحكم'}.<br>موافقين؟`,[['لا، غشّ! 😅',()=>an(0)],['إيه، ماشي',()=>an(1),1]],'🔒')}
+ else if(d.k==='rc'&&pr.r==='player')uiBox(`${qWho(pr)} بدّو يتحكّم باللعبة من تلفونو.<br>موافقين؟`,[['إيه',()=>an(1)],['لا',()=>an(0),1]],'🎮')}
+// ===== 🎮 ريموت عالتلفون (اختياري): تلفون واحد بيحرّك اللعبة متل ريموت التلفزيون =====
+function rcSet(i){rcI=i;rcF=null;pushHost();rcSay();phList()}
+function rcSay(){if(rcI>=0&&S.names[rcI]!==undefined)fxBanner('🎮',`${N(rcI)} معو الريموت`,'من تلفونو',{c:COLORS[rcI],ms:1300})}
+const rcLab=a=>{const c=a.cloneNode(true);c.querySelectorAll('.av,img,svg').forEach(x=>x.remove());const o=[],w=n=>n.childNodes.forEach(x=>x.nodeType===3?o.push(x.data):w(x));w(c);return o.join(' ')};
+function rcFoc(){clearTimeout(rcT);rcT=setTimeout(()=>{if(rcI<0)return;const a=document.activeElement,t=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(button|checkbox|radio|file)$/.test(a.type),n=a&&a!==document.body?[String(t?a.placeholder||a.getAttribute('aria-label')||'':a.getAttribute('aria-label')||rcLab(a)).replace(/\s+/g,' ').trim().slice(0,40),t?1:0,t?String(a.value).slice(0,60):'']:null;if(JSON.stringify(n)!==JSON.stringify(rcF)){rcF=n;pushHost()}},90)}
+function rcMsg(pr,d){if(!d||pr.r!=='player'||pr.me!==rcI)return;const k={u:'ArrowUp',d:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',ok:'Enter'}[d.k];
+ if(k){const a=document.activeElement||document.body,go=a.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));if(d.k==='ok'&&go&&a!==document.body&&a.isConnected){if(a.tagName==='BUTTON'||a.tagName==='A')a.click()}else if(d.k==='ok'&&a===document.body)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}))}
+ else if(d.k==='bk'){if(window.goBack)window.goBack()}else if(d.k==='hm'){fxClear();document.querySelectorAll('.uiov,.wcov').forEach(x=>x.remove());qrov.classList.remove('show');if(!$('#sheet').classList.contains('show'))tab('gmTab')}
+ else if(d.k==='tx'&&typeof d.v==='string'){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)){a.value=d.v.slice(0,a.maxLength>0?a.maxLength:80);a.dispatchEvent(new Event('input',{bubbles:true}));if(+d.go)a.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))}}
+ rcFoc()}
+addEventListener('focusin',()=>{if(rcI>=0&&!phoneHash())rcFoc()});
 // ===== شاشة التلفون =====
 let jn=0;
 function phoneView(room){
  $('#app').classList.add('hidden');$('#judge').classList.remove('hidden');
- const jv=$('#jv');jv.innerHTML=`<p class="note" style="text-align:center" id="js">عم نوصل…</p><div id="jb"></div><div class="row phbar" id="phbar"></div><div class="row"><button class="ghost" id="who" style="flex:0 1 auto;min-height:40px;padding:4px 16px">غيّر مين أنا</button><button id="jsw" class="hidden" style="flex:1 1 auto;min-height:46px;padding:4px 16px"></button></div>`;
- if(!room){$('#js').textContent='ما قدرنا نوصل. تأكّد إنّو في إنترنت، وإنّو اللعبة مفتوحة عالشاشة الكبيرة، وجرّب تعمل سكان من جديد.';$('#who').classList.add('hidden');return}
+ const jv=$('#jv');jv.innerHTML=`<p class="note" style="text-align:center" id="js">عم نوصل…</p><div id="jout" class="note"></div><div id="jb"></div><div class="row phbar" id="phbar"></div><div class="row"><button class="ghost" id="who" style="flex:0 1 auto;min-height:40px;padding:4px 16px">غيّر مين أنا</button><button id="jsw" class="hidden" style="flex:1 1 auto;min-height:46px;padding:4px 16px"></button></div>`;
+ if(!room){$('#js').textContent='ما قدرنا نوصل. تأكّد إنّو في إنترنت، وإنّو اللعبة مفتوحة عالشاشة الكبيرة.';$('#who').classList.add('hidden');$('#jb').innerHTML='<div class="row"><button id="jre">🔄 جرّب كمان مرّة</button></div>';$('#jre').onclick=()=>location.reload();setTimeout(()=>location.reload(),12000);return}
  const ph=phoneHash();
  let me=store.get('ttMe');if(!me||(ph.kind==='judge'&&me.role!=='judge'))me=ph.kind==='judge'?{role:'judge'}:null;
  let H=null,sig='',pp=null;
  const send=(cmd)=>{jn++;room.presence(me.role==='judge'?{r:'judge',cmd,n:jn}:{r:'player',me:me.i,cmd,n:jn}).catch(()=>{})};
- const setMe=m=>{me=m;store.set('ttMe',m);if(m.role==='player')store.set('ttWas',m.i);room.presence(m.role==='judge'?{r:'judge',me:null,n:jn}:{r:'player',me:m.i,n:jn}).catch(()=>{});sig='';draw()};
- $('#who').onclick=()=>{me=null;store.set('ttMe',null);room.presence({r:null,me:null}).catch(()=>{});sig='';draw()};
+ const setMe=m=>{me=m;store.set('ttMe',m);store.set('ttLast',m);if(m.role==='player')store.set('ttWas',m.i);room.presence(m.role==='judge'?{r:'judge',me:null,n:jn}:{r:'player',me:m.i,n:jn}).catch(()=>{});sig='';draw()};
+ // بنص اللعب الاسم مقفول: الشاشة الكبيرة بتسأل الكل قبل ما يتغيّر
+ let pk=0,rq=null;const lkd=()=>!!(H&&+H.lk),jn2=x=>x===-1?'الحكم':String((H&&H.names||[])[x]??'');
+ const askTv=(o,f)=>{rq={n:Math.random().toString(36).slice(2,10),f,t:Date.now()};room.send({t:'q',...o,n:rq.n});sig='';draw()};
+ const want=i=>{const m=i>=0?{role:'player',i}:{role:'judge'},old=store.get('ttLast'),mineB=old&&old.role===m.role&&old.i===m.i,on=(H.on||[]).map(Number);pk=0;
+  if(!lkd()||mineB||i>=0&&!old&&!on.includes(i)){setMe(m);return}askTv({k:'id',i},ok=>{if(ok)setMe(m);else{if(old)setMe(old);tell('ما وافقوا 😅 ضلّ متل ما إنت.')}})};
+ $('#who').onclick=()=>{if(lkd()){if(rq)return;pk=!pk;sig='';draw();return}me=null;store.set('ttMe',null);room.presence({r:null,me:null}).catch(()=>{});sig='';draw()};
  if(me)setMe(me);
+ // ===== صندوق الإرسال: الصورة بتضلّ تنبعت لحتّى الشاشة تقول وصلت =====
+ let out=null;const outSay=t=>{const e=$('#jout');if(e)e.textContent=t||''};
+ const post=(m,ok,done)=>{out={m,ok,done,n:0,t:0,at:Date.now()};outTick()};
+ function outTick(){const o=out;if(!o)return;if(o.n&&o.ok(Date.now()-o.t)){out=null;outSay('✅ وصلت الصورة عالشاشة!');setTimeout(()=>{if(!out)outSay('')},2500);if(o.done)o.done(1);return}
+  if(o.n&&Date.now()-o.t<3500)return;if(o.n>=9||Date.now()-o.at>90000){out=null;outSay('');if(o.done)o.done(0);tell('الصورة ما عم توصل 😕 قرّب من الواي فاي وجرّب كمان مرّة.',['🔄 جرّب',()=>post(o.m,o.ok,o.done)],['بلاها',0,1]);return}
+  if(H&&room.send(o.m)){o.n++;o.t=Date.now();outSay(o.n>1?'⏳ عم نرجع نبعت الصورة…':'⏳ عم نبعت الصورة…')}else outSay('⏳ الصورة ناطرة ترجع الوصلة…')}
+ setInterval(outTick,500);
  // ===== صورتي وصورة الفريق من التلفون =====
  let phSig='';
  function phBar(){const el=$('#phbar');if(!el)return;const P=(H&&H.ph)||{},pp=Array.isArray(P.p)?P.p:[],pt=Array.isArray(P.t)?P.t:[];
@@ -4211,7 +4258,7 @@ function phoneView(room){
   let h='';if(me&&me.role==='player')h+=`<button class="ghost" data-pk="p">${pp[me.i]?'✅ غيّر صورتي':'📸 حطّ صورتك'}</button>`;
   tm.forEach((t,k)=>{h+=`<button class="ghost" data-pk="t" data-k="${k}" style="border:2px solid ${/^#[0-9a-f]{6}$/i.test(t.c)?t.c:'#fff'}">${pt[k]?'✅':'📸'} <span></span></button>`});
   el.innerHTML=h;el.querySelectorAll('[data-pk="t"] span').forEach((x,j)=>x.textContent='صورة '+String(tm[j].n||''));
-  el.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const team=b.dataset.pk==='t';pickPhoto(team,d=>{b.textContent='⏳ عم نبعت…';room.send&&room.send(team?{t:'ph',k:'t',team:+b.dataset.k,img:d}:{t:'ph',k:'p',img:d})})})}
+  el.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const team=b.dataset.pk==='t';const j=+b.dataset.k,mi=me.i;pickPhoto(team,d=>post(team?{t:'ph',k:'t',team:j,img:d}:{t:'ph',k:'p',img:d},w=>{const P=(H&&H.ph)||{},v=(team?P.t:P.p)||[],x=v[team?j:mi];return x===picH(d)||x===1&&w>2500},()=>{phSig='';phBar()}),bad=>outSay(bad?'':'⏳ عم نجهّز الصورة…'))})}
  // ===== فريقان وحكم عالتلفون =====
  const fsend=o=>room.send&&room.send(Object.assign({t:'f'},o));
  let ffClk={k:0,end:0,tot:20000};
@@ -4674,25 +4721,41 @@ function phoneView(room){
    if(g.st==='pset')h+=`<div class="ans" style="font-size:26px">جهّزوا الكاميرا 📸</div><p class="note">ناطرين يبلّشوا عالشاشة…</p>`;
    else if(g.st==='go'){h+=`${g.face?`<div class="hzface ph"></div>`:''}<div class="ans pgpr" style="font-size:24px"></div><div class="pgclk" id="pgclk"></div>`;
     if(pgL.pic)h+=`<img class="pgprev" id="pgprev" alt=""><p class="note">${pgL.sending?'⏳ عم نبعت…':sent?'✅ وصلت عالشاشة!':'…'}</p>`;
-    h+=`<label class="pgcam">${pgL.pic?'🔄 صوّر غيرها':face?'🤳 سيلفي':'📸 صوّر'}<input type="file" accept="image/*" capture="${face?'user':'environment'}" id="pgfile"></label>`}
+    h+=`<button class="pgcam" id="pgfile">${pgL.pic?'🔄 صوّر غيرها':face?'🤳 سيلفي':'📸 صوّر'}</button>`}
    else if(g.st==='vote'){const n=+g.n||0;h+=voted?`<div class="ans" style="font-size:26px">صوّتت ✓</div><p class="note">ناطرين الباقيين…</p>`
      :`<div class="ans" style="font-size:22px">🗳 ${face?(+g.fun?'مين أهضم وجّ؟':'مين أشطر واحد قلّد؟'):'أحلى صورة؟'}</div><p class="note">اتطلّعوا عالشاشة ونقّوا الرقم${mine?' (صورتك رقم '+mine+' 😉)':''}</p><div class="pgnums">${Array.from({length:n},(_,k)=>k+1).filter(k=>k!==mine).map(k=>`<button data-v="${k}">${k}</button>`).join('')}</div>`}
    else h+=`<div class="ans" style="font-size:26px">👀 النتيجة عالشاشة!</div>`;
    jb.innerHTML=h+'</div>';
    const pr=jb.querySelector('.pgpr');if(pr)pr.textContent=String(g.pr||'');const fc=jb.querySelector('.hzface.ph');if(fc)fc.textContent=String(g.face||'');
    const pv=$('#pgprev');if(pv&&pgL.pic)pv.src=pgL.pic;
-   const f=$('#pgfile');if(f)f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;pgL.sending=1;sig='';draw();
-    shrinkImg(file,420,420).then(d=>{pgL.sending=0;if(d){pgL.pic=d;gsend({c:'pic',img:d})}sig='';draw()})};
+   const f=$('#pgfile');if(f)f.onclick=()=>{const L=pgL,rd=+g.r;gsend({c:'cam'});pickFile(face?'user':'environment',file=>{L.sending=1;sig='';if(H)draw();
+    shrinkImg(file,420,420).then(d=>{if(!d){L.sending=0;sig='';if(H)draw();picBad();return}L.pic=d;const cur=()=>H&&H.pg&&+H.pg.id===id&&+H.pg.r===rd;
+     post({t:'g',id,c:'pic',img:d,r:rd},w=>w>250&&(H&&H.pg&&!cur()||cur()&&(H.pg.st!=='go'||(H.pg.sent||[]).map(Number).includes(I)&&w>600)),()=>{L.sending=0;sig='';if(H)draw()});sig='';if(H)draw()})})};
    jb.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{jb.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);b.classList.add('sel');gsend({c:'vote',v:+b.dataset.v})});return}
  }
+ // ===== 🎮 الريموت =====
+ let rcOp=0,rcSg='';
+ function rcPad(){const ok=H&&me&&me.role==='player'&&H.rc!==undefined,mine=ok&&+H.rc===me.i;let b=$('#rcb0');if(!b){b=document.createElement('button');b.id='rcb0';b.className='ghost';b.style.cssText='flex:0 1 auto;min-height:40px;padding:4px 16px';$('#who').after(b);
+   b.onclick=()=>{if(+H.rc===me.i){rcOp=1;rcSg='';rcPad()}else if(!rq)askTv({k:'rc'},o=>{if(o){rcOp=1}else tell('ما وافقوا هالمرّة 🎮');sig='';draw()})}}
+  b.classList.toggle('hidden',!ok);b.textContent=mine?'🎮 الريموت':'🎮 بدّي الريموت';
+  let p=$('#rcpad');if(!mine||!rcOp){if(p)p.remove();if(!mine&&ok&&!rq)rcOp=0;return}const f=Array.isArray(H.rf)?H.rf:null,s=JSON.stringify([f&&f[1],me.i]);
+  if(!p||s!==rcSg){rcSg=s;if(!p){p=document.createElement('div');p.id='rcpad';document.body.append(p)}
+   p.innerHTML=`<div class="rctop"><b>🎮 الريموت</b><button class="ghost" data-x>✕ سكّر</button></div><p class="rcfo"></p>${f&&f[1]?'<div class="rctx"><input id="rctx" maxlength="60" autocomplete="off"><button data-go>✓</button></div>':''}<div class="rcgr"><button data-k="u" aria-label="فوق">▲</button><button data-k="r" aria-label="يمين">▶</button><button data-k="ok">OK</button><button data-k="l" aria-label="شمال">◀</button><button data-k="d" aria-label="تحت">▼</button></div><div class="rcbt"><button class="ghost" data-k="bk">↩ رجوع</button><button class="ghost" data-k="hm">🏠 الرئيسية</button></div>`;
+   const go=(k,x)=>{room.send({t:'r',k,...x});if(navigator.vibrate)navigator.vibrate(12)};
+   p.querySelector('[data-x]').onclick=()=>{rcOp=0;rcPad()};
+   p.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;let t=0,i=0;const st=()=>{clearTimeout(t);clearInterval(i)};if('udlr'.includes(k)&&k!=='ok'){b.onpointerdown=e=>{e.preventDefault();st();go(k);t=setTimeout(()=>{i=setInterval(()=>go(k),170)},420)};b.onpointerup=b.onpointerleave=b.onpointercancel=st}else b.onclick=()=>go(k)});
+   const tx=$('#rctx');if(tx){tx.value=String(f[2]||'');tx.oninput=()=>go('tx',{v:tx.value});p.querySelector('[data-go]').onclick=()=>go('tx',{v:tx.value,go:1})}}
+  p.querySelector('.rcfo').textContent=f?String(f[0]||''):'اكبس أي سهم لتبلّش'}
  function draw(){
   const jb=$('#jb'),js=$('#js');
-  if(!H){js.textContent='ناطرين الشاشة الكبيرة… افتحوا اللعبة على الآيباد أو التلفزيون.';jb.innerHTML='';sig='';return}
+  if(!H){js.textContent=tries>0?'بعد ما وصلنا للشاشة الكبيرة…':'ناطرين الشاشة الكبيرة…';const s='nh'+(tries>0);if(s===sig)return;sig=s;rcPad();jb.innerHTML=tries>0?`<div class="phonecard"><div class="ans" style="font-size:24px">عم نجرّب لحالنا 🔄</div><p class="note" style="text-align:start">١. تأكّد إنّو اللعبة مفتوحة عالشاشة الكبيرة.<br>٢. إذا الكود تغيّر، اعمل سكان من جديد.<br>٣. طفّي الـVPN إذا شغّال.<br>٤. حطّ التلفون عنفس الواي فاي، أو جرّب عالداتا.</p><div class="row"><button id="jre">🔄 جرّب هلّق</button></div></div>`:'';const r=$('#jre');if(r)r.onclick=()=>location.reload();return}
+  if(rq&&Array.isArray(H.qa)&&H.qa[0]===rq.n){const f=rq.f,o=+H.qa[1];rq=null;sig='';f(o);return}if(rq&&Date.now()-rq.t>60000)rq=null;
   const names=(H.names||[]).map(String),cs=(H.colors||[]).map(c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#ffffff');
-  if(!me){js.textContent='مين إنت؟';$('#jsw').classList.add('hidden');const s='choose'+names.join('|');if(s===sig)return;sig=s;
-   jb.innerHTML=`<div class="opts">${names.map((n,i)=>`<button data-i="${i}" style="background:${cs[i]};color:#15110c"></button>`).join('')}<button data-i="-1" class="ghost">أنا الحكم</button></div>`;
-   jb.querySelectorAll('[data-i]').forEach(b=>{const i=+b.dataset.i;if(i>=0)b.textContent=names[i];b.onclick=()=>setMe(i>=0?{role:'player',i}:{role:'judge'})});return}
-  const st=H.st||{},meName=me.role==='judge'?'الحكم':(names[me.i]||'');
+  if(rq){const s='rq'+rq.n;if(s===sig)return;sig=s;jb.innerHTML='<div class="phonecard"><div class="ans" style="font-size:28px">✋ عم نسأل الجماعة…</div><p class="note">السؤال طلع عالشاشة الكبيرة. خلّي حدا يوافق.</p><div class="row"><button class="ghost" id="rqx">خلص، بلاها</button></div></div>';$('#rqx').onclick=()=>{rq=null;sig='';draw()};return}
+  if(!me||pk){js.textContent=pk?'🔒 نحنا بنص اللعب':'مين إنت؟';$('#jsw').classList.add('hidden');const on=(H.on||[]).map(Number),s='choose'+pk+(+H.lk||0)+on+(+H.oj||0)+names.join('|');if(s===sig)return;sig=s;
+   jb.innerHTML=`${pk?'<p class="note" style="text-align:center">لتغيّر اسمك هلّق، لازم الجماعة توافق عالشاشة الكبيرة.</p>':''}<div class="opts">${names.map((n,i)=>`<button data-i="${i}" style="background:${cs[i]};color:#15110c"></button>`).join('')}<button data-i="-1" class="ghost">أنا الحكم</button></div>`;
+   jb.querySelectorAll('[data-i]').forEach(b=>{const i=+b.dataset.i;if(i>=0)b.textContent=names[i]+(on.includes(i)?' 📱':'');if(lkd()&&(i<0||on.includes(i)))b.textContent+=' 🔒';b.onclick=()=>want(i)});return}
+  rcPad();const st=H.st||{},meName=me.role==='judge'?'الحكم':(names[me.i]||'');
   js.textContent=(me.role==='judge'?'إنت الحكم':'إنت '+meName)+' · موصول ✓';phBar();
   {const b=$('#jsw'),J=(Array.isArray(H.jg)?H.jg:[]).map(Number),w=store.get('ttWas'),jd=me.role==='judge',on=jd?Number.isInteger(w)&&names[w]!==undefined:J.includes(me.i);b.classList.toggle('hidden',!on);if(on){b.textContent=jd?'↩ رجّعني '+names[w]:'⚖ أنا الحكم بهاللعبة';b.classList.toggle('ghost',jd&&J.length>0);b.onclick=()=>setMe(jd?{role:'player',i:w}:{role:'judge'})}}
   if(H.pg&&typeof H.pg==='object'){pgPhone(jb);return}
@@ -4729,14 +4792,14 @@ function phoneView(room){
    jb.querySelector('.kind').textContent='إيموجي · '+String(H.emo.k||'');setPic($('#jpic'),[String(H.emo.pic||'')],1);jb.querySelector('.ans').textContent=String(H.emo.a);return}
   if(sig==='idle')return;sig='idle';jb.innerHTML=`<div class="phonecard"><div class="ans" style="font-size:30px">ناطرين…</div><p class="note">أجوبة الفلور والإيموجي بيطلعوا هون.</p></div>`;
  }
- room.onPeers(ch=>{const h=ch.peers.find(p=>!p.sameTab&&p.presence&&p.presence.r==='host');H=h?h.presence:null;const c=H&&H.th;if(typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)){const s=document.body.style;s.setProperty('--pa',ambTone(c,.085));s.setProperty('--pb',ambTone(c,.022));s.setProperty('--tl',hexMix(ambTone(c,.045),'#4a2b19',.35))}draw()},()=>{$('#js').textContent='انقطع الوصل.'});
+ let tries=0;room.onPeers(ch=>{tries=ch.tries|0;const h=ch.peers.find(p=>!p.sameTab&&p.presence&&p.presence.r==='host');H=h?h.presence:null;const c=H&&H.th;if(typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)){const s=document.body.style;s.setProperty('--pa',ambTone(c,.085));s.setProperty('--pb',ambTone(c,.022));s.setProperty('--tl',hexMix(ambTone(c,.045),'#4a2b19',.35))}draw()},()=>{$('#js').textContent='انقطع الوصل.'});
 }
 
 // ===== وصل التلفونات بلا Claude (PeerJS) =====
 const loadJS=(()=>{const m={};return src=>m[src]||(m[src]=new Promise(res=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>res(true);s.onerror=()=>{delete m[src];res(false)};document.head.appendChild(s)}))})();
 function withTimeout(p,ms){return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])}
 function makeHost(tries=0){return new Promise(res=>{
- const peer=new Peer('tetawheel-'+code);const conns=new Map();let handler=null,drawH=null,ffH=null,w6H=null,mgH=null,phH=null,pgH=null,caH=null,mine={},done=false;
+ const peer=new Peer('tetawheel-'+code);const conns=new Map();let handler=null,drawH=null,ffH=null,w6H=null,mgH=null,phH=null,pgH=null,caH=null,quH=null,rcH=null,mine={},done=false;
  const snap=()=>[...conns.values()].map(e=>e.info);
  const fire=ch=>handler&&handler({peers:snap(),joined:ch.joined||[],updated:ch.updated||[],left:ch.left||[]});
  peer.on('open',()=>{done=true;res(api)});
@@ -4744,27 +4807,36 @@ function makeHost(tries=0){return new Promise(res=>{
   if(e&&e.type==='unavailable-id'&&tries<3){try{peer.destroy()}catch(_){}code=Math.random().toString(36).slice(2,7).padEnd(5,'x');store.set('ttRoom',code);makeHost(tries+1).then(res)}else res(null)});
  peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}});
  peer.on('connection',c=>{
-  c.on('open',()=>{const info={peer:c.peer,sameTab:false,presence:{}};conns.set(c.peer,{c,info});c.send({t:'p',p:mine});fire({joined:[info]})});
-  c.on('data',d=>{if(d&&d.t==='g'){const e=conns.get(c.peer);if(e&&pgH)pgH(e.info.presence||{},d);return}if(d&&(d.t==='m'||d.t==='ph')){const e=conns.get(c.peer);const h=d.t==='m'?mgH:phH;if(e&&h)h(e.info.presence||{},d);return}if(d&&d.t==='w'){const e=conns.get(c.peer);if(e&&w6H)w6H(e.info.presence||{},d);return}if(d&&d.t==='f'){const e=conns.get(c.peer);if(e&&ffH)ffH(e.info.presence||{},d);return}if(d&&d.t==='d'){const e=conns.get(c.peer);if(e&&drawH)drawH(e.info.presence||{},d);return}if(!d||d.t!=='p')return;const e=conns.get(c.peer);if(!e)return;e.info={peer:c.peer,sameTab:false,presence:d.p||{}};fire({updated:[e.info]})});
-  c.on('close',()=>{const e=conns.get(c.peer);conns.delete(c.peer);fire({left:e?[e.info]:[]})});
+  // نفس التلفون بيرجع يوصل قبل ما القديمة تسكّر: ما منخلّي القديمة تشيل الجديدة
+  const add=()=>{let e=conns.get(c.peer);if(e&&e.c===c)return e;const info={peer:c.peer,sameTab:false,presence:e?e.info.presence:{}};e={c,info};conns.set(c.peer,e);try{c.send({t:'p',p:mine})}catch(_){}fire({joined:[info]});return e};
+  c.on('open',add);
+  c.on('data',d=>{if(!d)return;const e=add(),pr=e.info.presence||{},h={g:pgH,m:mgH,ph:phH,w:w6H,f:ffH,d:drawH,q:quH,r:rcH}[d.t];if(d.t==='hi'){try{c.send({t:'yo'})}catch(_){}return}if(d.t!=='p'){if(h)h(pr,d,c.peer);return}e.info={peer:c.peer,sameTab:false,presence:d.p||{}};fire({updated:[e.info]})});
+  c.on('close',()=>{const e=conns.get(c.peer);if(!e||e.c!==c)return;conns.delete(c.peer);fire({left:[e.info]})});
  });
  peer.on('call',k=>{const e=conns.get(k.peer);if(!caH||!e){try{k.close()}catch(_){}return}k.answer();k.on('stream',s=>{if(k._s)return;k._s=1;caH(e.info.presence||{},s,k)})});
  const api={presence(patch){Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];for(const {c} of conns.values())if(c.open)try{c.send({t:'p',p:mine})}catch(_){}return Promise.resolve()},
-  onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}},onDraw(fn){drawH=fn},onFF(fn){ffH=fn},onW6(fn){w6H=fn},onMG(fn){mgH=fn},onPH(fn){phH=fn},onPG(fn){pgH=fn},onCall(fn){caH=fn}};
+  onPeers(fn){handler=fn;setTimeout(()=>fire({}),0);return()=>{handler=null}},onDraw(fn){drawH=fn},onFF(fn){ffH=fn},onW6(fn){w6H=fn},onMG(fn){mgH=fn},onPH(fn){phH=fn},onPG(fn){pgH=fn},onQ(fn){quH=fn},onRC(fn){rcH=fn},onCall(fn){caH=fn}};
 })}
-function makePhone(hc){return new Promise(res=>{
- const peer=new Peer();let handler=null,errH=null,mine={},host=null,conn=null,done=false;
- const fire=()=>handler&&handler({peers:host?[host]:[],joined:[],updated:[],left:[]});
- const connect=()=>{conn=peer.connect('tetawheel-'+hc,{reliable:true});
-  conn.on('open',()=>conn.send({t:'p',p:mine}));
-  conn.on('data',d=>{if(d&&d.t==='p'){host={peer:'host',sameTab:false,presence:d.p||{}};fire()}});
-  conn.on('close',()=>{host=null;fire();setTimeout(connect,2500)});};
- peer.on('open',()=>{done=true;connect();res(api)});
- peer.on('error',e=>{if(e&&e.type==='peer-unavailable'){host=null;fire();setTimeout(connect,3000);return}if(!done){done=true;res(null)}});
- peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}});
+// التلفون: ما بييأس. إذا الوصلة ما فتحت بـ٩ ثواني، أو انقطعت، أو الشاشة بطّلت تردّ، منرجع منوصل لحالنا
+function makePhone(hc){let peer=null,handler=null,errH=null,mine={},host=null,conn=null,up=0,tr=0,rt=0,yo=0,v2=0;
+ const fire=()=>handler&&handler({peers:host?[host]:[],joined:[],updated:[],left:[],tries:tr});
+ const again=ms=>{clearTimeout(rt);rt=setTimeout(connect,ms)};
+ const drop=()=>{const c=conn;conn=null;up=0;if(c)try{c.close()}catch(_){}};
+ function start(){if(peer)try{peer.destroy()}catch(_){}const p=peer=new Peer();
+  p.on('open',()=>{if(p===peer)connect()});p.on('disconnected',()=>{if(p===peer&&!p.destroyed)try{p.reconnect()}catch(_){}});
+  p.on('error',e=>{if(p!==peer)return;const t=e&&e.type;if(t==='peer-unavailable'){tr++;host=null;drop();fire();again(3000);return}if(up)return;tr++;fire();clearTimeout(rt);rt=setTimeout(t==='webrtc'||p.open?connect:start,3000)})}
+ function connect(){clearTimeout(rt);drop();if(!peer||peer.destroyed){start();return}if(!peer.open){try{peer.reconnect()}catch(_){}rt=setTimeout(start,5000);return}
+  const c=conn=peer.connect('tetawheel-'+hc,{reliable:true});if(!c){again(3000);return}rt=setTimeout(()=>{if(conn===c&&!up){tr++;fire();connect()}},9000);
+  c.on('open',()=>{if(conn!==c)return;clearTimeout(rt);up=1;tr=0;yo=Date.now();c.send({t:'p',p:mine})});
+  c.on('data',d=>{if(conn!==c||!d)return;yo=Date.now();if(d.t==='p'){v2=d.p&&d.p.v>=2;host={peer:'host',sameTab:false,presence:d.p||{}};fire()}});
+  c.on('close',()=>{if(conn!==c)return;conn=null;up=0;host=null;fire();again(1200)});c.on('error',()=>{if(conn===c&&!up){tr++;fire();again(2500)}})}
+ // نبضة كل ٤ ثواني، وفوراً لمّا يرجع التلفون من الكاميرا أو من تطبيق تاني
+ const beat=()=>{if(document.visibilityState!=='visible')return;if(up&&conn&&v2){if(Date.now()-yo>11000){tr++;host=null;fire();connect();return}try{conn.send({t:'hi'})}catch(_){}}};
+ setInterval(beat,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(!up||!conn||!conn.open)connect();else{yo=Math.max(yo,Date.now()-7500);beat()}});addEventListener('online',()=>connect());
+ start();
  const api={presence(patch){Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];if(conn&&conn.open)try{conn.send({t:'p',p:mine})}catch(_){}return Promise.resolve()},
-  onPeers(fn,err){handler=fn;errH=err;setTimeout(fire,0);return()=>{handler=null}},send(o){if(conn&&conn.open)try{conn.send(o)}catch(_){}},call(s,o){try{return peer.call('tetawheel-'+hc,s,o)||null}catch(_){return null}}};
-})}
+  onPeers(fn,err){handler=fn;errH=err;setTimeout(fire,0);return()=>{handler=null}},send(o){if(conn&&conn.open)try{conn.send(o);return true}catch(_){}return false},call(s,o){try{return peer.call('tetawheel-'+hc,s,o)||null}catch(_){return null}}};
+ return Promise.resolve(api)}
 
 const FF=[
 ['شي بتاكلو عالترويقة بلبنان','منقوشة/مناقيش/منقوشة زعتر/زعتر:36','لبنة:18','فول/فول مدمس:14','حمص:10','كعكة/كعك:8','بيض:7','جبنة:5'],
@@ -5855,7 +5927,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-n
    if(!gmOn()){tab('gmTab');arm();return}
    if(FQ||FP.cfg){FQ=null;FP.cfg='';PG=null;pushHost();gmRender();arm();return}}
   ask()};
- addEventListener('popstate',bk);
+ addEventListener('popstate',bk);window.goBack=()=>{if(ov)shut();else bk()};
  // بالتطبيق: زرّ الرجوع بيجي من الأندرويد. تاني كبسة والسؤال مفتوح = اطلع
  if(APP)window.appBack=()=>{if(ov)APP.exit();else bk()};
  addEventListener('pointerdown',arm,true);addEventListener('keydown',arm,true);
@@ -7640,7 +7712,10 @@ function tab(id){scrollTo(0,0);const fc=document.querySelector('.tabs button.sel
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
 resetFloor();render();
-tab('gmTab');
+if(!phoneHash())tab('gmTab');
+// فتحوا الموقع من تلفون بلا سكان: بيكتبوا الكود اللي عالشاشة
+if(!phoneHash()&&!APP&&Math.min(innerWidth,innerHeight)<560&&matchMedia('(pointer:coarse)').matches){const d=document.createElement('div');d.id='jcod';d.innerHTML='<b>📱 بدّك تفوت على لعبة عالشاشة الكبيرة؟</b><div><input id="jci" maxlength="5" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="الكود"><button id="jcg">فوت</button></div>';$('#app').insertBefore(d,$('#app').children[1]);
+ const go=()=>{const v=$('#jci').value.trim().toLowerCase();if(/^[a-z0-9]{5}$/.test(v)){location.hash='join-'+v;location.reload()}else tell('الكود ٥ أحرف وأرقام، بتلاقوه تحت الـQR.')};$('#jcg').onclick=go;$('#jci').onkeydown=e=>{if(e.key==='Enter')go()}}
 // تحديث التطبيق: بيسأل GitHub إذا في نسخة أجدد، والزرّ بينزّلها وبيركّبها
 if(APP){const b=$('#upb');window.appNew=v=>{b.textContent='🆕 حدّث اللعبة';b.title=v;b.classList.remove('hidden')};window.appUp=t=>{b.textContent=t};b.onclick=()=>APP.update();APP.ready()}
 $('#phb').onclick=qrOpen;$('#trchip').onclick=$('#trgo').onclick=trGo;trChip();
@@ -7648,7 +7723,7 @@ $('#phb').onclick=qrOpen;$('#trchip').onclick=$('#trgo').onclick=trGo;trChip();
  const lbl=()=>fb.textContent=(d.fullscreenElement||d.webkitFullscreenElement)?'طلاع من الشاشة الكاملة':'شاشة كاملة';
  if(can){fb.classList.remove('hidden');fb.onclick=()=>{try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const e=d.documentElement;const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(r&&r.catch)r.catch(()=>{})}}catch(_){}};d.addEventListener('fullscreenchange',lbl);d.addEventListener('webkitfullscreenchange',lbl)}}
 if(phoneHash()){$('#app').classList.add('hidden');$('#judge').classList.remove('hidden');$('#jv').innerHTML='<p class="note" style="text-align:center">عم نوصل…</p>'}
-(async()=>{let room=null;const ph=phoneHash();if(!ph)setTimeout(()=>loadJS('/lib/qrcode.min.js'),1500);try{if(!window.Peer)await withTimeout(loadJS('/lib/peerjs.min.js'),15000);if(window.Peer)room=await withTimeout(ph?makePhone(ph.code):makeHost(),15000)}catch(e){room=null}
+(async()=>{let room=null;const ph=phoneHash();if(!ph)setTimeout(()=>loadJS('/lib/qrcode.min.js'),1500);try{if(!window.Peer)await withTimeout(loadJS('/lib/peerjs.min.js'),15000);if(window.Peer)room=ph?await makePhone(ph.code):await withTimeout(makeHost(),15000)}catch(e){room=null}
  R=room;if(ph)phoneView(room);else if(R)hostRoom();})();
 addEventListener('hashchange',()=>location.reload());
 }
