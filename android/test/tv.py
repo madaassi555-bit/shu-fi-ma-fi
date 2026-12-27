@@ -78,8 +78,25 @@ while time.time() - t0 < 80 and (gms() or g0) == g0:
 time.sleep(8)
 print(f'Play services restarted: {gms() != g0}, waited {time.time() - t0:.0f}s', flush=True)
 # 1) فوق النسخة القديمة
+def full(n):
+    """seconds from the start until the main page is seen complete (screen = how it looks at the end)"""
+    res = []
+    for _ in range(n):
+        adb('shell', 'am', 'force-stop', PKG); time.sleep(3); start(); t0 = time.time(); seen = []
+        while time.time() - t0 < 15:
+            seen.append((time.time() - t0, adb('exec-out', 'screencap', raw=True)[16::4001]))
+        end = seen[-1][1]
+        same = lambda b: sum(abs(x - y) < 12 for x, y in zip(b, end)) / max(1, len(end))
+        k = len(seen)
+        while k and same(seen[k - 1][1]) > .9:
+            k -= 1
+        res.append(round(seen[min(k, len(seen) - 1)][0], 1))
+    return res
+
+
 if os.path.exists(old):
     say('Success' in adb('install', '-r', old, t=180), 'old version installed')
+    start(); time.sleep(20); lines.append(f'old version, seconds to the full main page: {full(3)}'); print(lines[-1], flush=True)
 r = adb('install', '-r', rel, t=180)
 say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[-200:])
 # فيديو لشاشة التحميل من أوّل لحظة
@@ -97,9 +114,8 @@ if not ok:  # مين سكّرو، وليش؟
     print(adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
     start(); time.sleep(12); say(front(), 'release version stays open the second time')
 say('FATAL EXCEPTION' not in adb('logcat', '-d'), 'no crash')
-for _ in range(3):
-    adb('shell', 'am', 'force-stop', PKG); time.sleep(2); start(); time.sleep(14); times.append(opened())
-lines.append('opening ms (first start, then three more): ' + ' '.join(times)); print(lines[-1], flush=True)
+lines.append(f'new version, seconds to the full main page: {full(3)}'); print(lines[-1], flush=True)
+lines.append(f'first start after the install: {times[0]} ms, last one: {opened()} ms'); print(lines[-1], flush=True)
 tv = adb('shell', f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER {PKG}')
 say('LauncherActivity' in tv, 'listed on the TV home screen')
 # 2) من جوّا (نسخة الفحص، نفس الكود)

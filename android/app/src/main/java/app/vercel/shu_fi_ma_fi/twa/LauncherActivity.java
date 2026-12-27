@@ -177,10 +177,10 @@ public class LauncherActivity extends Activity {
         web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
             @Override
             public void onComplete(long id) {
-                ui.postDelayed(LauncherActivity.this::hideLoading, 200);
+                ui.postDelayed(LauncherActivity.this::hideLoading, 100);
             }
         });
-        ui.postDelayed(this::hideLoading, 1400);
+        ui.postDelayed(this::hideLoading, 800);
     }
 
     private void hideLoading() {
