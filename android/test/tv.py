@@ -83,7 +83,7 @@ if os.path.exists(old):
 r = adb('install', '-r', rel, t=180)
 say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[-200:])
 # فيديو لشاشة التحميل من أوّل لحظة
-rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--size', '1280x720', '--time-limit', '12', '/sdcard/load.mp4'])
+rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--size', '1280x720', '--time-limit', '20', '/sdcard/load.mp4'])
 time.sleep(1.5); start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
 rec.wait(timeout=30); adb('pull', '/sdcard/load.mp4', f'{out}/load.mp4')
 ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
@@ -98,6 +98,7 @@ say('LauncherActivity' in tv, 'listed on the TV home screen')
 r = adb('install', '-r', dbg, t=180); say('Success' in r, 'test copy installed', '' if 'Success' in r else r[-200:])
 start(); time.sleep(12)
 p = Page()
+lines.append('loading ms: ' + str(p.js('''JSON.stringify({html:performance.timing.responseEnd-performance.timing.navigationStart,script:Math.round(performance.getEntriesByName("ld0")[0].startTime),pictures:Math.round(performance.getEntriesByName("ld1")[0].startTime)})''')))
 info = json.loads(p.js('''(async()=>{await document.fonts.ready;return JSON.stringify({url:location.href,ua:navigator.userAgent.match(/Chrome.[0-9]+/)[0],w:innerWidth+"x"+innerHeight,
  app:!!window.ShoofeeApp,ver:window.ShoofeeApp&&ShoofeeApp.version(),font:[...document.fonts].filter(f=>f.status=="loaded").length,sw:(await (navigator.serviceWorker?navigator.serviceWorker.getRegistrations():[])).length,
  fs:!document.querySelector("#fsb").classList.contains("hidden"),apk:!document.querySelector("#apkrow").hidden,imgs:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length+"/"+document.images.length,
