@@ -49,10 +49,8 @@ print(adb('shell', f'getprop ro.build.version.release; dumpsys package {CH} | gr
 # The size of most Android TVs (960x540), and no «Viewing full screen» message from Android over the game.
 adb('shell', 'settings put system accelerometer_rotation 0; wm size 1920x1080; wm density 320; '
              'settings put secure immersive_mode_confirmations confirmed')
-# The link between the app and the site is read from the live site, which knows the app only after the release:
-# this flag skips that one check. The welcome pages of a brand-new Chrome are skipped too.
-adb('shell', "echo '_ --disable-fre --no-default-browser-check --no-first-run "
-             "--disable-digital-asset-link-verification-for-url=\"https://shu-fi-ma-fi.vercel.app\"' > /data/local/tmp/chrome-command-line")
+# The welcome pages of a brand-new Chrome are skipped. The link between the app and the site is really checked.
+adb('shell', "echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
 adb('shell', f'pm grant {CH} android.permission.POST_NOTIFICATIONS')  # else Chrome asks over the game
 adb('shell', f'am set-debug-app --persistent {CH}')
 time.sleep(25)
@@ -71,18 +69,12 @@ for k in ('DPAD_DOWN', 'DPAD_LEFT', 'DPAD_CENTER'):
 time.sleep(2); shot('chrome-3-remote')
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2); start(); time.sleep(6)
 say(CH in top(), 'opens again after Home'); shot('chrome-4-again'); time.sleep(12); shot('chrome-4b-again-later')
+# pull down = refresh, as in the browser: the picture must show the page starting again
+adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(2)
+LB = black()
+adb('shell', 'input swipe 960 330 960 1000 500'); time.sleep(1.5); shot('chrome-8-pull'); time.sleep(12)
 # The app shows the live site. The page of this branch, in the same Chrome: is the background still there after Home?
-lines.append(f'live site, black after coming back: {black()}'); print(lines[-1])
-open('bgt.html', 'w').write('''<body style="margin:0;background:#fff;font:20px sans-serif"><script>
-const N=['redraw now','redraw +700','new now','new +700','cpu canvas','restored event'],C=[],L=[],say=t=>{L.push(t);o.textContent=L.join(' | ')};
-const o=document.createElement('p');document.body.append(o);
-const mk=i=>{const c=document.createElement('canvas');c.width=1280;c.height=720;c.style='width:32%;height:200px';c.x=c.getContext('2d',{alpha:false,willReadFrequently:i===4});dr(c);return c};
-const dr=c=>{c.x.fillStyle='#2a8';c.x.fillRect(0,0,1280,720)};
-N.forEach((n,i)=>{C[i]=mk(i);document.body.append(C[i])});
-C[5].addEventListener('contextrestored',()=>{say('restored');dr(C[5])});C[5].addEventListener('contextlost',()=>say('lost'));
-const nw=i=>{const n=mk(i);C[i].replaceWith(n);C[i]=n};
-document.addEventListener('visibilitychange',()=>{say(document.visibilityState);if(document.hidden)return;dr(C[0]);nw(2);setTimeout(()=>{dr(C[1]);nw(3)},700)});
-</script>''')
+lines.append(f'live site, black after coming back: {LB}'); print(lines[-1])
 web = subprocess.Popen([sys.executable, '-m', 'http.server', '8099'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 adb('reverse', 'tcp:8099', 'tcp:8099')
 adb('shell', f'am start -a android.intent.action.VIEW -d http://localhost:8099/index.html -p {CH}'); time.sleep(35)
@@ -90,10 +82,7 @@ b0 = black(); shot('chrome-6-branch')
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(4)
 adb('shell', f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {CH}/com.google.android.apps.chrome.Main'); time.sleep(8)
 b1 = black(); shot('chrome-7-branch-again')
-adb('shell', f'am start -a android.intent.action.VIEW -d http://localhost:8099/bgt.html -p {CH}'); time.sleep(6)
-adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(4)
-adb('shell', f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {CH}/com.google.android.apps.chrome.Main'); time.sleep(6)
-shot('chrome-8-canvas'); web.terminate()
+web.terminate()
 say(CH in top() and b0 < .15 and b1 < .15, 'this branch: background still there after coming back', f'{b0} {b1}')
 adb('shell', f'am force-stop {CH}; pm disable-user --user 0 {CH}'); time.sleep(2); start(); time.sleep(6)
 shot('chrome-5-no-chrome'); lines.append('without Chrome: ' + top()[-110:]); print(lines[-1])

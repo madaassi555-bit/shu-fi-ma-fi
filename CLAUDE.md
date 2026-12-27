@@ -77,6 +77,7 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 ## Speed on the TV (it is a weak device)
 
 - Animate only `transform` and `opacity`. No blur, no big masks, no endless animations outside a short show.
+- A canvas that stays on the screen needs `getContext('2d',{willReadFrequently:true})`: Chrome on Android wipes the others when the player leaves the game and comes back (black background), and drawing on them again does not help.
 - Never restyle the whole document on a key press. Check the remote stays under about 60 ms per press.
 - Must fit 1920×1080, 1280×720 and 960×540 without scrolling. **Most Android TVs are 960×540** (`@media … max-height:620px` at the end of the CSS). Check with 6 and 8 players (8 is the most), both themes, both languages. Only the players page and the topics of ذا فلور scroll.
 
