@@ -125,7 +125,11 @@ key('KEYCODE_BACK', 3); say(not front(), 'Back again leaves the app')
 start(); time.sleep(8); p = Page(); p.js('localStorage.setItem("__t","1")'); time.sleep(4)
 adb('shell', 'am', 'force-stop', PKG); adb('shell', 'svc wifi disable; svc data disable'); time.sleep(4); start(); time.sleep(12); p = Page()
 say(p.js('localStorage.getItem("__t")') == '1', 'saved things stay after closing')
-say(p.js('document.querySelector("h1").textContent+[...document.fonts].filter(f=>f.status=="loaded").length+[...document.images].filter(i=>i.complete&&!i.naturalWidth).length').startswith('شوفي مافي'), 'opens without internet'); shot('8-offline')
+say(p.js('document.querySelector("h1").textContent.replace(/\\s/g,"")+[...document.fonts].filter(f=>f.status=="loaded").length+[...document.images].filter(i=>i.complete&&!i.naturalWidth).length').startswith('شوفيمافي'), 'opens without internet'); shot('8-offline')
+# الإنجليزي من جوّا التطبيق، وبلا إنترنت كمان
+p.js('document.querySelector("#lgb").click()'); time.sleep(9); p = Page()
+e = p.js('document.documentElement.lang+" "+document.dir+" "+location.pathname+" "+[...document.images].filter(i=>i.complete&&!i.naturalWidth).length'); say(e == 'en ltr /en.html 0', 'English button works inside the app', e); shot('8-english')
+p.js('document.querySelector("#lgb").click()'); time.sleep(7); p = Page(); say(p.js('document.documentElement.lang') == 'ar', 'and back to Arabic')
 adb('shell', 'svc wifi enable; svc data enable')
 # 4) زرّ التحديث الحقيقي: بينزّل آخر نسخة منشورة وبيوصل لسؤال الأندرويد
 time.sleep(12); p.js('ShoofeeApp.update()'); time.sleep(25); shot('9-update')
