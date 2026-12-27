@@ -119,11 +119,15 @@ jobs:
         working-directory: .
         run: |
           TAG="apk-v${VERSION_NAME}"
-          NOTE="**shu-fi-ma-fi.apk**: التطبيق لحالو، ما بدّو كروم ولا بيفتح موقع. جرّبو هيدا أوّل.
-          **shu-fi-ma-fi-chrome.apk**: بيفتح اللعبة عن طريق الكروم، للتلفزيونات يلّي ما بيمشي عليها الأوّل. لازم يكون في Google Chrome وإنترنت.
+          DL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          IMG="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/tools/readme"
+          NOTE="[![1. الموقع]($IMG/web.png)](https://shu-fi-ma-fi.vercel.app)
+          [![2. التطبيق لحالو]($IMG/app.png)]($DL/shu-fi-ma-fi.apk)
+          [![3. التطبيق مع كروم]($IMG/chrome.png)]($DL/shu-fi-ma-fi-chrome.apk)
 
-          (version ${VERSION_NAME}, key: ${KIND}, SHA256 ${FP})"
-          gh release create "$TAG" shu-fi-ma-fi.apk shu-fi-ma-fi-chrome.apk --title "شوفي مافي – Android ${VERSION_NAME}" \
+          <sub>version ${VERSION_NAME}, key: ${KIND}, SHA256 ${FP}</sub>"
+          gh release create "$TAG" "shu-fi-ma-fi.apk#2. التطبيق لحالو – بلا كروم (shu-fi-ma-fi.apk)" \
+            "shu-fi-ma-fi-chrome.apk#3. التطبيق مع كروم (shu-fi-ma-fi-chrome.apk)" --title "شوفي مافي – Android ${VERSION_NAME}" \
             --notes "$NOTE" --target "$GITHUB_SHA" --latest
 
   try:
