@@ -1389,6 +1389,8 @@ body.ppr,.ppr :is(.pp){--ink:#2a1a10;--mut:#5b4735;--gt:#96281f;--mt:#1d6548;--r
 .ppr .fft{border:0;border-radius:2px;background:url(/img/clg/tx.webp) 0 0/300px,color-mix(in srgb,var(--c) 72%,#3a0d08);box-shadow:var(--lift)}
 .ppr .fft:first-child{rotate:-.5deg}.ppr .fft:last-child{rotate:.5deg}
 .ppr .ffmid,.ppr .slot .f span{background:url(/img/clg/bst.webp) center/100% 100% no-repeat;box-shadow:none;border:0;color:#2a1a10}
+.ppr .ffmid:has(.w6turn){background:none;border:0 solid transparent;border-image:url(/img/clg/br.webp) 40 fill/22px/6px}
+.ppr .w6pick h2{width:fit-content;margin-inline:auto;padding:1px 18px;color:#fbf1de;border:0 solid transparent;border-image:url(/img/clg/wa.webp) 40 fill/18px/6px}
 .ppr .slot .f{background:var(--wal);border:0;border-radius:2px;box-shadow:var(--lift)}.ppr .slot .b{background:var(--ivory);color:#2a1a10;border:0;border-radius:2px;box-shadow:var(--lift)}
 .ppr .slot .b .p{background:none;color:#96281f}.ppr .slot.rest .b{background:var(--kr)}
 .ppr .ffq{color:#2a1a10}.ppr .fftm::before,.ppr .w6clock::before{background:#f8f1e1}.ppr .ffxs b{color:#2a1a1033}.ppr .ffxs b.on{color:#a32a24}
@@ -3642,7 +3644,7 @@ function hzRender(){const el=$('#hzv');if(!el||!hzOn())return;
  if(HZ.st==='menu'){
   el.innerHTML=`<div class="panel pgset hzmn">
   <h3 class="hzh">🎥 Camera games <small>One phone films you live on the screen</small></h3>
-  <div class="hzgames cam"><button data-g="fruit">${postImg('fruit')}<b>Fruit Slice <em>New</em></b><small>Your hand is the sword! Watch out for the bomb</small></button><button data-g="goal">${postImg('goal')}<b>Goalkeeper <em>New</em></b><small>Save the balls with your hands and body</small></button><button data-g="laser">${postImg('laser')}<b>Lasers <em>New</em></b><small>Duck and dodge before it touches you</small></button><button data-g="eat">${postImg('eat')}<b>Catch It With Your Mouth <em>New</em></b><small>Open your mouth and catch the popcorn</small></button><button data-g="mirr">${postImg('mirr')}<b>A mirror <em>New</em></b><small>Copy the pose of the player next to you</small></button><button data-g="shad">${postImg('shad')}<b>Match the Shadow <em>New</em></b><small>Get inside the shadow and do the same</small></button><button data-g="wall">${postImg('wall')}<b>The Moving Wall <em>New</em></b><small>Make the shape of the hole and go through!</small></button><button data-g="hide">${postImg('hid')}<b>Hide!</b><small>Dodge the barriers before the photo</small></button></div>
+  <div class="hzgames cam"><button data-g="fruit">${postImg('fruit')}<b>Fruit Slice <em>New</em></b><small>Your hand is the sword! Watch out for the bomb</small></button><button data-g="goal">${postImg('goal')}<b>Goalkeeper <em>New</em></b><small>Save the balls with your hands and body</small></button><button data-g="laser">${postImg('laser')}<b>Lasers <em>New</em></b><small>Duck and dodge before it touches you</small></button><button data-g="eat">${postImg('eat')}<b>Mouth Catch <em>New</em></b><small>Open your mouth and catch the popcorn</small></button><button data-g="mirr">${postImg('mirr')}<b>Mirror <em>New</em></b><small>Copy the pose of the player next to you</small></button><button data-g="shad">${postImg('shad')}<b>Shadow Match <em>New</em></b><small>Get inside the shadow and do the same</small></button><button data-g="wall">${postImg('wall')}<b>The Moving Wall <em>New</em></b><small>Make the shape of the hole and go through!</small></button><button data-g="hide">${postImg('hid')}<b>Hide!</b><small>Dodge the barriers before the photo</small></button></div>
   <h3 class="hzh">📱 Phone games <small>Everyone on their own phone</small></h3>
   <div class="hzgames"><button data-g="frz">${postImg('frz')}<b>Freeze Dance</b><small>Dance… and when the music stops, freeze!</small></button><button data-g="hunt">${postImg('hunt')}<b>Photo Hunt</b><small>Snap something in the house and vote for the best</small></button><button data-g="face">${postImg('face')}<b>Copy the Face</b><small>A selfie like the face on the screen</small></button></div>
   <div class="hzft">${pgChips([],pgAll())}${pgQR()}</div>${pgBoard('hz')}</div>`;
@@ -3925,13 +3927,13 @@ function poseSim(J,pt){const ang=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math
  return Math.max(run([11,13,15,23,25,27],[12,14,16,24,26,28]),run([12,14,16,24,26,28],[11,13,15,23,25,27]))}
 // ----- اللعبات التلاتة بيمشوا عنفس السكّة: كاميرا ← وقفة ← صورة ← حكم ← زوم عالوجّ -----
 const CGS={hide:{n:"Hide!",p:'hid',e:'👻',d:"Barriers appear on the screen, and you have to stand where there isn't one. 3, 2, 1… 📸! Showing behind a barrier? Busted!"},
- shad:{n:"Match the Shadow",p:'shad',e:'🕺',d:"A black shadow appears in a pose (like the star or the flamingo). Get inside it and do exactly the same. 3, 2, 1… 📸! You get a score out of 100 for how well you match it."},
+ shad:{n:"Shadow Match",p:'shad',e:'🕺',d:"A black shadow appears in a pose (like the star or the flamingo). Get inside it and do exactly the same. 3, 2, 1… 📸! You get a score out of 100 for how well you match it."},
  wall:{n:"The Moving Wall",p:'wall',e:'🧱',d:"A wall is coming at you with a pose cut out of it. Make the same pose to go through the hole before it reaches you. Got it wrong? The wall crashes on you!"},
- mirr:{n:"A mirror",p:'mirr',e:'🪞',d:"The first player does the weirdest pose… 📸! It turns into a shadow and the second player has a few seconds to copy it. Copied it? The points are yours. Couldn't? They go to the inventor!"},
+ mirr:{n:"Mirror",p:'mirr',e:'🪞',d:"The first player does the weirdest pose… 📸! It turns into a shadow and the second player has a few seconds to copy it. Copied it? The points are yours. Couldn't? They go to the inventor!"},
  fruit:{lv:1,n:"Fruit Slice",p:'fruit',e:'🍉',d:"Fruit flies across the screen and your hand is the sword! Wave it to slice them. 3 in a row = combo. Watch out for the bomb 💣: minus 3!"},
  goal:{lv:1,n:"Goalkeeper",p:'goal',e:'🥅',d:"You're in goal and the balls are coming! Save them with your hands or body. With your head or leg = 2 points."},
  laser:{lv:1,n:"Lasers",p:'laser',e:'🚨',d:"A dotted line is a warning, and one second later it burns! Move, duck or lean before it touches you. Every laser you dodge = 1 point."},
- eat:{lv:1,n:"Catch It With Your Mouth",p:'eat',e:'🍿',d:"Food is falling from above: come close, open your mouth and catch it! 😮 But close it for socks and chilli: minus 2!"}};
+ eat:{lv:1,n:"Mouth Catch",p:'eat',e:'🍿',d:"Food is falling from above: come close, open your mouth and catch it! 😮 But close it for socks and chilli: minus 2!"}};
 const hdTrk=()=>CG().lv||HZ.cg==='mirr',hdRn=()=>hdTrk()?HZ.lr:HZ.hr;
 const CG=()=>CGS[HZ.cg]||CGS.hide,cgAr=()=>HZ.hm===2?1:0;
 const SHOK=[58,64,70],HPAD=[.062,.046,.034],HLIM=[.2,.14,.1];

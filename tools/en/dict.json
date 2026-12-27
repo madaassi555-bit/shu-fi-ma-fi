@@ -965,10 +965,10 @@
 "صدّ الطابات بإيديك وجسمك": "Save the balls with your hands and body",
 "الليزر": "Lasers",
 "وطّي وزيح قبل ما يلمسك": "Duck and dodge before it touches you",
-"لقّط بتمّك": "Catch It With Your Mouth",
+"لقّط بتمّك": "Mouth Catch",
 "افتح تمّك ولقّط الفشار": "Open your mouth and catch the popcorn",
 "قلّد حركة اللي حدّك": "Copy the pose of the player next to you",
-"قلّد الخيال": "Match the Shadow",
+"قلّد الخيال": "Shadow Match",
 "فوت جوّا الخيال واعمل متلو": "Get inside the shadow and do the same",
 "الحيط الماشي": "The Moving Wall",
 "اعمل شكل الفتحة وامرق!": "Make the shape of the hole and go through!",
@@ -16322,6 +16322,21 @@
 "إنت": "You're",
 "👑 حكم": "👑 Judge ·",
 "عادي": "Neutral"
+},
+"CGS": {
+"المراية": "Mirror"
+},
+"hzRender": {
+"المراية": "Mirror"
+},
+"GMX": {
+"المراية": "Mirror"
+},
+"BANX": {
+"المراية": "Mirror"
+},
+"HZT": {
+"المراية": "Mirror"
 }
 }
 }
