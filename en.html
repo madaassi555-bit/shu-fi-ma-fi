@@ -23,7 +23,7 @@
 #ldr{--u:min(1vh,1.25vw);--y:41vh;position:fixed;inset:0;z-index:9999;overflow:hidden;background:#a32528;direction:ltr;contain:strict;font-family:Lalezar,Beiruti,sans-serif;user-select:none}
 #ldr *{position:absolute}#ldr img{display:block;opacity:0}
 #ldr .rd{inset:-1px;background:url(/img/clg/ld/red.webp) center/cover}
-#ldr .cb{left:0;right:0;top:64vh;bottom:0;background:#e9dfc6}
+#ldr .cb{left:0;right:0;top:68vh;bottom:0;background:#e9dfc6}
 #ldr .st{left:50%;top:var(--y);width:0;height:0}#ldr .st img{width:calc(150*var(--u));height:calc(150*var(--u));left:calc(-75*var(--u));top:calc(-75*var(--u));animation:ldS .5s cubic-bezier(.2,1.5,.4,1) both paused,ldR 60s linear infinite}
 #ldr .cr{left:50%;top:57vh;width:max(104vw,137vh);margin-left:calc(max(104vw,137vh)/-2)}#ldr .cr img{width:100%;position:static;animation:ldC .45s ease-out both paused}
 #ldr .tl{left:50%;top:var(--y);animation:ldK 1.3s .1s}#ldr .tl span{width:calc(36.6*var(--u));height:calc(36.6*var(--u));margin:calc(-18.3*var(--u));animation:ldH 3.6s calc(1.8s + var(--i)*.16s) infinite}
@@ -42,7 +42,7 @@
 @keyframes ldK{0%,30%,40%,47%,57%,64%,74%,81%,100%{transform:none}34%,51%,68%,85%{transform:translateY(calc(1.1*var(--u)))}}
 @keyframes ldO{0%{opacity:0;transform:translateY(30%) scale(.5) rotate(-14deg)}4%{opacity:1;transform:scale(1.1) rotate(5deg)}7%,22%{opacity:1;transform:rotate(-2deg)}26%,100%{opacity:0;transform:scale(.7) rotate(8deg)}}
 @keyframes ldP{0%{opacity:0;transform:translateY(40%)}3%,23%{opacity:1;transform:none}25.5%,100%{opacity:0;transform:translateY(-30%)}}
-@media(max-aspect-ratio:1/1){#ldr{--y:35vh}#ldr .cr{top:50vh}#ldr .cb{top:57vh}#ldr .ob{left:50%;top:67vh;width:calc(32*var(--u));height:calc(32*var(--u));margin:calc(-16*var(--u))}#ldr .ob+.ob{display:none}#ldr .tx p{font-size:calc(6.4*var(--u))}}
+@media(max-aspect-ratio:1/1){#ldr{--y:35vh}#ldr .cr{top:50vh}#ldr .cb{top:60vh}#ldr .ob{left:50%;--o:min(32*var(--u),17.5vh);top:66.5vh;width:var(--o);height:var(--o);margin:calc(var(--o)/-2)}#ldr .ob+.ob{display:none}#ldr .tx p{font-size:calc(6.4*var(--u))}}
 @media(prefers-reduced-motion:reduce){#ldr img,#ldr .tl,#ldr .tl span{animation-duration:.01s;animation-delay:0s;animation-iteration-count:1}#ldr .ob{display:none}}
 
 /* الخطوط عنّا (OFL)، بلا إنترنت وبلا غوغل */

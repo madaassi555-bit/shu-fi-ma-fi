@@ -265,12 +265,12 @@ class Loading extends ViewGroup {
         u = Math.min(h / 100, w / 80);
         float x = w / 2, y = (up ? .35f : .41f) * h, m = 3 * u;
         put(red, -m, -m, w + m, h + m);
-        put(flat, -m, (up ? .57f : .64f) * h, w + m, h + m);
+        put(flat, -m, (up ? .6f : .68f) * h, w + m, h + m);
         at(star, x, y, 150 * u);
         float cw = Math.max(1.04f * w, 1.37f * h), ct = (up ? .5f : .57f) * h;
         put(cream, x - cw / 2, ct, x + cw / 2, ct + cw * 7 / 16);
         if (up) {
-            at(side[0], x, .67f * h, 32 * u);
+            at(side[0], x, .665f * h, Math.min(32 * u, .175f * h));
             at(side[1], x, .67f * h, 0);
         } else {
             at(side[0], w / 4 - 16 * u, .4f * h, 38 * u);
