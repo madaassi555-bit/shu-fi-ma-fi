@@ -17,7 +17,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,6 +69,7 @@ public class LauncherActivity extends Activity {
     private FrameLayout root;
     private WebView web;
     private Loading loading;
+    private final long born = SystemClock.uptimeMillis();
     private SharedPreferences keep;
     private TextToSpeech tts;
     private boolean ttsReady;
@@ -143,9 +146,6 @@ public class LauncherActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setBackgroundColor(Color.TRANSPARENT);
-        // ما منرسم اللعبة قبل loaded(): بيوقّف طيران الكلمات عالأجهزة الضعيفة. وبعدها لازم تنرسم،
-        // لأنّو الصفحة يلّي ما بتنرسم بتنام وبتتأخّر
-        if (loading != null) web.setAlpha(0);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
@@ -174,7 +174,6 @@ public class LauncherActivity extends Activity {
             return;
         }
         loading.progress(100);
-        web.setAlpha(1);
         web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
             @Override
             public void onComplete(long id) {
@@ -188,7 +187,7 @@ public class LauncherActivity extends Activity {
         final Loading l = loading;
         if (l == null) return;
         loading = null;
-        if (web != null) web.setAlpha(1);
+        Log.i("ShuFiMaFi", "opened after " + (SystemClock.uptimeMillis() - born) + " ms");
         l.open(() -> root.removeView(l));
     }
 
@@ -362,14 +361,6 @@ public class LauncherActivity extends Activity {
         @JavascriptInterface
         public String version() {
             return BuildConfig.VERSION_NAME;
-        }
-
-        /** الكود خلص وصور الرئيسية عم تتحضّر: من هون منرسم الصفحة ورا الورق. */
-        @JavascriptInterface
-        public void loaded() {
-            ui.post(() -> {
-                if (web != null) web.setAlpha(1);
-            });
         }
 
         @JavascriptInterface

@@ -85,13 +85,21 @@ say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[
 # فيديو لشاشة التحميل من أوّل لحظة
 rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--size', '1280x720', '--time-limit', '20', '/sdcard/load.mp4'])
 time.sleep(1.5); start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
-rec.wait(timeout=30); adb('pull', '/sdcard/load.mp4', f'{out}/load.mp4')
+time.sleep(4); rec.wait(timeout=30); adb('pull', '/sdcard/load.mp4', f'{out}/load.mp4')
+def opened():
+    return (re.findall(r'opened after (\d+) ms', adb('logcat', '-d', '-s', 'ShuFiMaFi')) or ['-'])[0]
+
+
+times = [opened()]
 ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
 if not ok:  # مين سكّرو، وليش؟
     print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))
     print(adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
     start(); time.sleep(12); say(front(), 'release version stays open the second time')
 say('FATAL EXCEPTION' not in adb('logcat', '-d'), 'no crash')
+for _ in range(3):
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(2); start(); time.sleep(14); times.append(opened())
+lines.append('opening ms (first start, then three more): ' + ' '.join(times)); print(lines[-1], flush=True)
 tv = adb('shell', f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER {PKG}')
 say('LauncherActivity' in tv, 'listed on the TV home screen')
 # 2) من جوّا (نسخة الفحص، نفس الكود)

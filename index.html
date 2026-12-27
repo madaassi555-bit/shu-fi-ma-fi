@@ -21,6 +21,7 @@
 <style>
 /* شاشة التحميل (بالتطبيق: Loading.java، نفس المشهد). بس transform و opacity، لتضلّ ماشية والصفحة عم تنقرا */
 #ldr{--u:min(1vh,1.25vw);--y:41vh;position:fixed;inset:0;z-index:9999;overflow:hidden;background:#a32528;direction:ltr;contain:strict;font-family:Lalezar,Beiruti,sans-serif;user-select:none}
+.ldh #app{visibility:hidden}
 #ldr *{position:absolute}#ldr img{display:block;opacity:0}
 #ldr .rd{inset:-1px;background:url(/img/clg/ld/red.webp) center/cover}
 #ldr .cb{left:0;right:0;top:68vh;bottom:0;background:#e9dfc6}
@@ -1488,6 +1489,7 @@ button:active{transform:scale(.96)}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('ldh')</script>
 <script>
 /* Loading screen: first thing on the page, opens like a curtain when the game is ready. The app opens with its own copy (Loading.java); this one is for reloads there. English lines: tools/en/patch.js */
 (function(){var d=document,t0=Date.now(),seen=0,mark=function(){try{sessionStorage.ldr=1}catch(e){}};try{seen=sessionStorage.ldr}catch(e){}
@@ -1571,6 +1573,7 @@ addEventListener('load',function(){setTimeout(ldX,3000)});addEventListener('erro
 <canvas id="confetti"></canvas>
 
 <script>
+document.documentElement.classList.remove('ldh'); // الصفحة فاضية لحدّ ما يجي الكود: ما بتنرسم مرّتين ورا شاشة التحميل
 // تطبيق الأندرويد: اللعبة جوّاه، وهيدا الجسر بينها وبينو (android/…/LauncherActivity.java). بالمتصفّح = null
 const APP=window.ShoofeeApp||null;
 {
@@ -8030,7 +8033,7 @@ if(!phoneHash())tab('gmTab');
 if(!phoneHash()&&!APP&&Math.min(innerWidth,innerHeight)<560&&matchMedia('(pointer:coarse)').matches){const d=document.createElement('div');d.id='jcod';d.innerHTML='<b>📱 بدّك تفوت على لعبة عالشاشة الكبيرة؟</b><div><input id="jci" maxlength="5" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="الكود"><button id="jcg">فوت</button></div>';$('#app').insertBefore(d,$('#app').children[1]);
  const go=()=>{const v=$('#jci').value.trim().toLowerCase();if(/^[a-z0-9]{5}$/.test(v)){location.hash='join-'+v;location.reload()}else tell('الكود ٥ أحرف وأرقام، بتلاقوه تحت الـQR.')};$('#jcg').onclick=go;$('#jci').onkeydown=e=>{if(e.key==='Enter')go()}}
 // تحديث التطبيق: بيسأل GitHub إذا في نسخة أجدد، والزرّ بينزّلها وبيركّبها
-if(APP){const b=$('#upb');window.appNew=v=>{b.textContent='🆕 حدّث اللعبة';b.title=v;b.classList.remove('hidden')};window.appUp=t=>{b.textContent=t};b.onclick=()=>APP.update();if(APP.lang)APP.lang(EN?'en':'ar');if(APP.loaded)APP.loaded();setTimeout(()=>{performance.mark('ld0');ldW(2000).then(()=>{performance.mark('ld1');APP.ready()})},0)}
+if(APP){const b=$('#upb');window.appNew=v=>{b.textContent='🆕 حدّث اللعبة';b.title=v;b.classList.remove('hidden')};window.appUp=t=>{b.textContent=t};b.onclick=()=>APP.update();if(APP.lang)APP.lang(EN?'en':'ar');setTimeout(()=>{performance.mark('ld0');ldW(2000).then(()=>{performance.mark('ld1');APP.ready()})},0)}
 // اللغة: index.html بالعربي و en.html بالإنجليزي (بتنعمل بـ tools/en). التلفونات بتلحق الشاشة
 {const b=$('#lgb');b.textContent=EN?'عربي':'English';const go=()=>{lgN=!EN;pushHost();setTimeout(()=>lgGo(!EN,1),phones.size?350:0)};b.onclick=()=>{SFX.ctl();if(PG||TR.st==='play'||(T.st&&T.st!=='setup'))ask('نغيّر لغة اللعبة؟ اللعبة الماشية هلّق بتوقف.',go);else go()}}
 $('#phb').onclick=qrOpen;$('#trchip').onclick=$('#trgo').onclick=trGo;trChip();
