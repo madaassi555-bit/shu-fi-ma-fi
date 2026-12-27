@@ -8111,7 +8111,7 @@ function tab(id){scrollTo(0,0);const fc=document.querySelector('.tabs button.sel
  if(id==='playersTab'){draftN=NP();draftC=(S.colors||COLORS).slice();$('#names').innerHTML='';renderPlayers()}
  if(id==='floorTab'&&F.stage!=='duel')fl();
  if(id==='ffTab')ffRender();else if(id==='w6Tab')w6Render();else document.body.classList.remove('ffplay');
- if(id==='hbTab')hbRender();if(id==='mfTab')mfRender();if(id==='abTab')abRender();if(id==='rkTab')rkRender();if(id==='clTab')clRender();if(WDN[id.slice(0,2)]&&id.length===5)wdRender();if(id==='rcTab')rcRender();document.querySelectorAll('.wcov').forEach(x=>x.remove());if(id==='trTab'){if(TR.st==='anim')TR.st='table';if(TR.st==='deal')TR.dl=1;trRender();if((TR.st==='aw'||TR.st==='pod')&&!TR.sh)trRoll()}trChip();if(id==='hzTab')hzRender();if(id==='cnTab')cnRender();if(id==='m13Tab')m13Enter();else m13Halt();if(id==='gmTab')gmRender();
+ if(id==='hbTab')hbRender();if(id==='mfTab')mfRender();if(id==='abTab')abRender();if(id==='rkTab')rkRender();if(id==='clTab')clRender();if(WDN[id.slice(0,2)]&&id.length===5)wdRender();if(id==='rcTab')rcRender();document.querySelectorAll('.wcov').forEach(x=>x.remove());if(id==='trTab'){if(TR.st==='anim')TR.st='table';if(TR.st==='deal')TR.dl=1;trRender();if((TR.st==='aw'||TR.st==='pod')&&!TR.sh&&!(fc&&!fx0))trRoll()}trChip();if(id==='hzTab')hzRender();if(id==='cnTab')cnRender();if(id==='m13Tab')m13Enter();else m13Halt();if(id==='gmTab')gmRender();
  pushHost();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
