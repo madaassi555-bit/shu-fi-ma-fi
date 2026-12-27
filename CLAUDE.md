@@ -150,7 +150,7 @@ The four words شو في ما في on torn paper pieces, red paper with a gold s
 
 ## The three versions (the owner asked for exactly these)
 
-1. The website. 2. `android/app` → `shu-fi-ma-fi.apk`, standalone, nothing to do with Chrome. 3. `android/chrome` → `shu-fi-ma-fi-chrome.apk`, opens the live site in full screen through Chrome (Trusted Web Activity), for TVs whose WebView is too old for the second. It has its own id (`app.vercel.shu_fi_ma_fi.chrome`), so both can be installed; the id and the signing key are in `.well-known/assetlinks.json`, without them Chrome shows its address bar. It has no `APP` bridge, needs internet, and is always on the newest site, so it needs no update. Every release publishes both APKs.
+1. The website. 2. `android/app` → `shu-fi-ma-fi.apk`, standalone, nothing to do with Chrome. 3. `android/chrome` → `shu-fi-ma-fi-chrome.apk`, opens the live site in full screen through Chrome (Trusted Web Activity), for TVs whose WebView is too old for the second. It has its own id (`app.vercel.shu_fi_ma_fi.chrome`), so both can be installed; the id and the signing key are in `.well-known/assetlinks.json`, without them Chrome shows its address bar. It has no `APP` bridge, needs internet, and is always on the newest site, so it needs no update. Every release publishes both APKs. Everything on GitHub (README, its cards from `tools/readme/cards.js`, release pages) is written in English: the owner asked for it.
 
 ## The Android app
 

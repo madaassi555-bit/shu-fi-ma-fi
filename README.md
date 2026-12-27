@@ -1,41 +1,41 @@
-<p align="center"><img src="icon-512.png" width="200" alt="شوفي مافي"></p>
+<p align="center"><img src="icon-512.png" width="200" alt="Shu Fi Ma Fi"></p>
 
-# شوفي مافي 🎡
+# Shu Fi Ma Fi 🎡
 
-لعبة عيلة وكوزنز: عجلة، ذا فلور، أسئلة، تمثيل ورسم – بتلعبوها عالتلفزيون أو اللابتوب، وكل واحد بيفوت من تليفونو.
+A Lebanese party game for family and cousins: a spinning wheel, The Floor, quizzes, acting and drawing. Play it on the TV or a laptop, and everyone joins from their phone.
 
-## نقّي نسختك
+## Pick your version
 
-<a href="https://shu-fi-ma-fi.vercel.app"><img src="tools/readme/web.png" width="100%" alt="1. الموقع: افتحوه من أي متصفّح"></a>
-<a href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk"><img src="tools/readme/app.png" width="100%" alt="2. التطبيق لحالو: للتلفزيون، ما خصّو بالكروم"></a>
-<a href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk"><img src="tools/readme/chrome.png" width="100%" alt="3. التطبيق مع كروم: للتلفزيون يلّي ما مشي عليه رقم 2"></a>
+<a href="https://shu-fi-ma-fi.vercel.app"><img src="tools/readme/web.png" width="100%" alt="1. Website: open it in any browser"></a>
+<a href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk"><img src="tools/readme/app.png" width="100%" alt="2. Standalone app: for the TV, no Chrome needed"></a>
+<a href="https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk"><img src="tools/readme/chrome.png" width="100%" alt="3. Chrome app: for TVs where number 2 does not work"></a>
 
-| | 1. الموقع | 2. التطبيق لحالو | 3. التطبيق مع كروم |
+| | 1. Website | 2. Standalone app | 3. Chrome app |
 |---|---|---|---|
-| **الرابط** | [shu-fi-ma-fi.vercel.app](https://shu-fi-ma-fi.vercel.app) | [shu-fi-ma-fi.apk](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk) | [shu-fi-ma-fi-chrome.apk](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk) |
-| **بدّو كروم** | أي متصفّح | لأ | إيه |
-| **التحديث** | لحالو | زرّ «حدّث اللعبة» | لحالو |
+| **Link** | [shu-fi-ma-fi.vercel.app](https://shu-fi-ma-fi.vercel.app) | [shu-fi-ma-fi.apk](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi.apk) | [shu-fi-ma-fi-chrome.apk](https://github.com/madaassi555-bit/shu-fi-ma-fi/releases/latest/download/shu-fi-ma-fi-chrome.apk) |
+| **Needs Chrome** | Any browser | No | Yes |
+| **Updates** | Automatic | With the update button in the game | Automatic |
 
-**كيف بتركّب الـAPK:** نزّل الملف وافتحو. إذا سألك الجهاز، اسمح بـ«تثبيت من مصادر غير معروفة».
-الاتنين بيركبوا حدّ بعض، واسم التالت «شوفي مافي كروم».
+**How to install an APK:** download the file and open it. If the device asks, allow installing from unknown sources.
+Both apps can be installed side by side.
 
-**عالآيفون:** افتح الموقع بـSafari ← Share ← Add to Home Screen.
+**On iPhone:** open the website in Safari, then Share → Add to Home Screen.
 
-## 📺 عالتلفزيون
+## 📺 On the TV
 
-- افتح اللعبة عالتلفزيون (أو وصّل اللابتوب)، واكبس ⛶ لتصير full screen.
-- اكبس 📱 وكل واحد بيعمل scan للـQR من تليفونو.
-- **الرسم:** اللي عليه الدور بيرسم عتليفونو، والرسمة بتطلع عالتلفزيون والباقيين بيحزروا.
+- Open the game on the TV (or connect a laptop) and press ⛶ for full screen.
+- Press 📱, and everyone scans the QR code with their phone.
+- **Drawing:** the player whose turn it is draws on their phone, the drawing shows on the TV, and the others guess.
+- The game is in Lebanese Arabic and English. Switch with the button in the top corner.
 
 ---
 
-### للمطوّرين
+### For developers
 
-- اللعبة كلها بـ`index.html` (PWA)، والـdeploy عـVercel.
-- `android/` تطبيق مستقلّ: ملفّات اللعبة بتنحطّ جوّا الـAPK وبتنفتح بشاشتو (WebView)، بلا كروم وبلا ما يفتح الموقع.
-  كل push عـ`main` بيغيّر اللعبة أو `android/` بيعمل build عـGitHub Actions (`.github/workflows/android.yml`) وبينشر Release جديد فيه `shu-fi-ma-fi.apk`،
-  والتطبيق عالتلفزيون بيطلّع زرّ «حدّث اللعبة».
-- `android/app` هوي التطبيق لحالو، و`android/chrome` هوي نسخة الكروم (Trusted Web Activity). الاتنين بينزلوا بكل Release.
-- على فروع `claude/**` بيتجرّبوا عـأجهزة وهمية (`android/test/`)، والنسخ والصور بيطلعوا بالـpre-release `apk-test`.
-- التوقيع من GitHub secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
-  ما تغيّروا المفتاح: بلاه ما بتركب نسخة جديدة فوق القديمة. (`.well-known/assetlinks.json` لنسخة الكروم: بلاه بيبيّن شريط العنوان.)
+- The whole game is in `index.html` (a PWA), deployed on Vercel. `en.html` is the English version, generated from it.
+- `android/app` is the standalone app: the game files are packed inside the APK and shown in its own WebView, without Chrome and without loading the website.
+- `android/chrome` is the Chrome app (Trusted Web Activity): it opens the website in full screen.
+- Every push to `main` that changes the game or `android/` builds both apps with GitHub Actions (`.github/workflows/android.yml`) and publishes them in a new release. The standalone app then shows its update button.
+- On `claude/**` branches the apps are tried on emulators (`android/test/`). The test copies and pictures are in the `apk-test` pre-release.
+- Signing uses GitHub secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+  Do not change the key: without it a new version cannot be installed over the old one. The Chrome app also needs it in `.well-known/assetlinks.json`, otherwise Chrome shows its address bar.

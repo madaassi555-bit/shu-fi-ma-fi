@@ -106,8 +106,8 @@ jobs:
         run: |
           cp shu-fi-ma-fi.apk shu-fi-ma-fi-test.apk
           cp shu-fi-ma-fi-chrome.apk shu-fi-ma-fi-chrome-test.apk
-          gh release view apk-test >/dev/null 2>&1 || gh release create apk-test --prerelease --latest=false --target "$GITHUB_SHA" --title "نسخة تجريبية" --notes "."
-          gh release edit apk-test --prerelease --latest=false --title "شوفي مافي – نسخة تجريبية ${VERSION_NAME}" --notes "نسخة للتجربة بس (${VERSION_NAME}, ${GITHUB_SHA::7}). النسخة العادية بصفحة الـReleases."
+          gh release view apk-test >/dev/null 2>&1 || gh release create apk-test --prerelease --latest=false --target "$GITHUB_SHA" --title "Test build" --notes "."
+          gh release edit apk-test --prerelease --latest=false --title "Shu Fi Ma Fi – test build ${VERSION_NAME}" --notes "For testing only (${VERSION_NAME}, ${GITHUB_SHA::7}). The normal version is the latest release."
           gh release upload apk-test shu-fi-ma-fi-test.apk shu-fi-ma-fi-chrome-test.apk --clobber
 
       - name: Publish release
@@ -121,13 +121,13 @@ jobs:
           TAG="apk-v${VERSION_NAME}"
           DL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           IMG="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/tools/readme"
-          NOTE="[![1. الموقع]($IMG/web.png)](https://shu-fi-ma-fi.vercel.app)
-          [![2. التطبيق لحالو]($IMG/app.png)]($DL/shu-fi-ma-fi.apk)
-          [![3. التطبيق مع كروم]($IMG/chrome.png)]($DL/shu-fi-ma-fi-chrome.apk)
+          NOTE="[![1. Website]($IMG/web.png)](https://shu-fi-ma-fi.vercel.app)
+          [![2. Standalone app]($IMG/app.png)]($DL/shu-fi-ma-fi.apk)
+          [![3. Chrome app]($IMG/chrome.png)]($DL/shu-fi-ma-fi-chrome.apk)
 
           <sub>version ${VERSION_NAME}, key: ${KIND}, SHA256 ${FP}</sub>"
-          gh release create "$TAG" "shu-fi-ma-fi.apk#2. التطبيق لحالو – بلا كروم (shu-fi-ma-fi.apk)" \
-            "shu-fi-ma-fi-chrome.apk#3. التطبيق مع كروم (shu-fi-ma-fi-chrome.apk)" --title "شوفي مافي – Android ${VERSION_NAME}" \
+          gh release create "$TAG" "shu-fi-ma-fi.apk#2. Standalone app, no Chrome needed (shu-fi-ma-fi.apk)" \
+            "shu-fi-ma-fi-chrome.apk#3. Chrome app (shu-fi-ma-fi-chrome.apk)" --title "Shu Fi Ma Fi – Android ${VERSION_NAME}" \
             --notes "$NOTE" --target "$GITHUB_SHA" --latest
 
   try:
