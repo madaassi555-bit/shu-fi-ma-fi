@@ -122,6 +122,8 @@ class Loading extends ViewGroup {
             pool = new SoundPool.Builder().setMaxStreams(6).setAudioAttributes(
                     new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build();
+            // من هلّق، مش مع أوّل خبطة: بتتحضّر عمهل، وعجهاز بطيء كانت أوّل خبطة تطلع ساكتة
+            for (int i = 0; i < 4; i++) snd[i] = pool.load(c, RAW[i], 1);
         }
     }
 
@@ -154,11 +156,7 @@ class Loading extends ViewGroup {
     /** محرّك العرض جاهز: من هون ورايح الشاشة فاضية للحركة. */
     void play() {
         progress(5);
-        final SoundPool sp = pool;
         new Thread(() -> {
-            if (sp != null) {
-                for (int i = 0; i < 4; i++) snd[i] = sp.load(getContext(), RAW[i], 1);
-            }
             final Bitmap[] t = new Bitmap[4];
             for (int i = 0; i < 4; i++) t[i] = load("t" + (i + 1));
             post(() -> fly(t));

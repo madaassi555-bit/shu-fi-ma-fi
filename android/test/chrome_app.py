@@ -29,6 +29,13 @@ def top():
     return adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity" | head -1')
 
 
+def black():
+    """part of the screen that is pure black"""
+    d = adb('exec-out', 'screencap', raw=True)[16:]
+    n = len(d) // 4
+    return round(sum(d[i * 4:i * 4 + 3] == b'\0\0\0' for i in range(0, n, 97)) / (n // 97), 2)
+
+
 def start():
     adb('shell', 'am', 'start', '-n', f'{PKG}/.OpenActivity')
 
@@ -63,6 +70,16 @@ for k in ('DPAD_DOWN', 'DPAD_LEFT', 'DPAD_CENTER'):
 time.sleep(2); shot('chrome-3-remote')
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2); start(); time.sleep(6)
 say(CH in top(), 'opens again after Home'); shot('chrome-4-again'); time.sleep(12); shot('chrome-4b-again-later')
+# The app shows the live site. The page of this branch, in the same Chrome: is the background still there after Home?
+lines.append(f'live site, black after coming back: {black()}'); print(lines[-1])
+web = subprocess.Popen([sys.executable, '-m', 'http.server', '8099'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+adb('reverse', 'tcp:8099', 'tcp:8099')
+adb('shell', f'am start -a android.intent.action.VIEW -d http://localhost:8099/index.html -p {CH}'); time.sleep(35)
+b0 = black(); shot('chrome-6-branch')
+adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(4)
+adb('shell', f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {CH}/com.google.android.apps.chrome.Main'); time.sleep(8)
+b1 = black(); shot('chrome-7-branch-again'); web.terminate()
+say(CH in top() and b0 < .15 and b1 < .15, 'this branch: background still there after coming back', f'{b0} {b1}')
 adb('shell', f'am force-stop {CH}; pm disable-user --user 0 {CH}'); time.sleep(2); start(); time.sleep(6)
 shot('chrome-5-no-chrome'); lines.append('without Chrome: ' + top()[-110:]); print(lines[-1])
 log = adb('logcat', '-d'); i = log.find('FATAL EXCEPTION')

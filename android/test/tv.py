@@ -115,7 +115,9 @@ if not ok:  # مين سكّرو، وليش؟
     print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))
     print(adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity|Hist" | head -8'))
     start(); time.sleep(12); say(front(), 'release version stays open the second time')
-say('FATAL EXCEPTION' not in adb('logcat', '-d'), 'no crash')
+# only our app: others on the emulator crash too (com.android.tv)
+CRASH = r'FATAL EXCEPTION[^\n]*\n[^\n]*Process: app\.vercel'
+say(not re.search(CRASH, adb('logcat', '-d')), 'no crash')
 lines.append(f'new version, seconds to the full main page: {full(3)}'); print(lines[-1], flush=True)
 lines.append(f'first start after the install: {times[0]} ms, last one: {opened()} ms'); print(lines[-1], flush=True)
 tv = adb('shell', f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER {PKG}')
@@ -164,9 +166,9 @@ adb('shell', 'svc wifi enable; svc data enable')
 # 4) زرّ التحديث الحقيقي: بينزّل آخر نسخة منشورة وبيوصل لسؤال الأندرويد
 time.sleep(12); p.js('ShoofeeApp.update()'); time.sleep(25); shot('9-update')
 top = adb('shell', 'dumpsys activity activities | grep -E "ResumedActivity" | head -1'); say('packageinstaller' in top.lower() or 'settings' in top.lower(), 'update reaches the Android install question', top[-120:])
-log = adb('logcat', '-d'); say('FATAL EXCEPTION' not in log, 'no crash in the whole run')
-if 'FATAL EXCEPTION' in log:
-    print(log[log.index('FATAL EXCEPTION') - 200:][:3000])
+log = adb('logcat', '-d'); c = re.search(CRASH, log); say(not c, 'no crash in the whole run')
+if c:
+    print(log[max(0, c.start() - 200):][:3000])
 lines.append(f"{'ALL GOOD' if not bad else str(bad) + ' PROBLEM(S)'}")
 open(f'{out}/report.txt', 'w').write('\n'.join(lines))
 sys.exit(1 if bad else 0)

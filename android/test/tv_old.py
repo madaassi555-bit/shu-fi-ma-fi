@@ -41,8 +41,9 @@ adb('shell', 'input', 'keyevent', 'KEYCODE_DPAD_CENTER'); time.sleep(5); shot('o
 adb('shell', 'am', 'start', '-n', f'{PKG}/{PKG}.LauncherActivity'); time.sleep(4)
 say(PKG in top(), 'coming back shows the same screen'); shot('old-4-back')
 adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(2); say(PKG not in top(), 'Back leaves the app')
-full = adb('logcat', '-d'); say('FATAL EXCEPTION' not in full, 'no crash')
-if 'FATAL EXCEPTION' in full:
-    print(full[full.index('FATAL EXCEPTION') - 200:][:3000])
+# only our app: others on the emulator crash too (com.android.tv)
+full = adb('logcat', '-d'); c = re.search(r'FATAL EXCEPTION[^\n]*\n[^\n]*Process: app\.vercel', full); say(not c, 'no crash')
+if c:
+    print(full[max(0, c.start() - 200):][:3000])
 open(f'{out}/old.txt', 'w').write('\n'.join(lines))
 sys.exit(1 if bad else 0)
