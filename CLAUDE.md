@@ -95,6 +95,7 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 - The TV asks «مين الحكم؟» before each of these games (`trJbar`) and forgets the answer after it (`trJ0`), so the same person does not judge every time. The judge does not count as a winner of the game, and a «رهان» card comes back to them.
 - The judge's phone gets a button «أنا الحكم بهاللعبة», and after it «رجّعني <name>» (`jg` in `pushHost`).
 - The winner of a game is decided on the points before the doubles and boosts.
+- **Surprises in the middle** («مفاجآت بالنص», `TRS.su`, on by default): between two games a mini-game may jump in (`suPlan` chooses the gaps at the start, never two in a row; `suGo` → page `TR.st='sur'` → `suPlay` → `suWon`). The prize goes from 100 (first in the table) to 300 (last), nobody loses, and with 4 players or more it is sometimes only for the bottom half. The games are in `SUG` (phone games only when everybody playing has a phone), the tasks of «أوّل واحد» in `FTC`. The points are kept in the log (`l.s`), apart from the points of the game.
 
 ## Phones
 
@@ -139,6 +140,8 @@ Bump the cache name in `sw.js`, and add new posters to its list.
 ## The loading screen
 
 Red paper and a gold star, the four words fly in and slam, game objects pop at the sides, a funny line under a progress bar, then the paper opens like a curtain. It exists twice, keep both the same: `#ldr` in `index.html` (inline script right after `<body>`, closed by `ldX()` at the end of the main script) for browsers and phones, and `Loading.java` for the first start of the app (closed by `APP.ready()`, after the pictures on the screen are ready, `ldW`). The page stays empty (`.ldh`) until its code runs, so nothing heavy is drawn behind the scene. **Never hide the WebView itself** (alpha 0, invisible): a page that is not drawn goes to sleep and the start takes up to 15 seconds more. The TV test reports the opening times and has a recording (`load.mp4`). Pictures: `img/clg/ld/` (small on purpose, they load before everything). The funny lines are in three places: `index.html`, `Loading.java`, and the English ones in `tools/en/patch.js`. `APP.lang` tells the app which language to open with next time.
+
+Its sound (slams, pops, a darbuka beat while it loads, a hit when the curtain opens) is made by code: `LDS` in the inline script. The app plays files made from the same code: after changing it run `node android/tools/ld-sound.js` and commit `res/raw/ld_*.ogg`. It is silent when the game's sound is off (`APP.sound` tells the app), on phones that join, and in a browser until the first touch or key (the browser's rule).
 
 ## The logo
 

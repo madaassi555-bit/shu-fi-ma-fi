@@ -259,6 +259,7 @@ public class LauncherActivity extends Activity {
     @Override
     protected void onPause() {
         if (tts != null) tts.stop();
+        if (loading != null) loading.quiet();
         if (web != null) web.onPause();
         super.onPause();
     }
@@ -382,6 +383,12 @@ public class LauncherActivity extends Activity {
         @JavascriptInterface
         public void lang(String l) {
             keep.edit().putBoolean("en", "en".equals(l)).apply();
+        }
+
+        /** الصوت مطفي من جوّا اللعبة؟ شاشة التحميل كمان بتسكت المرّة الجاية. */
+        @JavascriptInterface
+        public void sound(boolean on) {
+            keep.edit().putBoolean("sound", on).apply();
         }
 
         @JavascriptInterface
