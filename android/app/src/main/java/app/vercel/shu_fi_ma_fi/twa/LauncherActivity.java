@@ -107,6 +107,7 @@ public class LauncherActivity extends Activity {
 
         // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف الشاشة شي ثانية عالتلفزيونات الضعيفة
         keep = getPreferences(MODE_PRIVATE);
+        Loading.vr = getIntent().getIntExtra("ldv", 0);
         loading = new Loading(this, keep);
         root.addView(loading, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -156,7 +157,7 @@ public class LauncherActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // باللغة يلّي كانوا عم يلعبوا فيها، بلا ما تنفتح الصفحة مرّتين
-        web.loadUrl(keep.getBoolean("en", false) ? HOME + "en.html" : HOME);
+        web.loadUrl(keep.getBoolean("en", false) ? HOME + "en.html" : HOME + "?v=" + Loading.vr);
         web.requestFocus();
         return true;
     }
