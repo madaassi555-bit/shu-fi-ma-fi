@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInstaller;
 import android.graphics.Color;
@@ -17,7 +18,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
-import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,7 +33,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -67,7 +66,8 @@ public class LauncherActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private FrameLayout root;
     private WebView web;
-    private View splash;
+    private Loading loading;
+    private SharedPreferences keep;
     private TextToSpeech tts;
     private boolean ttsReady;
     private boolean updating;
@@ -89,8 +89,6 @@ public class LauncherActivity extends Activity {
                 return WindowInsets.CONSUMED;
             });
         }
-        if (!openGame()) return;
-
         installResult = new BroadcastReceiver() {
             @Override
             public void onReceive(Context c, Intent i) {
@@ -103,6 +101,17 @@ public class LauncherActivity extends Activity {
         } else {
             registerReceiver(installResult, f);
         }
+
+        // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف الشاشة شي ثانية عالتلفزيونات الضعيفة
+        keep = getPreferences(MODE_PRIVATE);
+        loading = new Loading(this, keep);
+        root.addView(loading, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        ui.postDelayed(this::hideLoading, 20000);
+        loading.postOnAnimation(() -> loading.postOnAnimation(() -> {
+            if (isFinishing() || isDestroyed() || !openGame()) return;
+            if (loading != null) loading.play();
+        }));
     }
 
     /** @return false إذا محرّك العرض بالجهاز قديم وفتحنا المتصفّح بدالو. */
@@ -143,19 +152,8 @@ public class LauncherActivity extends Activity {
         root.addView(web, 0, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        if (splash == null) {
-            ImageView logo = new ImageView(this);
-            logo.setImageResource(R.drawable.splash);
-            FrameLayout cover = new FrameLayout(this);
-            cover.setBackgroundColor(getColor(R.color.bg));
-            int side = Math.min(getResources().getDisplayMetrics().widthPixels,
-                    getResources().getDisplayMetrics().heightPixels) * 6 / 10;
-            cover.addView(logo, new FrameLayout.LayoutParams(side, side, Gravity.CENTER));
-            splash = cover;
-            root.addView(cover);
-            ui.postDelayed(this::hideSplash, 10000);
-        }
-        web.loadUrl(HOME);
+        // باللغة يلّي كانوا عم يلعبوا فيها، بلا ما تنفتح الصفحة مرّتين
+        web.loadUrl(keep.getBoolean("en", false) ? HOME + "en.html" : HOME);
         web.requestFocus();
         return true;
     }
@@ -165,10 +163,11 @@ public class LauncherActivity extends Activity {
         return m.find() ? Integer.parseInt(m.group(1)) : 0;
     }
 
-    private void hideSplash() {
-        final View s = splash;
-        if (s == null || s.getParent() == null) return;
-        s.animate().alpha(0f).setDuration(300).withEndAction(() -> root.removeView(s)).start();
+    private void hideLoading() {
+        final Loading l = loading;
+        if (l == null) return;
+        loading = null;
+        l.open(() -> root.removeView(l));
     }
 
     @SuppressWarnings("deprecation")
@@ -312,6 +311,11 @@ public class LauncherActivity extends Activity {
 
     /** رسايل اللعبة (متأكّد؟ / تنبيه) بشكل تطبيق، بلا اسم موقع فوقها. */
     private class Chrome extends WebChromeClient {
+        @Override
+        public void onProgressChanged(WebView v, int pc) {
+            if (loading != null) loading.progress(pc);
+        }
+
         private AlertDialog.Builder box(String msg, JsResult r) {
             return new AlertDialog.Builder(LauncherActivity.this).setMessage(msg)
                     .setOnCancelListener(d -> r.cancel());
@@ -340,8 +344,14 @@ public class LauncherActivity extends Activity {
 
         @JavascriptInterface
         public void ready() {
-            ui.postDelayed(LauncherActivity.this::hideSplash, 350);
+            ui.postDelayed(LauncherActivity.this::hideLoading, 350);
             new Thread(LauncherActivity.this::lookForUpdate).start();
+        }
+
+        /** لغة اللعبة، لشاشة التحميل المرّة الجاي. */
+        @JavascriptInterface
+        public void lang(String l) {
+            keep.edit().putBoolean("en", "en".equals(l)).apply();
         }
 
         @JavascriptInterface

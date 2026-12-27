@@ -82,7 +82,10 @@ if os.path.exists(old):
     say('Success' in adb('install', '-r', old, t=180), 'old version installed')
 r = adb('install', '-r', rel, t=180)
 say('Success' in r, 'new version installs over it', '' if 'Success' in r else r[-200:])
-start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
+# فيديو لشاشة التحميل من أوّل لحظة
+rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--size', '1280x720', '--time-limit', '12', '/sdcard/load.mp4'])
+time.sleep(1.5); start(); time.sleep(1.2); shot('1-start'); time.sleep(14)
+rec.wait(timeout=30); adb('pull', '/sdcard/load.mp4', f'{out}/load.mp4')
 ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
 if not ok:  # مين سكّرو، وليش؟
     print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))

@@ -136,15 +136,19 @@ One engine, three sections: `WD.g` is `kw`, `ih` or `hr` (tabs `kwTab`, `ihTab`,
 
 Bump the cache name in `sw.js`, and add new posters to its list.
 
+## The loading screen
+
+Red paper and a gold star, the four words fly in and slam, game objects pop at the sides, a funny line under a progress bar, then the paper opens like a curtain. It exists twice, keep both the same: `#ldr` in `index.html` (inline script right after `<body>`, closed by `ldX()` at the end of the main script) for browsers and phones, and `Loading.java` for the first start of the app (closed by `APP.ready()`). Pictures: `img/clg/ld/` (small on purpose, they load before everything). The funny lines are in three places: `index.html`, `Loading.java`, and the English ones in `tools/en/patch.js`. `APP.lang` tells the app which language to open with next time.
+
 ## The logo
 
-The four words شو في ما في on torn paper pieces, red paper with a gold star above, cream paper below (master: `android/logo-1024.png`). It lives in `icon-*.png`, `apple-touch-icon.png`, `android/store_icon.png` and `android/app/src/main/res` (`ic_launcher`, `ic_maskable`, `splash`, and `banner` for the TV home screen). When it changes, replace all of them and raise the `?v=` on the icon links in `manifest.json`, `index.html` and `sw.js`, otherwise installed copies keep the old picture. The Android picture only changes with a new APK.
+The four words شو في ما في on torn paper pieces, red paper with a gold star above, cream paper below (master: `android/logo-1024.png`). It lives in `icon-*.png`, `apple-touch-icon.png`, `android/store_icon.png` and `android/app/src/main/res` (`ic_launcher`, `ic_maskable`, and `banner` for the TV home screen); its four words are also `img/clg/ld/t1..t4.webp`. When it changes, replace all of them and raise the `?v=` on the icon links in `manifest.json`, `index.html` and `sw.js`, otherwise installed copies keep the old picture. The Android picture only changes with a new APK.
 
 ## The Android app
 
 Standalone: the game files are packed into the APK (`copyGame` in `android/app/build.gradle`) and shown in the app's own WebView (`LauncherActivity.java`). It never loads the website; the site address is only the origin and what the QR shows, so phones join from their browser.
 
-- In the game, `APP` (`window.ShoofeeApp`, null in a browser) is the bridge: `ready exit say update version`. Java calls `appBack()` (Back button), `appNew(v)` and `appUp(text)` (update button).
+- In the game, `APP` (`window.ShoofeeApp`, null in a browser) is the bridge: `ready exit say update version lang`. Java calls `appBack()` (Back button), `appNew(v)` and `appUp(text)` (update button).
 - WebView has no `wakeLock`, `speechSynthesis`, install prompt or service worker: anything like that needs a native answer in the bridge.
 - A change to the game reaches the TV only with a new APK. Every push to `main` that touches the game builds one, and the app shows «حدّث اللعبة». Phones always run the live site, so keep the messages between TV and phones compatible with the previous app version.
 - `lib/pose` is left out of the APK (phones only). Everything else the TV needs must be in `index.html`, `img/`, `lib/` or `pics.json`; nothing from other hosts.

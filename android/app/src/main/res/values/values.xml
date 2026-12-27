@@ -2,8 +2,10 @@
 <resources>
     <string name="app_name">شوفي مافي</string>
     <color name="bg">#2E150B</color>
+    <!-- ورق شاشة التحميل (Loading.java) -->
+    <color name="paper">#A32528</color>
     <style name="Game" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
-        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/paper</item>
         <item name="android:colorAccent">#DCB568</item>
         <item name="android:colorPrimaryDark">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
