@@ -78,11 +78,16 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 
 - Animate only `transform` and `opacity`. No blur, no big masks, no endless animations outside a short show.
 - A canvas that stays on the screen needs `getContext('2d',{willReadFrequently:true})`: Chrome on Android wipes the others when the player leaves the game and comes back (black background), and drawing on them again does not help.
+- The paper backdrop is three ready pictures and one colour (`ppE`, `ppDraw`): changing the colour draws nothing. Do not go back to a canvas there. The banner paper in the colour of the game (`--sg`) is made once per colour, when the TV is idle (`ppStrip`, `ppWarm`).
+- On the home page, moving between posters changes only the backdrop; the colours on `body` follow when the player stops (`ambBody`), because they restyle the whole page.
+- A page opens in its final place: colours and `banFit` run inside `tab()`, before the first paint. Never animate something from outside the screen sideways (`translateX` in vw): Android widens the page and everything shifts, and `banFit` then measures it wrong.
 - Never restyle the whole document on a key press. Check the remote stays under about 60 ms per press.
 - Must fit 1920×1080, 1280×720 and 960×540 without scrolling. **Most Android TVs are 960×540** (`@media … max-height:620px` at the end of the CSS). Check with 6 and 8 players (8 is the most), both themes, both languages. Only the players page and the topics of ذا فلور scroll.
 
 ## Remote and overlays
 
+- **The pointer** is one element over everything (`#ptr`): a line in the colour of the open game with a cream edge, photo corners on big cards only. It glides with `transform` and follows the focused button (`place`, `track`). Do not give `:focus` an outline or a shadow, and no yellow: the owner found the old yellow frame ugly, and its sides were cut off by the rows.
+- Every button must be reachable with the arrows, and no button may be a dead end. A held key never runs ahead of the picture (`mvg`).
 - The main button of a screen gets one of the ids in the `best()` regex (`hzgo`, `abgo`, `trst`…). After a re-render, focus it again.
 - A full-screen overlay with buttons needs the class `m13ov` so the remote stays inside it.
 

@@ -520,9 +520,11 @@ button.edsc.on{background:var(--gold);color:#15110c}
 .mgstop:active{transform:translateY(6px);box-shadow:0 2px 8px #8b403e}
 .mgin{width:100%;font:inherit;font-size:30px;text-align:center;padding:10px;border-radius:8px;border:0;margin:8px 0;direction:ltr}
 /* ===== ريموت التلفزيون ===== */
-body.tvnav :focus{outline:5px solid #fff!important;outline-offset:3px;box-shadow:0 0 0 10px var(--gold),0 0 22px var(--gold)!important;transition:none!important}
-body.tvnav button:focus{transform:scale(1.06)}
-body.tvnav .tabs button:focus,body.tvnav .w6t:focus{transform:scale(1.08)}
+/* مؤشّر الريموت: قطعة وحدة فوق كل شي (#ptr)، بتزحط من مربّع لمربّع. الأزرار نفسها ما بتنرسم من جديد، وما في شي بيقصّو */
+body.tvnav :focus{outline:none!important;transition:none!important}
+#ptr{position:fixed;left:0;top:0;z-index:9990;pointer-events:none;contain:layout style;will-change:transform;visibility:hidden;border-radius:5px;border:3px solid var(--pc,#7c2429);box-shadow:0 0 0 2px #fbf3df,inset 0 0 0 2px #fbf3df,0 4px 12px 2px #24140b73}
+#ptr i{display:none;position:absolute;width:var(--k,18px);height:var(--k,18px);background:linear-gradient(135deg,var(--pc,#7c2429) 44%,#fbf3df 45% 53%,#24140b33 54%,#0000 60%)}#ptr.b i{display:block}
+#ptr i:nth-child(1){left:-1px;top:-1px}#ptr i:nth-child(2){right:-1px;top:-1px;transform:scaleX(-1)}#ptr i:nth-child(3){left:-1px;bottom:-1px;transform:scaleY(-1)}#ptr i:nth-child(4){right:-1px;bottom:-1px;transform:scale(-1)}
 /* ===== حربوق + هزة ===== */
 .pgset h2,.pgmid h2{text-align:center}.pgset>h2{margin:.1em 0 .2em}.pgset .l{margin-top:10px}.pgset .seg button{min-height:52px}.pgmid{text-align:center}
 .pgbig{font-family:var(--fd,"Beiruti");font-size:clamp(20px,2.2vh,30px)}
@@ -990,7 +992,7 @@ body.m13quake .m13main,body.m13quake .m13fx,body.m13quake .m13call{animation:m13
 .gmt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gmt b{position:absolute;inset:auto 0 0;padding:1.5em 10px .35em;background:linear-gradient(0deg,#060403f0 20%,#0000);font-family:var(--fd,"Beiruti");font-size:1.12em;line-height:1.2;text-align:start;text-shadow:0 2px 6px #000}
 .gmt em{position:absolute;top:0;inset-inline-start:0;font-style:normal;font-size:.75em;font-weight:800;background:#bc5950;color:#fff;padding:1px 9px;border-end-end-radius:10px}.gmt em.ph{background:#000b}
-.gmt.off{opacity:.5}.gmt:hover,body.tvnav .gmt:focus{transform:scale(1.05);z-index:2}
+.gmt.off{opacity:.5}.gmt:hover,body.tvnav .gmt:focus{transform:scale(1.04);z-index:2}body.tvnav .gmt{will-change:transform}body.tvnav .gmt:focus{transition:transform .14s ease-out!important}
 .gmt.gmP{width:46vw;max-width:230px;aspect-ratio:2/3;border-radius:8px}.gmt.gmP b{font-size:1.75em;padding:2em 14px .4em;text-align:center}.gmt.gmP em{font-size:.95em;padding:2px 14px}
 .gmhero{background:#070504e0;border-radius:8px;padding:8px 16px;margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.gmhero h2{margin:0;font-size:1.35em;font-family:var(--fd,"Beiruti");color:#fff}.gmhero p{margin:0}.gmhero .mt{color:var(--mt,var(--mint));font-weight:800;font-size:.92em}
 .gmpl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 4px 0}.gmpl .l{margin:0;font-family:var(--fd,"Beiruti");font-size:1.2em}.gmpl>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -1338,11 +1340,11 @@ body:not(.st) .phonecard{background:#1f0f074d}
 @font-face{font-family:"Clg";font-display:swap;src:url(/lib/fonts/lalezar-la.woff2) format("woff2");unicode-range:U+0020-0023,U+0026-002A,U+003A-00FF,U+2000-206F}
 @font-face{font-family:"Clg";font-display:swap;src:url(/lib/fonts/abril-la.woff2) format("woff2");unicode-range:U+0024-0025,U+002B-0039,U+00D7,U+2212}
 body.ppr,.ppr :is(.pp){--ink:#2a1a10;--mut:#5b4735;--gt:#96281f;--mt:#1d6548;--rt:#a32a24;--cx:42%;--hz:#6b482117;--sh:#6b48211f;color:var(--ink)}
-.ppr{color-scheme:light;--fd:"Clg","Beiruti";--serif:"Clg","Beiruti",Tajawal,sans-serif;--ivory:url(/img/clg/tx.webp) 0 0/300px,#f8f1e1;--brass:url(/img/clg/tx.webp) 0 0/300px,#dcae54;--kr:url(/img/clg/tx.webp) 0 0/300px,#d9c197;--wal:url(/img/clg/tx.webp) 0 0/300px,#4f2e1b;--pgp:url(/img/clg/tx.webp) 0 0/300px,var(--pg,#7c2429);--lift:1px 3px 5px #2a1a1059;--bg:#efe4cd;--bg2:#efe4cd;--pg:#7c2429;font-synthesis:none}
+.ppr{color-scheme:light;--fd:"Clg","Beiruti";--serif:"Clg","Beiruti",Tajawal,sans-serif;--ivory:url(/img/clg/tx.webp) 0 0/300px,#f8f1e1;--brass:url(/img/clg/tx.webp) 0 0/300px,#dcae54;--kr:url(/img/clg/tx.webp) 0 0/300px,#d9c197;--wal:url(/img/clg/tx.webp) 0 0/300px,#4f2e1b;--pgp:url(/img/clg/tx.webp) 0 0/300px,var(--pg,#7c2429);--lift:1px 3px 5px #2a1a1059;--bg:#efe4cd;--bg2:#efe4cd;--pg:#7c2429;--wd:#efe4cd;--tl:#d9c197;--on:#fbf1de;font-synthesis:none}
 .ppr *{--ct:color-mix(in srgb,var(--c) var(--cx),#2a1a10)}
 .ppr :is(.dk,.fxs,.m13ov,.boom,.splash,.exitov,.w6peek,.ban,.fft,.gmhero,.fftoast,.acht,.m13call,.fxstp,.mfsc,.hzsc,.hdst,.abnow,.abcc,.w6c,.hzgames button,.fqs,.cnbar,.rkt u,.pgfull,.hrt,.trsay),.ppr .cncard.k-x,.ppr .sel:not(.chip),.ppr .m13ban>div,.ppr .m13box:not(.mine):not(.op),.ppr .m13vals span,.ppr .trg b,.ppr.st .tabs button.sel{--al:#f0c670;--ink:#fbf1de;--mut:#e6d8bf;--gt:#f0c670;--mt:#a5e0c4;--rt:#ffb3a6;--cx:100%;--hz:#ffffff1f;--sh:#0000003d;color:var(--ink)}
 /* الصفحة */
-.ppr.st{background:var(--pg)}.ppr:not(.st){background:url(/img/clg/tx.webp) 0 0/300px,var(--pg)!important}
+.ppr.st{background:#7c2429}.ppr:not(.st){background:url(/img/clg/tx.webp) 0 0/300px,var(--pg)!important}
 .ppr .amb{image-rendering:auto}
 .ppr h1{background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink);filter:none;overflow:visible;display:inline-flex;align-items:center}
 .ppr h1 span,.ppr .cw{display:inline-block;padding:.06em .34em .12em;margin-inline:-.05em;line-height:1.12;background:var(--cb,var(--ivory));color:#2a1a10;-webkit-text-fill-color:currentColor;box-shadow:1px 3px 5px #1a0c0666;text-shadow:none;transform:rotate(var(--r,-2deg))}
@@ -1368,7 +1370,6 @@ body.ppr,.ppr :is(.pp){--ink:#2a1a10;--mut:#5b4735;--gt:#96281f;--mt:#1d6548;--r
 .ppr :is(.fft,.cnbar,.cnside) :is(.av,.ini){color:#15110c}
 .ppr .cnside{background:var(--ivory);border-radius:3px}.ppr .cnbar{background:url(/img/clg/tx.webp) 0 0/300px,color-mix(in srgb,var(--c) 60%,#2a1008);border:0;border-radius:3px}
 .ppr .m13ban>div{background:var(--pgp)}.ppr .m13track .dot{background:#4f2e1b}
-.ppr.tvnav :focus{outline:4px solid #2a1a10!important;outline-offset:2px;box-shadow:0 0 0 9px #f0b93a,0 0 16px #f0b93a!important}
 .ppr .cnhow>div{--ink:#2a1a10;--mut:#5b4735;--gt:#96281f}.ppr .m13track .dot small{color:#5b4735}.ppr .m13track .dot.on small{color:#96281f}.ppr .m13track .ln{background:repeating-linear-gradient(90deg,#6b482180 0 14px,#6b482122 14px 22px)}
 .ppr .m13vals.hi span{color:#1f1108}.ppr .fqs:not(.on) span{background:var(--ivory);color:#2a1a10}
 .ppr .cnbar button{color:#2a1a10}
@@ -1416,7 +1417,7 @@ body.ppr,.ppr :is(.pp){--ink:#2a1a10;--mut:#5b4735;--gt:#96281f;--mt:#1d6548;--r
 .ppr .gmrs{border-radius:2px}
 /* البانر */
 .ppr .ban{overflow:visible;background:none;box-shadow:none;border:0 solid transparent;border-image:var(--sg,url(/img/clg/wa.webp)) 40 fill/26px/8px;border-radius:0}
-.ppr .banimg{-webkit-mask:none;mask:none;top:auto!important;bottom:0!important;height:calc(100% + 1.8vh);left:1.2vw;object-fit:contain}
+.ppr .banimg{transform:none;-webkit-mask:none;mask:none;top:auto!important;bottom:0!important;height:calc(100% + 1.8vh);left:1.2vw;object-fit:contain}
 /* فريقان وحكم + ٦٠٠ */
 .ppr .fft{border:0;border-radius:2px;background:url(/img/clg/tx.webp) 0 0/300px,color-mix(in srgb,var(--c) 72%,#3a0d08);box-shadow:var(--lift)}
 .ppr .fft:first-child{rotate:-.5deg}.ppr .fft:last-child{rotate:.5deg}
@@ -1446,14 +1447,17 @@ body.ppr,.ppr :is(.pp){--ink:#2a1a10;--mut:#5b4735;--gt:#96281f;--mt:#1d6548;--r
 .ppr:not(.st) .phonecard{background:#6b482114;box-shadow:none}
 .ppr #rcpad{color:#fbf1de;background:url(/img/clg/tx.webp) 0 0/300px,var(--pg)}
 @media print{.ppr{background:none}}
-/* 🎬 حركة: كل ما تفتح صفحة، الأشيا بتلزق عالورقة وحدة ورا التانية. transform و opacity بس، ومرّة وحدة */
-@keyframes stk{0%{transform:translateY(-6vh) scale(1.35) rotate(7deg);opacity:0}65%{transform:scale(.95) rotate(-1.5deg);opacity:1}100%{transform:none}}
-@keyframes stU{from{transform:translateY(5vh);opacity:0}}
-@keyframes stB{0%{transform:translateX(-22vw) rotate(-22deg) scale(.6);opacity:0}60%{transform:translateX(1vw) rotate(5deg) scale(1.08);opacity:1}80%{transform:rotate(-2deg) scale(.98)}100%{transform:none}}
+/* 🎬 حركة: الصفحة بتطلع قطعة وحدة بمحلّها، والغرض بينطّ مطرحو. ولا شي بيطلع برّات الشاشة: لو طلع، كل الصفحة بتزيح */
+@keyframes stk{from{transform:translateY(3vh) scale(.94);opacity:0}}
+@keyframes stU{from{transform:translateY(1.2vh);opacity:.35}}
+@keyframes stB{0%{transform:scale(.72) rotate(-7deg);opacity:0}60%{transform:scale(1.05) rotate(2deg);opacity:1}100%{transform:none}}
+@keyframes stC{from{opacity:0}}
 @keyframes stH{from{transform:translateY(-120%) rotate(-12deg)}}
-.tin .gmP,.tin .gmt{animation:stk .42s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--sd,0)*55ms)}
-.tin .ban{animation:stU .3s ease-out backwards}.tin .ban .banimg{animation:stB .6s .12s cubic-bezier(.3,.9,.4,1) backwards}
-.tin :is(.sdcols>div,.w6cat,.hzgames button,.w6c,.trg,.cnhow>div,.ffteam,.slot,.cncard,.m13box,.pl,.trr){animation:stk .36s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--sd,0)*32ms)}
+.tin:not(#gmTab){animation:stU .2s ease-out backwards}.tin .gmP{animation:stk .26s ease-out backwards;animation-delay:calc(var(--sd,0)*35ms)}
+.tin .ban .banimg{animation:stC .3s backwards}.ppr .tin .ban .banimg{transform-origin:50% 100%;animation:stB .36s .08s ease-out backwards}
+html{overflow-x:hidden}body.st{overflow-x:clip}
+.ppb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;will-change:transform;background:#7c2429;display:none}.ppr .ppb{display:block}.ppr .amb{display:none}
+.ppb img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}.ppb .home,.ppb.hm .mid{visibility:hidden}.ppb.hm .home{visibility:visible}
 .boot h1 span{animation:stH .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--sd,0)*110ms)}
 button:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){.tin *,.boot h1 span{animation:none!important}}
@@ -1499,7 +1503,7 @@ button:active{transform:scale(.96)}
 /* Loading screen: first thing on the page, opens like a curtain when the game is ready. The app opens with its own copy (Loading.java); this one is for reloads there. English lines: tools/en/patch.js */
 (function(){var d=document,t0=Date.now(),seen=0,mark=function(){try{sessionStorage.ldr=1}catch(e){}};try{seen=sessionStorage.ldr}catch(e){}
 /* fonts and every picture on the screen are ready (or ms passed) */
-window.ldW=function(ms){var U={},T=[d.fonts?d.fonts.ready:0],q=d.querySelectorAll('#gmTab *,#app>header *,body,#app');[].forEach.call(q,function(n){var r=n.getBoundingClientRect();if(!r.width||r.top>innerHeight||r.left>innerWidth||r.right<0)return;var c=getComputedStyle(n);if(n.src&&r.top<innerHeight*.75)T.push(n.decode().catch(function(){}));(c.backgroundImage.match(/url\("[^"]+/g)||[]).forEach(function(u){U[u.slice(5)]=1})});
+window.ldW=function(ms){var U={},T=[d.fonts?d.fonts.ready:0],q=d.querySelectorAll('#gmTab *,#app>header *,body,#app,.ppb img');[].forEach.call(q,function(n){var r=n.getBoundingClientRect();if(!r.width||r.top>innerHeight||r.left>innerWidth||r.right<0)return;var c=getComputedStyle(n);if(n.src&&r.top<innerHeight*.75)T.push(n.decode().catch(function(){}));(c.backgroundImage.match(/url\("[^"]+/g)||[]).forEach(function(u){U[u.slice(5)]=1})});
 if(d.body.classList.contains('ppr'))['tex','mid','home','iv'].forEach(function(k){U['/img/clg/'+k+'.webp']=1});
 return Promise.race([Promise.all(T.concat(Object.keys(U).map(function(u){var i=new Image;i.src=u;return i.decode().catch(function(){})}))),new Promise(function(r){setTimeout(r,ms)})])};
 if(window.ShoofeeApp&&!seen){window.ldX=mark;return}
@@ -6266,23 +6270,26 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-n
  if(APP)window.appBack=()=>{if(ov)APP.exit();else bk()};
  addEventListener('pointerdown',arm,true);addEventListener('keydown',arm,true);
 })();
-// ===== ريموت التلفزيون: الأسهم بتحرّك إطار ذهبي، وOK بتكبس =====
+// ===== ريموت التلفزيون: الأسهم بتحرّك المؤشّر، وOK بتكبس =====
 (()=>{if(phoneHash())return;
  const DIRS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
  const SEL='button,input,select,textarea,a[href]';
- const body=document.body;let on=false,lastKey='';
+ const body=document.body;let on=false,lastKey='',mvg=0;
  const layer=()=>document.querySelector('.uiov')||document.querySelector('.exitov,.w6peek,.m13ov')||($('#qrov').classList.contains('show')?$('#qrcard'):$('#sheet').classList.contains('show')?$('#card'):$('#app'));
- const vis=e=>{if(!e||e.disabled||e.closest('.hidden,[hidden]'))return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;
-  const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05};
+ const box=e=>{if(!e||e.disabled)return null;const r=e.getBoundingClientRect();return r.width<4||r.height<4||e.closest('.hidden,[hidden]')?null:r};
+ const shown=e=>{const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05};
+ const vis=e=>!!box(e)&&shown(e);
  const cands=()=>[...layer().querySelectorAll(SEL)].filter(vis);
  const keyOfEl=e=>e.tagName+'|'+(e.id||'')+'|'+JSON.stringify(Object.assign({},e.dataset))+'|'+(e.id||Object.keys(e.dataset).length?'':e.textContent.trim().slice(0,30));
  // أقرب زرّ بهالاتجاه
  function best(from,[dx,dy]){const a=from.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let b=null,bs=Infinity;
-  const rw=dx&&from.closest('.gmrow'),zo=e=>e.closest('.tabs,header');for(const e of cands()){if(e===from||rw&&!rw.contains(e)||dx&&zo(e)!==zo(from))continue;const r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let main,cross;
+  const rw=dx&&from.closest('.gmrow'),zo=e=>e.closest('.tabs,header'),zf=zo(from);
+  // الستايل بينقرا بس للزرّ يلّي طلع أقرب، مش لكل الأزرار: هيك الكبسة خفيفة
+  for(const e of layer().querySelectorAll(SEL)){if(e===from||rw&&!rw.contains(e)||dx&&zo(e)!==zf)continue;const r=box(e);if(!r)continue;const cx=r.left+r.width/2,cy=r.top+r.height/2;let main,cross;
    if(dx){if(dx>0?cx<=ax+2:cx>=ax-2)continue;main=Math.max(0,dx>0?r.left-a.right:a.left-r.right);const ov=Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top);cross=ov>0?0:Math.abs(cy-ay)}
    else{if(dy>0?cy<=ay+2:cy>=ay-2)continue;main=Math.max(0,dy>0?r.top-a.bottom:a.top-r.bottom);const ov=Math.min(a.right,r.right)-Math.max(a.left,r.left);cross=ov>0?Math.abs(cx-ax)*.1:Math.abs(cx-ax)}
-   const sc=main+cross*2.5;if(sc<bs){bs=sc;b=e}}
-  if(dy&&b&&!b.closest('.tabs')){const g=cands().find(e=>/^(hbgo|hzgo|mfgo|cngo|abgo|rkgo|clgo|wdgo|trst|trsg)$/.test(e.id));if(g&&g!==from&&g!==b){const y=r=>[r.top,r.bottom],[t,o]=y(g.getBoundingClientRect()),[u,v]=y(b.getBoundingClientRect());if(Math.min(o,v)-Math.max(t,u)>(v-u)/2)b=g}}
+   const sc=main+cross*2.5;if(sc<bs&&shown(e)){bs=sc;b=e}}
+  if(dy&&b&&!b.closest('.tabs')){const g=[...layer().querySelectorAll('#hbgo,#hzgo,#mfgo,#cngo,#abgo,#rkgo,#clgo,#wdgo,#trst,#trsg')].find(vis);if(g&&g!==from&&g!==b){const y=r=>[r.top,r.bottom],[t,o]=y(g.getBoundingClientRect()),[u,v]=y(b.getBoundingClientRect());if(Math.min(o,v)-Math.max(t,u)>(v-u)/2)b=g}}
   return b}
  // وين نحطّ الإطار إذا ما في شي محدّد: الزرّ الرئيسي بالشاشة
  function def(){const L=layer(),c=cands();if(!c.length)return null;
@@ -6296,21 +6303,38 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-n
  const lock=e=>{if(TXT(e)&&!e.readOnly&&!typing.has(e)){lk.set(e,e.getAttribute('inputmode'));e.readOnly=true;e.setAttribute('inputmode','none')}};
  const unlk=e=>{if(lk.has(e)){const m=lk.get(e);lk.delete(e);e.readOnly=false;m==null?e.removeAttribute('inputmode'):e.setAttribute('inputmode',m)}};
  const type=e=>{unlk(e);typing.add(e);e.blur();e.focus({preventScroll:true});e.click();try{const n=e.value.length;e.setSelectionRange(n,n)}catch(_){}};
+ // ---- المؤشّر: transform بس. بيلحق الزرّ إذا الصفحة تحرّكت، وبيختفي إذا في عرض فوقو
+ const P=document.createElement('div');P.id='ptr';P.innerHTML='<i></i><i></i><i></i><i></i>';P.setAttribute('aria-hidden','true');body.append(P);
+ let pe=null,pr=null,pn=0,pf=0,pk='';
+ const place=()=>{const e=document.activeElement,r=on&&e&&e!==body&&e.isConnected&&!(fxCur&&fxIt.kind==='show')&&layer().contains(e)?e.getBoundingClientRect():null;
+  if(!r||r.width<4||r.height<4||r.bottom<0||r.top>innerHeight){if(pr){P.style.visibility='hidden';pr=null;pe=null}return false}
+  const d=Math.min(5,Math.max(3,r.height*.06)),x=Math.max(5,r.left-d),y=Math.max(5,r.top-d),w=Math.round(Math.min(innerWidth-5,r.right+d)-x),h=Math.round(Math.min(innerHeight-5,r.bottom+d)-y),n=[Math.round(x),Math.round(y),w,h];
+  if(pr&&pe===e&&n.every((v,i)=>v===pr[i]))return false;
+  const o=pr,mv=o&&pe!==e;if(!o||o[2]!==w||o[3]!==h){P.style.width=w+'px';P.style.height=h+'px';const m=Math.min(w,h),k=Math.round(Math.min(innerHeight*.075,m*.3))+'px';P.classList.toggle('b',m>innerHeight*.11);if(k!==pk)P.style.setProperty('--k',pk=k)}
+  P.style.transform=`translate(${n[0]}px,${n[1]}px)`;if(!o)P.style.visibility='visible';
+  if(mv&&P.animate&&!m13Calm())P.animate([{transform:`translate(${o[0]}px,${o[1]}px) scale(${(o[2]/w).toFixed(3)},${(o[3]/h).toFixed(3)})`,transformOrigin:'0 0'},{transformOrigin:'0 0'}],{duration:150,easing:'cubic-bezier(.2,.9,.3,1.12)'});
+  pe=e;pr=n;return true};
+ const track=()=>{pn=place()?Math.max(pn,6):pn-1;pf=pn>0?requestAnimationFrame(track):0};
+ const kick=(n=10)=>{pn=Math.max(pn,n);if(!pf)pf=requestAnimationFrame(track)};
+ addEventListener('scroll',()=>kick(4),{capture:true,passive:true});addEventListener('resize',()=>kick());addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.classList.contains('gmt')&&gmBy(e.target.dataset.k);if(k)ptrC(ambTone(k[3],.1));kick()});addEventListener('focusout',()=>kick(4));addEventListener('animationend',()=>kick(3),true);
+ window.ptrC=c=>P.style.setProperty('--pc',c);
  const go=e=>{if(!e)return;lock(e);e.focus({preventScroll:true});lastKey=keyOfEl(e);e.scrollIntoView({block:'nearest',inline:'nearest'})};
  const ok=()=>{const ae=document.activeElement;return ae&&ae!==body&&layer().contains(ae)&&vis(ae)};
  // بعد ما الشاشة تتغيّر، رجّع الإطار عنفس الزرّ أو عالزرّ الرئيسي
- let pend=false,fell=false;new MutationObserver(()=>{if(!on||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;const ae=document.activeElement;if(ok()&&!(fell&&ae.closest('.tabs')))return;
+ let pend=false,fell=false;new MutationObserver(m=>{if(!on||m.length===1&&m[0].target===P)return;kick(3);if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;const ae=document.activeElement;if(ok()&&!(fell&&ae.closest('.tabs')))return;
   const same=fell?null:cands().find(e=>keyOfEl(e)===lastKey),t=same||def();if(t&&t!==ae)go(t);fell=!same&&!!t&&!!t.closest('.tabs')})}).observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','disabled']});
  addEventListener('keydown',e=>{if(fxCur&&fxIt.kind==='show'&&(e.key==='Enter'||e.key===' ')&&!e.repeat&&!(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))){e.preventDefault();e.stopImmediatePropagation();fxEnd(fxCur);return}const d=DIRS[e.key],ae=document.activeElement;
-  if(d){fell=false;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
-   e.preventDefault();if(!on){on=true;body.classList.add('tvnav')}
-   if(!ok()){go(def());return}const n=best(ae,d);if(n)go(n);return}
+  if(d){fell=false;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!lk.has(ae))return;
+   e.preventDefault();
+   // كبسة طويلة: ما منمشي خطوة جديدة قبل ما الأولى تبيّن عالشاشة، هيك ما بيكفّي يمشي لحالو بعد ما تشيل إيدك
+   if(e.repeat&&mvg)return;mvg=1;requestAnimationFrame(()=>setTimeout(()=>mvg=0,0));if(!on){on=true;body.classList.add('tvnav')}
+   if(!ok()){go(def());return}const n=best(ae,d);if(n)go(n);else if(d[1]){const L=layer(),t=L===$('#app')?document.scrollingElement:L;t.scrollBy(0,d[1]*innerHeight*.4)}return}
   if((e.key==='Enter'||e.keyCode===23)&&ok()&&lk.has(ae)){e.preventDefault();e.stopPropagation();type(ae);return}
   if(e.keyCode===23&&ok()){e.preventDefault();ae.click();return}
   if(e.key==='Escape'&&$('#qrov').classList.contains('show')){e.preventDefault();$('#qrx').click()}},true);
  addEventListener('focusin',e=>{const t=e.target;if(on&&t!==body){lastKey=keyOfEl(t);if(TXT(t)&&!t.readOnly&&!typing.has(t)){lock(t);t.blur();t.focus({preventScroll:true})}}});
  addEventListener('focusout',e=>{const t=e.target;setTimeout(()=>{if(document.activeElement!==t){unlk(t);typing.delete(t)}},0)});
- addEventListener('pointerdown',e=>{if(on&&e.pointerType!==''){on=false;body.classList.remove('tvnav');const a=document.activeElement;if(a)unlk(a)}},true);
+ addEventListener('pointerdown',e=>{if(on&&e.pointerType!==''){on=false;body.classList.remove('tvnav');place();const a=document.activeElement;if(a)unlk(a)}},true);
 })();
 
 // ===== 🟥🟦 فريقان وحكمان: لوح كلمات وكل فريق إلو حكم =====
@@ -7633,7 +7657,7 @@ const ACB=[['w1','🥇','أوّل ربحة','ربح أوّل لعبة',o=>o.w>=1
  ['tw','🏆','بطل','ربح بطولة',o=>o.tw>=1],['t3','🐐','أسطورة','٣ بطولات',o=>o.tw>=3],['l5','🥲','بعدو مبسوط','٥ خسارات ورا بعض وبعدو عم يلعب',o=>o.ml>=5],['g25','🛋','صاحب الكنبة','لعب ٢٥ لعبة',o=>o.g>=25]];
 // ===== 🎬 حركة عكل الشاشات =====
 // tin: دخلة الصفحة (tab). lively: بتراقب شو تغيّر: سؤال جديد بيخبط، والنقاط اللي زادت بتنطّ مع +
-let tinT=0;function tabIn(s){if(m13Calm()||!s||phoneHash())return;[...s.querySelectorAll('.gmP,.gmt,.sdcols>div,.w6cat,.hzgames button,.w6c,.trg,.cnhow>div,.ffteam,.slot,.cncard,.m13box,.pl,.trr')].slice(0,40).forEach((e,i)=>e.style.setProperty('--sd',i%16));clearTimeout(tinT);document.querySelectorAll('.tin').forEach(x=>x.classList.remove('tin'));s.classList.add('tin');tinT=setTimeout(()=>s.classList.remove('tin'),1300)}
+let tinT=0;function tabIn(s){if(m13Calm()||!s||phoneHash())return;[...s.querySelectorAll('.gmP')].slice(0,6).forEach((e,i)=>e.style.setProperty('--sd',i));clearTimeout(tinT);document.querySelectorAll('.tin').forEach(x=>x.classList.remove('tin'));s.classList.add('tin');tinT=setTimeout(()=>s.classList.remove('tin'),700)}
 const MQ='.w6qt,.ffq,.sdq,.fqq,#floorTab .pic,.trat,.hbword,#card h2',MN='.fft b,.pl .s,.sdbar i,.pgbd i,.gmp i,.cnside>b:nth-of-type(2)',mvQ=new Map(),mvS=new Map();let mvR=0;
 function lively(){mvR=0;if(PPR&&ppA&&ppA[1]!=='gmTab'&&ppTall()!==ppT)ppDraw(...ppA);if(m13Calm()||document.querySelector('.tin'))mvQ.clear();const vis=e=>e.getClientRects().length;
  MQ.split(',').forEach(q=>{const e=document.querySelector(q);if(!e||!vis(e)){mvQ.delete(q);return}const t=e.textContent||e.innerHTML.slice(0,200),o=mvQ.get(q);mvQ.set(q,t);if(o!==t&&!m13Calm()&&e.animate&&!document.querySelector('.tin'))e.animate([{transform:'scale(1.35) rotate(-2.5deg)',opacity:0},{transform:'scale(.96) rotate(.6deg)',opacity:1,offset:.6},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,.8,.3,1)'})});
@@ -8016,18 +8040,24 @@ let PPR=!phoneHash()&&store.get('ttTheme')!=='classic';
 const ENP=/\/(kwTab|ihTab|hrTab|abTab|wheelTab|scr|q|num)\.webp$/; // بوسترات عليها حرف: إلها نسخة بالإنجليزي
 const thPic=u=>{u=u.replace('-en.webp','.webp');return PPR?(EN?u.replace(ENP,'/$1-en.webp'):u).replace('/img/post/w/','/img/clg/o/').replace('/img/post/','/img/clg/p/'):u.replace('/img/clg/o/','/img/post/w/').replace('/img/clg/p/','/img/post/')};
 const cutW=(t,s=0)=>{const C=[['var(--ivory)',0],['url(/img/clg/tx.webp) 0 0/300px,#a32a24',1],['var(--brass)',0],['var(--wal)',1],['var(--kr)',0]];return String(t).split(/\s+/).map((w,i)=>{const [b,l]=C[(s+i*2+(i>1?1:0))%5];return `<span class="cw${l?' w':''}" style="--cb:${b};--r:${[-2.5,2,-1.5,3][(s+i)%4]}deg">${w}</span>`}).join(' ')};
-function thSet(on){PPR=on?1:0;if(!phoneHash())store.set('ttTheme',on?'paper':'classic');document.body.classList.toggle('ppr',!!on);document.querySelectorAll('img[src*="/img/post/"],img[src*="/img/clg/"]').forEach(i=>{const u=i.getAttribute('src');i.src=thPic(u)});const h=$('#app h1');if(h)h.innerHTML=on?[['شو','var(--ivory)',-4,1,0],['في','url(/img/clg/tx.webp) 0 0/300px,#a32a24',3,.92,1],['ما','var(--ivory)',-3,1.22,0],['في','var(--brass)',4,.96,0]].map(([w,b,r,z,l])=>`<span class="${l?'w':''}" style="--cb:${b};--r:${r}deg;font-size:${z}em">${w}</span>`).join(''):'شوفي مافي';document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('sel',(b.dataset.th==='1')===!!on));if(!phoneHash()){ambK='';ambP=null;if(on)ppLoad();else{ambC.canvas.width=48;ambC.canvas.height=27}ambSync();if(typeof gmRender==='function'&&$('#gmv').innerHTML)gmRender();pushHost()}}
+function thSet(on){PPR=on?1:0;if(!phoneHash())store.set('ttTheme',on?'paper':'classic');document.body.classList.toggle('ppr',!!on);document.querySelectorAll('img[src*="/img/post/"],img[src*="/img/clg/"]').forEach(i=>{const u=i.getAttribute('src');i.src=thPic(u)});const h=$('#app h1');if(h)h.innerHTML=on?[['شو','var(--ivory)',-4,1,0],['في','url(/img/clg/tx.webp) 0 0/300px,#a32a24',3,.92,1],['ما','var(--ivory)',-3,1.22,0],['في','var(--brass)',4,.96,0]].map(([w,b,r,z,l])=>`<span class="${l?'w':''}" style="--cb:${b};--r:${r}deg;font-size:${z}em">${w}</span>`).join(''):'شوفي مافي';document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('sel',(b.dataset.th==='1')===!!on));if(!phoneHash()){ambK='';ambP=null;if(on)ppLoad();ambSync();if(typeof gmRender==='function'&&$('#gmv').innerHTML)gmRender();pushHost()}}
 // ورق الخلفية: لون اللعبة، قماشة الورق، وفوقن ورقة العاج المشقوقة. رسمة وحدة كل ما يتغيّر اللون
-const ppI={};let ppY=0;
-function ppLoad(){if(ppI.n)return;ppI.n=1;for(const k of['tex','mid','home','iv']){const i=new Image();i.onload=()=>{ppI[k]=i;if(ppI.tex&&ppI.mid&&ppI.home&&ppI.iv&&PPR){ambK='';ambSync()}};i.src='/img/clg/'+k+'.webp'}}
+const ppI={};
+const ppE=phoneHash()?null:document.createElement('div');
+function ppLoad(){if(ppI.n)return;ppI.n=1;ppE.className='ppb';ppE.setAttribute('aria-hidden','true');ppE.innerHTML=['tex','mid','home'].map(k=>`<img src="/img/clg/${k}.webp" alt="" class="${k}">`).join('');document.body.prepend(ppE);const i=new Image();i.onload=()=>{ppI.iv=i;if(ppA)ppSg(ppA[2]);ppWarm()};i.src='/img/clg/iv.webp'}
+// ورقة البانر بلون اللعبة: كل لون بينعمل مرّة وحدة بس (وهي رايقة، قبل ما نحتاجو)، مش مع كل فتحة صفحة
+const ppS=new Map();
+function ppStrip(pg){if(!ppI.iv||ppS.has(pg))return;ppS.set(pg,null);const i=ppI.iv,s=document.createElement('canvas');s.width=i.width;s.height=i.height;const g=s.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle=pg;g.fillRect(0,0,s.width,s.height);g.globalCompositeOperation='destination-in';g.drawImage(i,0,0);
+ s.toBlob(b=>{if(!b){ppS.delete(pg);return}const m=new Image();m.onload=()=>{ppS.set(pg,m);if(ppA&&ppA[2]===pg&&!ambLz)ppSg(pg)};m.src=URL.createObjectURL(b)},'image/webp',.8)}
+function ppSg(pg){const m=ppS.get(pg);if(m)document.body.style.setProperty('--sg',`url(${m.src})`);else ppStrip(pg)}
+function ppWarm(){const L=[...new Set([...GMX,...Object.values(BANX)].map(g=>ambTone(g[3],.075)))],idle=window.requestIdleCallback||(f=>setTimeout(f,60));const nx=()=>{const c=L.shift();if(!c||!PPR)return;if(!ppS.has(c))ppStrip(c);setTimeout(()=>idle(nx,{timeout:1500}),90)};setTimeout(nx,2600)}
 // صفحة أطول من الشاشة: الورقة بتنزل لآخرها حتى ما يطلع الحكي فوق الحفّة المشقوقة
 let ppT=false,ppA=null;const ppTall=()=>document.scrollingElement.scrollHeight>innerHeight+6;
-function ppDraw(a,t){ppA=[a,t];const c=ambC.canvas,W=innerWidth>1300?1920:1280,H=Math.round(W*innerHeight/innerWidth)||720;if(!ppI.tex||!ppI.mid||!ppI.home||!ppI.iv){ambC.globalAlpha=1;ambC.fillStyle='#ebe1ca';ambC.fillRect(0,0,c.width,c.height);return}if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=ambC,pg=ambTone(a,.075);x.globalAlpha=1;x.fillStyle=pg;x.fillRect(0,0,W,H);x.drawImage(ppI.tex,0,0,W,H);
- const n=$('.tabs').getBoundingClientRect(),y=t==='gmTab'?0:Math.max(0,Math.min(.3,(n.bottom+scrollY-innerHeight*.045)/innerHeight))*H;const tl=t!=='gmTab'&&ppTall();ppT=tl;x.drawImage(t==='gmTab'?ppI.home:ppI.mid,0,y,W,(H-y)*(tl?1.06:1));ppY=n.bottom;
- const s=document.createElement('canvas'),i=ppI.iv;s.width=i.width;s.height=i.height;const g=s.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle=pg;g.fillRect(0,0,s.width,s.height);g.globalCompositeOperation='destination-in';g.drawImage(i,0,0);const st=document.body.style;st.setProperty('--pg',pg);st.setProperty('--sg','url('+s.toDataURL('image/webp',.8)+')')}
+function ppDraw(a,t){const pg=ambTone(a,.075),hm=t==='gmTab',st=ppE.style;ppA=[a,t,pg];ppE.classList.toggle('hm',hm);st.backgroundColor=pg;if(window.ptrC)ptrC(ambTone(a,.1));
+ if(!hm){const y=Math.max(0,Math.min(.3,($('.tabs').getBoundingClientRect().bottom+scrollY-innerHeight*.045)/innerHeight)),tl=ppT=ppTall(),m=ppE.querySelector('.mid');if(m){m.style.top=(y*100).toFixed(2)+'%';m.style.height=((1-y)*(tl?106:100)).toFixed(2)+'%'}}else ppT=false}
 const postImg=(k,c='')=>`<img src="${thPic(`/img/post/${k}.webp`)}" alt="" decoding="async"${c}>`;
 const gmBy=k=>GMX.find(g=>g[0]===k);
-function gmPlay(k){const g=gmBy(k);if(!g||g[7]&&!mgAllPhones())return;gmLast=k;FP.rec=[k,...(Array.isArray(FP.rec)?FP.rec:[]).filter(x=>x!==k&&gmBy(x))].slice(0,6);fpSave();SFX.ctl&&SFX.ctl();
+function gmPlay(k){const g=gmBy(k);if(!g||g[7]&&!mgAllPhones())return;if(ambLz)ambBody();gmLast=k;FP.rec=[k,...(Array.isArray(FP.rec)?FP.rec:[]).filter(x=>x!==k&&gmBy(x))].slice(0,6);fpSave();SFX.ctl&&SFX.ctl();
  if(g[1]==='w')fpWheel(k);else if(g[1]==='m')fpWheel('mini',k);else if(g[1]==='f')tab(k);else if(k==='floor'){FP.cfg='floor';gmRender()}else if(k==='fq')fqNew();else fpW6()}
 // البانر بيتغيّر بس توقف عالبوستر، مش مع كل كبسة
 let gmHT=0,gmHK='',gmLast='';
@@ -8093,18 +8123,20 @@ function ambDraw(a,b){if(PPR){const e=document.querySelector('.tabs button.sel')
 // نفس اللون بس بغمق معيّن، حتّى الكتابة تضلّ تنقرا فوقو
 function ambTone(c,l){let k=0,o=c;while(hexLum(o)>l&&k<.96){k+=.04;o=hexMix(c,'#1c0d06',k)}return o}
 // البانر بياخد المساحة الفاضية تحت، حتّى يبيّن الغرض كامل (‎--bh بيضلّ عالتابة، فما بينطّ مع كل كبسة)
-function banFit(){const sec=document.querySelector('#app>section:not(.hidden)'),b=sec&&sec.querySelector('.ban');if(!b||innerWidth<900||innerHeight>innerWidth)return;const o=+sec.dataset.bh||0,h=b.offsetHeight,fr=innerHeight-3-sec.getBoundingClientRect().bottom-scrollY-parseFloat(getComputedStyle($('#app')).paddingBottom),g=getComputedStyle(b),pd=parseFloat(g.paddingTop)+parseFloat(g.paddingBottom);let n=Math.round(Math.min(innerHeight*.4,h+fr)-pd);if(n<=h-pd&&fr>=0)return;if(fr<0&&!o)return;n=Math.max(0,n);if(Math.abs(n-o)<7)return;sec.dataset.bh=n;sec.dataset.bg=n>62?1:0;sec.style.setProperty('--bh',n+'px')}
-function ambSync(){banFit();let p;try{p=ambNow()}catch(e){return}if(!p||!/^#[0-9a-f]{6}$/i.test(p[0])||!/^#[0-9a-f]{6}$/i.test(p[1]))return;
- const sel=document.querySelector('.tabs button.sel'),t=sel?sel.dataset.tab:'',k=p.join()+t;if(k===ambK)return;ambK=k;clearTimeout(ambT);ambT=setTimeout(()=>ambSet(p,t),160)}
-function ambSet(p,t){const [a,b0]=p,b=hexLum(b0)<.05?hexMix(b0,a,.6):b0;document.body.style.backgroundColor=ambTone(a,.03);const wd=ambTone(a,.018),tl=hexMix(ambTone(a,.05),'#4a2b19',.35);
+function banFit(){const sec=document.querySelector('#app>section:not(.hidden)'),b=sec&&sec.querySelector('.ban');if(!b||innerWidth<900||innerHeight>innerWidth)return;const o=+sec.dataset.bh||0,h=b.offsetHeight,fr=innerHeight-3-sec.getBoundingClientRect().bottom-scrollY-parseFloat(getComputedStyle($('#app')).paddingBottom),g=getComputedStyle(b),pd=parseFloat(g.paddingTop)+parseFloat(g.paddingBottom);let n=Math.round(Math.min(innerHeight*.4,h+fr)-pd);if(n<=h-pd&&fr>=0)return;if(fr<0&&!o)return;n=Math.max(0,n);if(Math.abs(n-o)<7)return;sec.dataset.bh=n;sec.dataset.bg=n>62?1:0;sec.style.setProperty('--bh',n+'px');return 1}
+function ambSync(now){banFit();let p;try{p=ambNow()}catch(e){return}if(!p||!/^#[0-9a-f]{6}$/i.test(p[0])||!/^#[0-9a-f]{6}$/i.test(p[1]))return;
+ const sel=document.querySelector('.tabs button.sel'),t=sel?sel.dataset.tab:'',k=p.join()+t;if(k===ambK)return;ambK=k;clearTimeout(ambT);if(now)ambSet(p,t,1);else ambT=setTimeout(()=>ambSet(p,t),160)}
+// بالرئيسية، التنقّل بين البوسترات بيغيّر لون الخلفية بس. باقي الألوان (بتعيد حساب كل الصفحة) بتلحق بس نوقف
+let ambLz=0;const ambBody=()=>{clearTimeout(ambLz);ambLz=0;if(!PPR||!ambP||!ppA)return;const e=document.body.style;e.setProperty('--a',ambP[0]);e.setProperty('--pg',ppA[2]);ppSg(ppA[2])};
+function ambSet(p,t,now){const [a,b0]=p,b=hexLum(b0)<.05?hexMix(b0,a,.6):b0;if(!PPR){document.body.style.backgroundColor=ambTone(a,.03);if(window.ptrC)ptrC(ambTone(a,.1))}const wd=ambTone(a,.018),tl=hexMix(ambTone(a,.05),'#4a2b19',.35);
  // الألوان بس عاللي بيستعملها، مش عكل الصفحة
- const sec=$('#'+t);if(PPR){const e=document.body.style;e.setProperty('--a',a);e.setProperty('--wd','#efe4cd');e.setProperty('--tl','#d9c197');e.setProperty('--on','#fbf1de')}else [$('#app>header'),$('.tabs'),sec&&!sec.querySelector('#gmhero')?sec:null].forEach(e=>{if(!e)return;e.style.setProperty('--a',a);e.style.setProperty('--al',hexMix(a,'#fff3dc',.6));e.style.setProperty('--wd',wd);e.style.setProperty('--tl',tl);e.style.setProperty('--on',hexLum(a)>.2?'#0c0a07':'#ffffff')});
- clearInterval(ambF);const o=ambP;ambP=[a,b];if(!o||PPR){ambDraw(a,b);return}let n=0;ambF=setInterval(()=>{n++;ambDraw(hexMix(o[0],a,n/5),hexMix(o[1],b,n/5));if(n>=5)clearInterval(ambF)},50)}
-if(!phoneHash()){const o=document.createElement('canvas');o.className='amb';o.width=48;o.height=27;o.setAttribute('aria-hidden','true');ambC=o.getContext('2d',{alpha:false,willReadFrequently:true});document.body.prepend(o); // willReadFrequently: بذاكرة عادية، لأنو الكروم بيمحي الكانفس من كرت الشاشة وقت تطلع من اللعبة، وبترجع سودا
+ const sec=$('#'+t);if(!PPR)[$('#app>header'),$('.tabs'),sec&&!sec.querySelector('#gmhero')?sec:null].forEach(e=>{if(!e)return;e.style.setProperty('--a',a);e.style.setProperty('--al',hexMix(a,'#fff3dc',.6));e.style.setProperty('--wd',wd);e.style.setProperty('--tl',tl);e.style.setProperty('--on',hexLum(a)>.2?'#0c0a07':'#ffffff')});
+ clearInterval(ambF);const o=ambP;ambP=[a,b];if(!o||PPR){ambDraw(a,b);if(PPR){clearTimeout(ambLz);if(now||t!=='gmTab'||!o)ambBody();else ambLz=setTimeout(ambBody,900)}return}let n=0;ambF=setInterval(()=>{n++;ambDraw(hexMix(o[0],a,n/5),hexMix(o[1],b,n/5));if(n>=5)clearInterval(ambF)},50)}
+if(!phoneHash()){const o=document.createElement('canvas');o.className='amb';o.width=48;o.height=27;o.setAttribute('aria-hidden','true');ambC=o.getContext('2d',{alpha:false,willReadFrequently:true});document.body.prepend(o); // willReadFrequently: لأنو الكروم بيمحي الكانفس من كرت الشاشة وقت تطلع من اللعبة. الورق (ppE) صور عادية، ما بدو كانفس
  $('#plban').innerHTML=ban('players','مين عم يلعب؟','نقّي كم لاعب واكتب الأسامي. بيضلّوا محفوظين.');document.body.classList.add('st');
  let w=0;new MutationObserver(()=>{if(w)return;w=1;setTimeout(()=>{w=0;ambSync()},100)}).observe($('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-k']})}
 // تابات
-function tab(id){scrollTo(0,0);const fc=document.querySelector('.tabs button.sel'),fx0=fc&&fc.dataset.tab!==id;if(fx0)requestAnimationFrame(()=>tabIn($('#'+id)));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===(id==='rcTab'?'gmTab':id)));{const n=$('.tabs'),b=n.querySelector('.sel');if(b&&n.scrollWidth>n.clientWidth+2)n.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-n.getBoundingClientRect().left-n.clientWidth/2}
+function tab(id){scrollTo(0,0);const fc=document.querySelector('.tabs button.sel'),fx0=fc&&fc.dataset.tab!==id;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===(id==='rcTab'?'gmTab':id)));{const n=$('.tabs'),b=n.querySelector('.sel');if(b&&n.scrollWidth>n.clientWidth+2)n.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-n.getBoundingClientRect().left-n.clientWidth/2}
  ['wheelTab','gmTab','floorTab','ffTab','w6Tab','hbTab','mfTab','hzTab','cnTab','m13Tab','abTab','trTab','rkTab','clTab','kwTab','ihTab','hrTab','rcTab','playersTab'].forEach(t=>$('#'+t).classList.toggle('hidden',t!==id));
  if(fx0)fxClear();
  if(FP.on&&id!==FP.tab)fpStop();
@@ -8113,6 +8145,7 @@ function tab(id){scrollTo(0,0);const fc=document.querySelector('.tabs button.sel
  if(id==='floorTab'&&F.stage!=='duel')fl();
  if(id==='ffTab')ffRender();else if(id==='w6Tab')w6Render();else document.body.classList.remove('ffplay');
  if(id==='hbTab')hbRender();if(id==='mfTab')mfRender();if(id==='abTab')abRender();if(id==='rkTab')rkRender();if(id==='clTab')clRender();if(WDN[id.slice(0,2)]&&id.length===5)wdRender();if(id==='rcTab')rcRender();document.querySelectorAll('.wcov').forEach(x=>x.remove());if(id==='trTab'){if(TR.st==='anim')TR.st='table';if(TR.st==='deal')TR.dl=1;trRender();if((TR.st==='aw'||TR.st==='pod')&&!TR.sh&&!(fc&&!fx0))trRoll()}trChip();if(id==='hzTab')hzRender();if(id==='cnTab')cnRender();if(id==='m13Tab')m13Enter();else m13Halt();if(id==='gmTab')gmRender();
+ ambSync(1);for(let i=0;i<2&&banFit();i++);if(fx0)tabIn($('#'+id));
  pushHost();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
