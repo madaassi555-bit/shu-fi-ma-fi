@@ -106,7 +106,8 @@ public class LauncherActivity extends Activity {
             registerReceiver(installResult, f);
         }
 
-        // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف الشاشة شي ثانية عالتلفزيونات الضعيفة
+        // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف خيط الواجهة شي ثانية عالتلفزيونات الضعيفة،
+        // والورق إلو خيطو لحالو فما بيوقف معو
         // تحميل المحرّك نفسه بيبلّش من هلّق على جنب، والورق عم ينرسم
         final Context app = getApplicationContext();
         new Thread(() -> {
@@ -123,7 +124,7 @@ public class LauncherActivity extends Activity {
         ui.postDelayed(this::hideLoading, 20000);
         loading.postOnAnimation(() -> loading.postOnAnimation(() -> {
             if (isFinishing() || isDestroyed() || !openGame()) return;
-            if (loading != null) loading.play();
+            if (loading != null) loading.progress(5);
         }));
     }
 
