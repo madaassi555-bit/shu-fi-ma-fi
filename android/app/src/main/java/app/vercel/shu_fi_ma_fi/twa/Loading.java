@@ -273,7 +273,9 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
             }
             if (playAt == 0) more();
             long took = SystemClock.uptimeMillis() - now;
-            if (took < 8) SystemClock.sleep(8 - took);
+            // بين غرض وغرض ما في شي عم يركض: منرسم أقلّ، ومنترك المعالج للعبة تخلّص
+            long t = now - playAt - LAND, room = openAt == 0 && playAt != 0 && t > 0 && t % 1150 > 560 ? 40 : 8;
+            if (took < room) SystemClock.sleep(room - took);
         }
     }
 
