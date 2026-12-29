@@ -33,7 +33,9 @@ import java.io.InputStream;
  * It has its own surface and its own thread. Creating the WebView and starting the game keep the main
  * thread busy for a second or more on a weak TV, and everything drawn by the main thread stands still
  * meanwhile. Here nothing depends on it: every frame is computed from the clock (draw), so a late
- * frame never slows the scene down. The pictures are the game's own files (assets/game/img/clg/ld).
+ * frame never slows the scene down. It is drawn by the processor (lockCanvas) on purpose:
+ * lockHardwareCanvas goes through the RenderThread, which the WebView keeps busy while it starts, and
+ * the scene stood still for 1.4 s on the test TV. The pictures are the game's own files (assets/game/img/clg/ld).
  */
 class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
     private static final String[] AR = {
@@ -58,7 +60,7 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
             {15.3f, 14.5f, .6f, .6f, -25}, {-15.6f, 15.3f, -.6f, .6f, 25}};
     private static final int CREAM = 0xFFF8EFDE, INK = 0xFF2A160B;
     /** أكبر رسمة: التلفزيون بيكبّرها لحالو، والرسم بيصير أخفّ. */
-    private static final int MOST = 1600;
+    private static final int MOST = 1280;
     /** الأوقات (ميلي ثانية): أوّل كلمة، بين كل كلمتين، طول الطيران، وقت يوصلوا كلّن، وطول الفتحة. */
     private static final int FIRST = 100, STEP = 220, FLY = 460, LAND = 1500, OPENING = 480;
 
@@ -77,8 +79,8 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
     private final int said;
     private final Bitmap[] thing = new Bitmap[8], tile = new Bitmap[4];
     private Bitmap red, star, cream;
-    /** الورق كلّو صورة وحدة، حتّى كل كادر يرسم الشاشة مرّة وحدة بس. */
-    private Bitmap back;
+    /** الورق كلّو صورة جاهزة بقياس الشاشة، والقسمين كل واحد لحالو للفتحة: كل كادر نسخ بس، بلا تكبير. */
+    private Bitmap back, upper, lower;
     private Typeface face;
     private Thread loop;
     private volatile boolean run;
@@ -184,7 +186,7 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
         h = sh;
         up = h >= w; // التلفون واقف
         u = Math.min(h / 100, w / 80);
-        back = null;
+        back = upper = lower = null;
         lineNo = -1;
         run = true;
         loop = new Thread(this, "loading");
@@ -235,24 +237,30 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
                 // خطّ الجهاز
             }
         }
-        int most = 0;
-        long last = 0;
+        int most = 0, frames = 0;
+        long last = 0, when = 0;
         while (run) {
             long now = SystemClock.uptimeMillis();
             Canvas c = null;
             SurfaceHolder s = getHolder();
             try {
-                c = Build.VERSION.SDK_INT < 26 ? s.lockCanvas() : s.lockHardwareCanvas();
+                c = s.lockCanvas();
                 if (c != null) draw(c, now);
             } catch (IllegalStateException | IllegalArgumentException e) {
                 run = false; // السطح راح
             } finally {
                 if (c != null) s.unlockCanvasAndPost(c);
             }
-            if (last != 0) most = Math.max(most, (int) (now - last));
+            if (last != 0 && now - last > most) {
+                most = (int) (now - last);
+                when = last - playAt;
+            }
+            if (last != 0) frames++;
             last = playAt == 0 ? 0 : now;
             if (openAt != 0 && now > openAt + OPENING) {
-                android.util.Log.i("ShuFiMaFi", "loading longest frame: " + most + " ms");
+                android.util.Log.i("ShuFiMaFi", "loading longest frame: " + most + " ms, "
+                        + when + " ms after the start, average "
+                        + (now - playAt) / Math.max(1, frames) + " ms");
                 return;
             }
             if (playAt == 0) more();
@@ -318,6 +326,12 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
         if (cream != null) c.drawBitmap(cream, null, r, pic);
     }
 
+    private Bitmap sheet() {
+        Bitmap b = Bitmap.createBitmap((int) w, (int) h, Bitmap.Config.ARGB_8888);
+        b.setDensity(Bitmap.DENSITY_NONE);
+        return b;
+    }
+
     private float middle() {
         return (up ? .35f : .41f) * h;
     }
@@ -338,24 +352,35 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
             c.save();
             c.translate(0, -1.2f * h * go);
             c.clipRect(0, 0, w, h);
-            c.drawColor(paper);
-            top(c);
+            if (upper != null) {
+                c.drawBitmap(upper, 0, 0, null);
+            } else {
+                c.drawColor(paper);
+                top(c);
+            }
             c.restore();
             c.save();
             c.translate(0, .6f * h * go);
-            bottom(c);
+            if (lower != null) c.drawBitmap(lower, 0, 0, null);
+            else bottom(c);
             c.restore();
         } else {
             if (back == null) {
                 try {
-                    back = Bitmap.createBitmap((int) w, (int) h, Bitmap.Config.ARGB_8888);
-                    Canvas b = new Canvas(back);
+                    upper = sheet();
+                    Canvas b = new Canvas(upper);
                     b.drawColor(paper);
                     top(b);
-                    bottom(b);
+                    lower = sheet();
+                    bottom(new Canvas(lower));
+                    back = sheet();
+                    b = new Canvas(back);
+                    b.drawBitmap(upper, 0, 0, null);
+                    b.drawBitmap(lower, 0, 0, null);
+                    upper.setHasAlpha(false);
                     back.setHasAlpha(false);
                 } catch (OutOfMemoryError e) {
-                    back = null;
+                    back = upper = lower = null;
                 }
             }
             if (back != null) {
