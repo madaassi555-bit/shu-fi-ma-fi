@@ -241,15 +241,23 @@ class Loading extends SurfaceView implements SurfaceHolder.Callback, Runnable {
         long last = 0, when = 0;
         while (run) {
             long now = SystemClock.uptimeMillis();
+            long got = now, drew = now;
             Canvas c = null;
             SurfaceHolder s = getHolder();
             try {
                 c = s.lockCanvas();
+                got = drew = SystemClock.uptimeMillis();
                 if (c != null) draw(c, now);
+                drew = SystemClock.uptimeMillis();
             } catch (IllegalStateException | IllegalArgumentException e) {
                 run = false; // السطح راح
             } finally {
                 if (c != null) s.unlockCanvasAndPost(c);
+            }
+            long done = SystemClock.uptimeMillis();
+            if (done - now > 250) {
+                android.util.Log.i("ShuFiMaFi", "loading slow frame at " + (now - playAt) + ": wait "
+                        + (got - now) + ", draw " + (drew - got) + ", show " + (done - drew) + " ms");
             }
             if (last != 0 && now - last > most) {
                 most = (int) (now - last);
