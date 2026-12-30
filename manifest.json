@@ -9,7 +9,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#a32528",
+  "background_color": "#ae262c",
   "theme_color": "#2e150b",
   "categories": ["games", "entertainment"],
   "icons": [

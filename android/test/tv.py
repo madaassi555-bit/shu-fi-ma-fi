@@ -110,6 +110,16 @@ def opened():
 times = [opened()]
 snd = (re.findall(r'loading sounds played: (\d+)', adb('logcat', '-d', '-s', 'ShuFiMaFi')) or ['0'])[0]
 say(int(snd) >= 5, 'loading screen plays its sounds', snd)
+lf = (re.findall(r'loading longest frame: (.+)', adb('logcat', '-d', '-s', 'ShuFiMaFi')) or ['-'])[0].strip()
+lines.append(f'loading longest frame: {lf}')
+print(lines[-1])
+slow = re.findall(r'(loading slow frame .+)', adb('logcat', '-d', '-s', 'ShuFiMaFi'))
+lines += slow[:12]
+print('\n'.join(slow[:12]))
+if slow:  # شو كان عم يصير بهاللحظة: لوغ التلفزيون قبلها بثانيتين
+    log = adb('logcat', '-d', '-v', 'time').splitlines()
+    at = [i for i, x in enumerate(log) if 'loading slow frame' in x]
+    print('--- log around the slow frames\n' + '\n'.join(x[:200] for x in log[max(0, at[0] - 140):at[-1] + 5][-260:]) + '\n---')
 ok = front(); say(ok, 'release version opens and stays open'); shot('2-home')
 if not ok:  # مين سكّرو، وليش؟
     print('\n    '.join(['WHY'] + [x for x in adb('shell', 'logcat -d -b system,events').splitlines() if PKG in x and re.search('Killing|am_kill|am_crash|am_anr', x)][:8]))

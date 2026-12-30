@@ -106,7 +106,8 @@ public class LauncherActivity extends Activity {
             registerReceiver(installResult, f);
         }
 
-        // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف الشاشة شي ثانية عالتلفزيونات الضعيفة
+        // الورق بينرسم أوّل، وبعدو محرّك العرض: فتحو بيوقّف خيط الواجهة شي ثانية عالتلفزيونات الضعيفة،
+        // والورق إلو خيطو لحالو فما بيوقف معو
         // تحميل المحرّك نفسه بيبلّش من هلّق على جنب، والورق عم ينرسم
         final Context app = getApplicationContext();
         new Thread(() -> {
@@ -123,7 +124,7 @@ public class LauncherActivity extends Activity {
         ui.postDelayed(this::hideLoading, 20000);
         loading.postOnAnimation(() -> loading.postOnAnimation(() -> {
             if (isFinishing() || isDestroyed() || !openGame()) return;
-            if (loading != null) loading.play();
+            if (loading != null) loading.progress(5);
         }));
     }
 
@@ -200,13 +201,19 @@ public class LauncherActivity extends Activity {
             return;
         }
         loading.progress(100);
+        // مرّتين: أوّل رسمة بتطلع أوقات بلا الصور الكبيرة، ويلّي بعدها كاملة
+        drawn(() -> ui.postDelayed(() -> drawn(() -> ui.postDelayed(this::hideLoading, 100)), 200));
+        ui.postDelayed(this::hideLoading, 1800);
+    }
+
+    private void drawn(Runnable then) {
+        if (web == null || loading == null) return;
         web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
             @Override
             public void onComplete(long id) {
-                ui.postDelayed(LauncherActivity.this::hideLoading, 100);
+                then.run();
             }
         });
-        ui.postDelayed(this::hideLoading, 800);
     }
 
     private void hideLoading() {

@@ -36,6 +36,7 @@ Rules:
 
 The owner chose the paper collage («ورق») for everything, and wants to be able to go back: players page → «شكل اللعبة» switches between `paper` and `classic` (`thSet`, store `ttTheme`, body class `ppr`, constant `PPR`). The phones follow the TV (`pp`).
 
+- The paper is clean and warm: the owner does not want the dark dirt ("غبرة سوداء") in it, so no black speckles in new textures, and shadows are brown, light and small.
 - Paper: torn cream paper, coloured paper on the top and bottom edges **in the colour of the open game** (dynamic, same `GMX`/`BANX` colours through `--pg --pa --pb --tl`), cut-out letters in the logo. Textures in `img/clg/`, posters `img/clg/p/<key>.webp`, banner objects `img/clg/o/<key>.webp`. `thPic(u)` turns a classic picture path into the paper one.
 - A new game needs both: `img/post/` (classic) and `img/clg/` (paper).
 - **No chess and no gambling** in pictures or texts (no pawns, dice, chips, cards for money, casino, lottery). The picture must explain the game. Never use a picture that can be read as something rude or silly.
@@ -77,6 +78,9 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 ## Speed on the TV (it is a weak device)
 
 - Animate only `transform` and `opacity`. No blur, no big masks, no endless animations outside a short show.
+- Confetti and sparks are a few elements (`fxBits`, `sparks`, `confetti`) moved by the browser itself, not a canvas: a canvas redrew the whole screen every frame, also behind the shows.
+- `--ct` (the readable copy of a colour) is computed only on the rules that change `--c`, never on `.ppr *`: that cost a third of every restyle.
+- The start is cut in pieces: page → `tab('gmTab')` → curtain → questions (`QALL()` and `QGR()` are made when first needed). Do not put work back into one long task.
 - A canvas that stays on the screen needs `getContext('2d',{willReadFrequently:true})`: Chrome on Android wipes the others when the player leaves the game and comes back (black background), and drawing on them again does not help.
 - The paper backdrop is three ready pictures and one colour (`ppE`, `ppDraw`): changing the colour draws nothing. Do not go back to a canvas there. The banner paper in the colour of the game (`--sg`) is made once per colour, when the TV is idle (`ppStrip`, `ppWarm`).
 - On the home page, moving between posters changes only the backdrop; the colours on `body` follow when the player stops (`ambBody`), because they restyle the whole page.
@@ -135,8 +139,9 @@ One engine, three sections: `WD.g` is `kw`, `ih` or `hr` (tabs `kwTab`, `ihTab`,
 
 - States: `pick` (hr only, letters chosen in secret) → `open` (show) → `play` → `rev` (review) → `show`. The clock starts in `wdPlay`, after the show.
 - The TV judges, never the phone. `wdN` makes similar letters equal, `wdK` looks a word up in `lib/words/ar.txt` (plain string search, no `Set`: fast enough and light on memory).
-- A word that is not in the list is never refused at once: it waits, then the others vote on their phones (`vt`), and the remote has the last word. In إنسان حيوان شي answers count by default and phones object (`no`).
-- Without phones: فرفطها gives every player their own word with letters on the screen (or a real keyboard), إنسان حيوان شي is on paper and the TV only counts, حرفين وكلمة asks who found it first.
+- A word that is not in the list is never refused at once: it waits, then the others vote on their phones (`vt`), and the remote has the last word. 
+- Without phones: فرفطها gives every player their own word with letters on the screen (or a real keyboard), حرفين وكلمة asks who found it first.
+- **إنسان حيوان شي has no judge and no 15 (the owner's rule).** Everybody writes on their phone (`any:1` in `WDS.ih`: one phone is enough, the others write on paper). When the time ends the phones lock and send what is written (`lock`, 0.9 s), then one table shows all the answers. Every written answer starts at 10, a press goes 10 → 5 → 0 → 10 (`ihTap`), nothing written = 0. The TV only *suggests*: `≈` on words that look alike in a column (`ihSim`, `ihGr`), and the first press on one lowers them together. The points are added with `#ihnx`. The phones show their own answers and points (`an`, `ip` in `wdPub`); the old `rs` branch in `phoneView` is for TVs with an older app.
 - New big words go in `KWB`; pick ones that hide at least 60 common words.
 
 ## Every release
@@ -145,7 +150,7 @@ Bump the cache name in `sw.js`, and add new posters to its list.
 
 ## The loading screen
 
-Red paper and a gold star, the four words fly in and slam, game objects pop at the sides, a funny line under a progress bar, then the paper opens like a curtain. It exists twice, keep both the same: `#ldr` in `index.html` (inline script right after `<body>`, closed by `ldX()` at the end of the main script) for browsers and phones, and `Loading.java` for the first start of the app (closed by `APP.ready()`, after the pictures on the screen are ready, `ldW`). The page stays empty (`.ldh`) until its code runs, so nothing heavy is drawn behind the scene. **Never hide the WebView itself** (alpha 0, invisible): a page that is not drawn goes to sleep and the start takes up to 15 seconds more. The TV test reports the opening times and has a recording (`load.mp4`). Pictures: `img/clg/ld/` (small on purpose, they load before everything). The funny lines are in three places: `index.html`, `Loading.java`, and the English ones in `tools/en/patch.js`. `APP.lang` tells the app which language to open with next time.
+Red paper and a gold star, the four words fly in and slam, game objects pop at the sides, a funny line under a progress bar, then the paper opens like a curtain. It exists twice, keep both the same: `#ldr` in `index.html` (inline script right after `<body>`, closed by `ldX()` at the end of the main script) for browsers and phones, and `Loading.java` for the first start of the app (closed by `APP.ready()`, after the pictures on the screen are ready, `ldW`). The page stays empty (`.ldh`) until its code runs, so nothing heavy is drawn behind the scene. In the app it is a `SurfaceView` with its own drawing thread, because creating the WebView blocks the main thread: never draw it from the main thread again. It draws with `lockCanvas` (the processor), never `lockHardwareCanvas`: that one waits for the RenderThread, which the starting WebView blocks for more than a second. It logs `loading longest frame` and, for a slow one, what it waited for (`wait` = the TV's screen was busy with the first drawing of the game, not us). The curtain opens after the game is drawn twice (`drawn` in `LauncherActivity`) and the posters are decoded (`decoding='sync'` in `ldW`), otherwise it opens on empty posters. In the browser every piece moves with CSS only, and the pictures are preloaded in the head. The star does not turn. **Never hide the WebView itself** (alpha 0, invisible): a page that is not drawn goes to sleep and the start takes up to 15 seconds more. The TV test reports the opening times and has a recording (`load.mp4`). Pictures: `img/clg/ld/` (small on purpose, they load before everything). The funny lines are in three places: `index.html`, `Loading.java`, and the English ones in `tools/en/patch.js`. `APP.lang` tells the app which language to open with next time.
 
 Its sound (slams, pops, a darbuka beat while it loads, a hit when the curtain opens) is made by code: `LDS` in the inline script. The app plays files made from the same code: after changing it run `node android/tools/ld-sound.js` and commit `res/raw/ld_*.ogg`. It is silent when the game's sound is off (`APP.sound` tells the app), on phones that join, and in a browser until the first touch or key (the browser's rule).
 

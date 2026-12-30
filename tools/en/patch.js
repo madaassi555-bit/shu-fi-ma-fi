@@ -30,7 +30,7 @@ KDRAW:`/snowman|dinosaur|rainbow|\\bkite\\b|cake|penguin|moon and stars|teta's h
 ffNorm:pl(`.replace(/['’]s\\b/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/(^| )(the|a|an|my|your|their|his|her|some|to)(?= )/g,' ').replace(/\\b([a-z]{3,}?)(ing|es|ed|s)\\b/g,'$1').replace(/\\s+/g,' ').trim()`),
 fqNorm:pl(`.replace(/['’]s\\b/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\\s+/).filter(w=>w&&!/^(the|a|an|my|your|their|some|to)$/.test(w)).map(w=>w.length>3?w.replace(/(ie|e)?s$/,''):w).join('')`),
 wdN:"w=>String(w??'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')",wdT:'c=>wdN(c)',wdAl:'()=>false',
-ihLt:"a=>{const n=wdN(a);return n.length>1&&(n[0]===WD.L||n.startsWith('the')&&n.length>4&&n[3]===WD.L)}",ihK:"a=>wdN(a).replace(/^the(?=...)/,'')"};
+ihK:"a=>wdN(a).replace(/^the(?=...)/,'')"};
 exports.css=s=>s.replace('</style>',`
 /* ===== الإنجليزي: من الشمال لليمين ===== */
 .wt,.hrab button,.hrl b,.hrph b,.ihl{text-transform:uppercase}
