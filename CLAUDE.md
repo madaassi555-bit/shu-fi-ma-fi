@@ -94,6 +94,8 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 - Every button must be reachable with the arrows, and no button may be a dead end. A held key never runs ahead of the picture (`mvg`).
 - The main button of a screen gets one of the ids in the `best()` regex (`hzgo`, `abgo`, `trst`…). After a re-render, focus it again.
 - A full-screen overlay with buttons needs the class `m13ov` so the remote stays inside it.
+- **Never bind a button with `$('#id')` in a page that shares an engine with another page.** The three word games have the same ids (`wdgo`, `wdst`…): the click went to the hidden button of the game that was open before, and the visible one was dead. Look inside the page's own element, and empty the other pages (`wdRender`). Test every game also *after* its sisters were open, not only on a fresh page.
+- The focus never lands by itself on a button that stops the game (`STP` in the remote code): an extra OK stopped it. A new stop button goes in that list, and its question is `askNo` (starts on «لا»), not `ask`. A held OK counts as one press.
 
 ## Tournament (البطولة)
 
