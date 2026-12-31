@@ -20,6 +20,9 @@ The recipe, always in this order:
 | `fxWin(players,{tag,say})` / `fxTWin(k,team)` | Winner of a game (crown) |
 | `fxVs(a,b,{tag,say})`, `fxPl(i)` | Two players or teams against each other |
 | `fxBanner(icon,big,small,{c,ms,snd})` | New phase or round, does not hide the screen |
+| `fxMul(m,{tag,big,say,done})`, `x2B(m)` | A round, a game or a player whose points are multiplied: the show, and the red ×2 badge that stays on the screen |
+| `fxTie(teams)`, `fxFig(list)`, `fxNm(players)` | Several winners side by side, the name under each photo |
+| `fxPts([[player,before,after]],{card,say,fly,n})`, `wcShow(step)` | What a card did to somebody's points: the number counts from before to after |
 | `fxStamp(text,ok,ms)` | Quick yes/no |
 | `fxCard(title,small)`, `fxEm(emoji)`, `fxQM`, `fxAvs(list)` | Ready content for `pre`/`html` |
 | `fxClear()` | Drop everything (called on tab change; call it when the player already moved on) |
@@ -29,18 +32,20 @@ Rules:
 
 - Shows are queued, never block the game, and OK on the remote skips them. Start any clock *after* the show (`done`).
 - Timing: small moments 1–1.5 s, a reveal 2–3 s, a game winner up to 5 s. Longer suspense only for finals.
+- **There must be time to read** (the owner's rule): `fxShow` never stays shorter than `rdMs(text)`, and so do banners and achievements. `rd:0` only where a fixed timer runs behind the show. Anything longer than one line also stays written on the page until somebody presses.
+- **Doubles are never only a small word on top** (the owner's rule): every multiplied round starts with `fxMul`, the clock starts in its `done` (`sdMul` for the engines with rounds), `x2B` stays in the header, and the points land as +100, ×2, +200 (`m` in `boom`).
+- **Joint winners appear at the same moment**, photos and names side by side (`fxWin` with more than one player, `fxTie` for teams), never one after the other. The same achievement for several players is one show (the key `g` of `acToast`).
 - Funny lines come from a list through `pick('key',[...])`, so they do not repeat until all were used. Write at least 8.
 - In a table, points land row by row, then totals count up, then every overtake is shown one at a time (`trAnim`).
 
-## The look: paper collage (default) and classic
+## The look: paper collage
 
-The owner chose the paper collage («ورق») for everything, and wants to be able to go back: players page → «شكل اللعبة» switches between `paper` and `classic` (`thSet`, store `ttTheme`, body class `ppr`, constant `PPR`). The phones follow the TV (`pp`).
+There is **one theme**, the paper collage («ورق»). The classic theme was removed on the owner's request: do not bring back a second one. The class `ppr` stays on `body` because the CSS is written on it.
 
 - The paper is clean and warm: the owner does not want the dark dirt ("غبرة سوداء") in it, so no black speckles in new textures, and shadows are brown, light and small.
-- Paper: torn cream paper, coloured paper on the top and bottom edges **in the colour of the open game** (dynamic, same `GMX`/`BANX` colours through `--pg --pa --pb --tl`), cut-out letters in the logo. Textures in `img/clg/`, posters `img/clg/p/<key>.webp`, banner objects `img/clg/o/<key>.webp`. `thPic(u)` turns a classic picture path into the paper one.
-- A new game needs both: `img/post/` (classic) and `img/clg/` (paper).
+- Paper: torn cream paper, coloured paper on the top and bottom edges **in the colour of the open game** (dynamic, same `GMX`/`BANX` colours through `--pg --pa --pb --tl`), cut-out letters in the logo. Textures in `img/clg/`, posters `img/clg/p/<key>.webp` (`postImg`), banner objects `img/clg/o/<key>.webp` (`ban`). A new game needs both.
 - **No chess and no gambling** in pictures or texts (no pawns, dice, chips, cards for money, casino, lottery). The picture must explain the game. Never use a picture that can be read as something rude or silly.
-- Buttons whose colour means something (team, player, right/wrong) keep their colour in the paper theme.
+- Buttons whose colour means something (team, player, right/wrong) keep their colour.
 - Entry motion is `tabIn` / `lively`; both are short and off for `m13Calm()`.
 
 ## Two languages
@@ -55,13 +60,13 @@ The «English / عربي» button is in the top corner (`#lgb`, store `ttLang`).
 - The phones follow the TV (`ln` in `pushHost`), also in the middle of a session.
 - Word games use `lib/words/en.txt`. Android speaks Arabic or English depending on the text (`sayNow`).
 
-## The classic look (ivory, walnut, brass)
+## Colours, materials and type
 
-The owner's family said an older look was childish ("ولدية"). Of the redesign that followed, the owner liked فرفطها and إنسان حيوان شي best ("mature") and asked for exactly that everywhere. So there is **one theme for posters and screens**:
+The owner's family said an older look was childish ("ولدية"); the owner liked فرفطها and إنسان حيوان شي best ("mature") and asked for the same everywhere.
 
 - **One warm, evenly lit backdrop colour per game.** The poster, the screen background (`ambDraw`), the panels and the phones all use it. The colours are in `GMX`/`BANX` (first = light, second = deep). `ambTone(colour, luminance)` darkens any colour until text is readable on it: always go through it. No black screens, no neon, no candy colours, no pastel backgrounds.
 - **Three materials.** Walnut (`--tl`) = a normal tile. Ivory (`--ivory`) = what is chosen, letters, cards, the clock. Brass (`--brass`) = the main button. Red only as an accent.
-- **3D everywhere:** `img/post/<key>.webp` is the poster (480×720 for sections, 560×350 for small games), `img/post/w/<key>.webp` (1260×420, object on the left) is the banner inside the game (`ban`), `img/fx/` has the cube and the crown for the shows. A new game needs its poster and its banner, with ivory, walnut and brass objects on its own colour. No glossy black, no dark corners, no toy faces.
+- `img/fx/` has the crown for the shows. No glossy black, no dark corners, no toy faces in pictures.
 - `banFit` gives the banner the free height of the screen, so the object is seen whole; it never makes the page scroll.
 - The TV sends its colour to the phones (`th` in `pushHost`); a phone without it stays on the default rust.
 - Player colours are in `PAL` (old saved colours are changed by `PALO`).
@@ -86,7 +91,7 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 - On the home page, moving between posters changes only the backdrop; the colours on `body` follow when the player stops (`ambBody`), because they restyle the whole page.
 - A page opens in its final place: colours and `banFit` run inside `tab()`, before the first paint. Never animate something from outside the screen sideways (`translateX` in vw): Android widens the page and everything shifts, and `banFit` then measures it wrong.
 - Never restyle the whole document on a key press. Check the remote stays under about 60 ms per press.
-- Must fit 1920×1080, 1280×720 and 960×540 without scrolling. **Most Android TVs are 960×540** (`@media … max-height:620px` at the end of the CSS). Check with 6 and 8 players (8 is the most), both themes, both languages. Only the players page and the topics of ذا فلور scroll.
+- Must fit 1920×1080, 1280×720 and 960×540 without scrolling. **Most Android TVs are 960×540** (`@media … max-height:620px` at the end of the CSS). Check with 6 and 8 players (8 is the most), both languages. Only the players page and the topics of ذا فلور scroll.
 
 ## Remote and overlays
 
@@ -107,6 +112,8 @@ The owner's family said an older look was childish ("ولدية"). Of the redesi
 - The TV asks «مين الحكم؟» before each of these games (`trJbar`) and forgets the answer after it (`trJ0`), so the same person does not judge every time. The judge does not count as a winner of the game, and a «رهان» card comes back to them.
 - The judge's phone gets a button «أنا الحكم بهاللعبة», and after it «رجّعني <name>» (`jg` in `pushHost`).
 - The winner of a game is decided on the points before the doubles and boosts.
+- **After a game** (`trAnim`): the points of the game land first, without doubles. Then the ×2 of the last game or the boost, then one show for every wild card that was played, only those (`wcShow`: "had 120, but played double, so 240"; in a steal the points fly from one to the other). The steps come from `wcSteps`, each with the points before (`o`) and after (`p`). Then the totals count and the overtakes run. The cards stay written beside the table (`trWcs`).
+- **The end:** last game → the table before the prizes → every prize on the live table (`aw`: the points land, the row climbs, the text stays until somebody presses) → `aft`, before and after side by side with ▲▼ → podium (`pod`) → champion. `trBn(n)` counts the first n prizes. Players with the same points at the top are champions together (`trTop`).
 - **Surprises in the middle** («مفاجآت بالنص», `TRS.su`, on by default): between two games a mini-game may jump in (`suPlan` chooses the gaps at the start, never two in a row; `suGo` → page `TR.st='sur'` → `suPlay` → `suWon`). The prize goes from 100 (first in the table) to 300 (last), nobody loses, and with 4 players or more it is sometimes only for the bottom half. The games are in `SUG` (phone games only when everybody playing has a phone), the tasks of «أوّل واحد» in `FTC`. The points are kept in the log (`l.s`), apart from the points of the game.
 
 ## Phones
